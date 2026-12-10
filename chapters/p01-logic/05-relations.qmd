@@ -2,11 +2,11 @@
 
 Level: ★
 
-A map sends each element to one value (@sec-p01-maps); a relation is looser, linking elements without naming a value. This chapter studies the relations that behave like equality, and uses one running question to motivate them: when do two records give the same balance? The answer is an equivalence relation whose classes are the balances. Chapter 8 turns that construction into the integers (@sec-p01-numbers); Part IV makes it the Pacioli group (@sec-p04-pacioli-group).
+A map sends each element to one value (@sec-p01-maps); a relation is looser, linking elements without naming a value. This chapter studies the relations that behave like equality, and uses one running question to motivate them: when do two records give the same balance? The answer is an equivalence relation whose classes are the balances. @sec-p01-numbers turns that construction into the integers; Part IV makes it the Pacioli group (@sec-p04-pacioli-group).
 
 ## Relations and their properties
 
-A **binary relation** $R$ on a set $A$ is a subset of the product $A \times A$ from Chapter 3 (@sec-p01-sets). We write $a \sim b$ when $(a, b) \in R$ and say $a$ is related to $b$. Three properties recur.
+A **binary relation** $R$ on a set $A$ is a subset of the product $A \times A$ (@sec-p01-sets). We write $a \sim b$ when $(a, b) \in R$ and say $a$ is related to $b$. Three properties recur.
 
 - **Reflexive**: $a \sim a$ for every $a \in A$.
 - **Symmetric**: $a \sim b$ implies $b \sim a$.
@@ -30,7 +30,7 @@ Ellerman defines the same relation on T-accounts, "two T-accounts equal if their
 
 The class of $[a \mathbin{/\mkern-3mu/} b]$ gathers every record with that balance. For instance $[5 \mathbin{/\mkern-3mu/} 3]$, $[2 \mathbin{/\mkern-3mu/} 0]$, and $[7 \mathbin{/\mkern-3mu/} 5]$ share the balance $2$ and so lie in one class, while $[0 \mathbin{/\mkern-3mu/} 0]$ is the class of records that balance to zero. The balance $a - b$ is constant on each class, and it names the class: this is Ellerman's debit isomorphism, sending $[a \mathbin{/\mkern-3mu/} b]$ to $a - b$.
 
-The quotient $(\mathbb{N} \times \mathbb{N}) / {\sim}$ is therefore the set of possible balances. Ellerman calls it the **Pacioli group** $\mathrm{P}(\mathbb{N})$, the group of differences of $\mathbb{N}$, and it stands in one-to-one correspondence with the integers $\mathbb{Z}$ [@ellerman2014]. Chapter 8 builds $\mathbb{Z}$ as this quotient (@sec-p01-numbers). Part IV adds the group structure, with sum $[a \mathbin{/\mkern-3mu/} b] + [c \mathbin{/\mkern-3mu/} d] = [a + c \mathbin{/\mkern-3mu/} b + d]$ and inverse $[a \mathbin{/\mkern-3mu/} b] \mapsto [b \mathbin{/\mkern-3mu/} a]$ (@sec-p04-pacioli-group, @sec-p04-grothendieck).
+The quotient $(\mathbb{N} \times \mathbb{N}) / {\sim}$ is therefore the set of possible balances. Ellerman calls it the **Pacioli group** $\mathrm{P}(\mathbb{N})$, the group of differences of $\mathbb{N}$, and it stands in one-to-one correspondence with the integers $\mathbb{Z}$ [@ellerman2014]. @sec-p01-numbers builds $\mathbb{Z}$ as this quotient. Part IV adds the group structure, with sum $[a \mathbin{/\mkern-3mu/} b] + [c \mathbin{/\mkern-3mu/} d] = [a + c \mathbin{/\mkern-3mu/} b + d]$ and inverse $[a \mathbin{/\mkern-3mu/} b] \mapsto [b \mathbin{/\mkern-3mu/} a]$ (@sec-p04-pacioli-group, @sec-p04-grothendieck).
 
 ## Exercises
 
