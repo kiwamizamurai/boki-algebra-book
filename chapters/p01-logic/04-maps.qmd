@@ -2,17 +2,17 @@
 
 Level: ★
 
-Chapter 3 built sets (@sec-p01-sets); this chapter adds the arrows between them. A **map** sends each element of one set to an element of another, and a journal entry is one: it sends each account to the amount posted to it. We define maps, the ways one map can be special (injective, surjective, bijective), and how maps compose.
+Sets came in @sec-p01-sets; this chapter adds the arrows between them. A **map** sends each element of one set to an element of another, and a journal entry is one: it sends each account to the amount posted to it. We define maps, the ways one map can be special (injective, surjective, bijective), and how maps compose.
 
 ## Maps, domain, codomain, and image
 
 A **map** (or **function**) $f \colon A \to B$ assigns to each element $a \in A$ exactly one element $f(a) \in B$. The set $A$ is the **domain**, $B$ is the **codomain**, and $f(a)$ is the **value** of $f$ at $a$. The **image** is the set of values that occur,
 $$f(A) = \{\, f(a) \mid a \in A \,\} \subseteq B,$$
-written with the set-builder notation of Chapter 3. Two maps with the same domain and codomain are **equal** when they agree at every point: $f = g$ when $f(a) = g(a)$ for all $a \in A$.
+written with the set-builder notation of @sec-p01-sets. Two maps with the same domain and codomain are **equal** when they agree at every point: $f = g$ when $f(a) = g(a)$ for all $a \in A$.
 
-A journal entry is a map. Fix the chart of accounts $A$ from Chapter 3. One entry sends each account to the amount posted to it, with debits counted positive and credits negative, so it is a map
+A journal entry is a map. Fix the chart of accounts $A$ from @sec-p01-sets. One entry sends each account to the amount posted to it, with debits counted positive and credits negative, so it is a map
 $$e \colon A \to \mathbb{Z}, \qquad e(a) = (\text{debit to } a) - (\text{credit to } a),$$
-equal to zero at every account the transaction leaves untouched. In this signed form the balance rule of Chapter 1 (@sec-p01-propositions) reads
+equal to zero at every account the transaction leaves untouched. In this signed form the balance rule of @sec-p01-propositions reads
 $$\sum_{a \in A} e(a) = 0,$$
 since the debits and the credits each sum to the same total. Ellerman calls such a signed, zero-summing record a zero-row [@ellerman2014]. The image $e(A)$ is the set of amounts the entry uses.
 

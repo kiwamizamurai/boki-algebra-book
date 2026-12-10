@@ -2,17 +2,17 @@
 
 Level: ★
 
-Chapter 1 wrote the balance rule as a sum over a set of accounts (@sec-p01-propositions). This chapter makes "set" precise. A **set** is a collection of objects, its **elements**, where order and repetition carry no meaning. Two sets run through the book: the **chart of accounts**, the finite set of accounts a business keeps, and the set of **transactions** it records in a period. Maps between sets come in the next chapter (@sec-p01-maps), and the step from a transaction to its numbers comes in Part II (@sec-p02-journal-entries); here we fix the sets themselves.
+@sec-p01-propositions wrote the balance rule as a sum over a set of accounts. This chapter makes "set" precise. A **set** is a collection of objects, its **elements**, where order and repetition carry no meaning. Two sets run through the book: the **chart of accounts**, the finite set of accounts a business keeps, and the set of **transactions** it records in a period. Maps between sets come in the next chapter (@sec-p01-maps), and the step from a transaction to its numbers comes in Part II (@sec-p02-journal-entries); here we fix the sets themselves.
 
 ## Sets, subsets, and power sets
 
-We write $a \in A$ for "$a$ is an element of $A$", and $a \notin A$ for its negation. A small set can be listed, as in $A = \{\text{Cash}, \text{Inventory}, \text{Loan}, \text{Equity}\}$, and a set cut out by a property is written with **set-builder notation** $\{a \mid P(a)\}$, read "the set of $a$ such that $P(a)$". The condition $P$ is a predicate of the kind from Chapter 1, and a set is a predicate's extension: the collection of objects that make it true.
+We write $a \in A$ for "$a$ is an element of $A$", and $a \notin A$ for its negation. A small set can be listed, as in $A = \{\text{Cash}, \text{Inventory}, \text{Loan}, \text{Equity}\}$, and a set cut out by a property is written with **set-builder notation** $\{a \mid P(a)\}$, read "the set of $a$ such that $P(a)$". The condition $P$ is a predicate of the kind from @sec-p01-propositions, and a set is a predicate's extension: the collection of objects that make it true.
 
 Two sets are **equal** when they have the same elements. This principle is **extensionality**, and it is the only test for equality of sets; how a set is described does not matter, only which elements it contains.
 
 $A$ is a **subset** of $B$, written $A \subseteq B$, when every element of $A$ is an element of $B$:
 $$A \subseteq B \quad\text{means}\quad \forall a,\ a \in A \to a \in B.$$
-The quantifier and the implication are those of Chapter 1. The **empty set** $\varnothing$ has no elements, so $\varnothing \subseteq B$ for every $B$, because the implication is vacuously true. And $A = B$ holds exactly when $A \subseteq B$ and $B \subseteq A$, which is how we prove most set equalities.
+The quantifier and the implication are those of @sec-p01-propositions. The **empty set** $\varnothing$ has no elements, so $\varnothing \subseteq B$ for every $B$, because the implication is vacuously true. And $A = B$ holds exactly when $A \subseteq B$ and $B \subseteq A$, which is how we prove most set equalities.
 
 The accounts one transaction touches form a subset of the chart of accounts. A cash sale touches $\{\text{Cash}, \text{Sales}\}$, repaying a loan touches $\{\text{Cash}, \text{Loan}\}$, and each is a subset of the full chart.
 
@@ -27,9 +27,9 @@ From two sets we build others.
 - **Difference**: $A \setminus B = \{x \mid x \in A \land x \notin B\}$, the elements in $A$ but not in $B$.
 - **Complement**: $A^{c} = \{x \mid x \notin A\}$, taken inside a fixed universe $U$, here the chart of accounts: everything in $U$ that is not in $A$.
 
-The connectives $\lor$, $\land$, and $\lnot$ define these operations, so the laws of Chapter 1 carry over to sets. With complement taken in a universe $U$, De Morgan's laws become
+The connectives $\lor$, $\land$, and $\lnot$ define these operations, so the laws of @sec-p01-propositions carry over to sets. With complement taken in a universe $U$, De Morgan's laws become
 $$(A \cup B)^{c} = A^{c} \cap B^{c}, \qquad (A \cap B)^{c} = A^{c} \cup B^{c}.$$
-Read the first law for two transactions with touch-sets $A$ and $B$: an account touched by neither is an account the first does not touch and the second does not touch. It is the logical De Morgan law of Chapter 1 (@sec-p01-propositions), applied one element at a time. For the same two transactions, $A \cap B$ is the set of accounts both touch, and $A \cup B$ is the set of accounts the pair touches in total.
+Read the first law for two transactions with touch-sets $A$ and $B$: an account touched by neither is an account the first does not touch and the second does not touch. It is the logical De Morgan law of @sec-p01-propositions, applied one element at a time. For the same two transactions, $A \cap B$ is the set of accounts both touch, and $A \cup B$ is the set of accounts the pair touches in total.
 
 ## Cartesian products
 
@@ -42,7 +42,7 @@ One line of a journal entry is such a pair, an account together with an amount, 
 By hand.
 
 1. List every subset of $\{\text{Cash}, \text{Sales}\}$ and confirm that there are $2^2 = 4$ of them.
-2. Prove the second De Morgan law for sets, $(A \cap B)^{c} = A^{c} \cup B^{c}$, from the definitions and the logical law of Chapter 1.
+2. Prove the second De Morgan law for sets, $(A \cap B)^{c} = A^{c} \cup B^{c}$, from the definitions and the logical law of @sec-p01-propositions.
 3. Let $A = \{\text{Cash}, \text{Inventory}, \text{Loan}\}$ and $B = \{\text{Cash}, \text{Loan}, \text{Equity}\}$. Write out $A \cup B$, $A \cap B$, $A \setminus B$, and $B \setminus A$.
 4. If $A$ has $m$ elements and $B$ has $n$, how many elements does $A \times B$ have, and how many does $\mathcal{P}(A)$ have?
 
@@ -59,4 +59,4 @@ In Lean we model a set over a type $\alpha$ as a predicate $\alpha \to \text{Pro
 {{< include /lean/BokiAlgebra/Sets.lean >}}
 ```
 
-Here `Mem a s` is membership, and `Subset`, `Inter`, `Union`, and `Compl` repeat the definitions above. The theorems `inter_subset_left` and `subset_union_left` are the two basic containments. The theorem `compl_union` is the set De Morgan law, and its proof is the logical De Morgan law `not_or_iff` from Chapter 1 (@sec-p01-propositions), reused by importing that chapter's file: the two laws are one statement, read at the level of elements. The definition `touched` is the set of accounts an entry touches, and `untouched_mem_compl` shows that an account with zero debit and zero credit lies in the complement of that set. Part XI teaches Lean from the beginning (@sec-p11-lean-basics); this chapter only previews it.
+Here `Mem a s` is membership, and `Subset`, `Inter`, `Union`, and `Compl` repeat the definitions above. The theorems `inter_subset_left` and `subset_union_left` are the two basic containments. The theorem `compl_union` is the set De Morgan law, and its proof is the logical De Morgan law `not_or_iff` from @sec-p01-propositions, reused by importing that chapter's file: the two laws are one statement, read at the level of elements. The definition `touched` is the set of accounts an entry touches, and `untouched_mem_compl` shows that an account with zero debit and zero credit lies in the complement of that set. Part XI teaches Lean from the beginning (@sec-p11-lean-basics); this chapter only previews it.
