@@ -27,6 +27,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -50,9 +85,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-e3a0307bf87dea633ae254d873c6233f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-21d6fceeb25172fe2fb34cb0b56a437d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-e3a0307bf87dea633ae254d873c6233f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-646ce25bfb392e3c7e01cc0979b35866.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-a46ce148ac04c06f1f17ba40ea775dde.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-646ce25bfb392e3c7e01cc0979b35866.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -81,6 +116,35 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -1154,9 +1218,11 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#planned-sections" id="toc-planned-sections" class="nav-link active" data-scroll-target="#planned-sections"><span class="header-section-number">13.1</span> Planned sections</a></li>
-  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">13.2</span> Exercises</a></li>
-  <li><a href="#formalization" id="toc-formalization" class="nav-link" data-scroll-target="#formalization"><span class="header-section-number">13.3</span> Formalization</a></li>
+  <li><a href="#sets-subsets-and-power-sets" id="toc-sets-subsets-and-power-sets" class="nav-link active" data-scroll-target="#sets-subsets-and-power-sets"><span class="header-section-number">13.1</span> Sets, subsets, and power sets</a></li>
+  <li><a href="#union-intersection-difference-and-complement" id="toc-union-intersection-difference-and-complement" class="nav-link" data-scroll-target="#union-intersection-difference-and-complement"><span class="header-section-number">13.2</span> Union, intersection, difference, and complement</a></li>
+  <li><a href="#cartesian-products" id="toc-cartesian-products" class="nav-link" data-scroll-target="#cartesian-products"><span class="header-section-number">13.3</span> Cartesian products</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">13.4</span> Exercises</a></li>
+  <li><a href="#formalization" id="toc-formalization" class="nav-link" data-scroll-target="#formalization"><span class="header-section-number">13.5</span> Formalization</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/kiwamizamurai/boki-algebra-book/edit/main/chapters/p01-logic/03-sets.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/kiwamizamurai/boki-algebra-book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/kiwamizamurai/boki-algebra-book/blob/main/chapters/p01-logic/03-sets.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
     </div>
@@ -1184,39 +1250,90 @@ ul.task-list li input[type="checkbox"] {
 
 
 <p>Level: ★</p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Note
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>This chapter is a placeholder. The sections below list what it will cover.</p>
-</div>
-</div>
-<section id="planned-sections" class="level2" data-number="13.1">
-<h2 data-number="13.1" class="anchored" data-anchor-id="planned-sections"><span class="header-section-number">13.1</span> Planned sections</h2>
-<ul>
-<li>Sets, subsets, and power sets</li>
-<li>Union, intersection, difference, and complement</li>
-<li>Cartesian products</li>
-<li>Bookkeeping example: the set of accounts and the set of transactions</li>
-</ul>
+<p>Chapter 1 wrote the balance rule as a sum over a set of accounts (<a href="01-propositions.html" class="quarto-xref"><span>Chapter 11</span></a>). This chapter makes “set” precise. A <strong>set</strong> is a collection of objects, its <strong>elements</strong>, where order and repetition carry no meaning. Two sets run through the book: the <strong>chart of accounts</strong>, the finite set of accounts a business keeps, and the set of <strong>transactions</strong> it records in a period. Maps between sets come in the next chapter (<a href="04-maps.html" class="quarto-xref"><span>Chapter 14</span></a>), and the step from a transaction to its numbers comes in Part II (<a href="../p02-bookkeeping/03-journal-entries.html" class="quarto-xref"><span>Chapter 21</span></a>); here we fix the sets themselves.</p>
+<section id="sets-subsets-and-power-sets" class="level2" data-number="13.1">
+<h2 data-number="13.1" class="anchored" data-anchor-id="sets-subsets-and-power-sets"><span class="header-section-number">13.1</span> Sets, subsets, and power sets</h2>
+<p>We write <span class="math inline">\(a \in A\)</span> for “<span class="math inline">\(a\)</span> is an element of <span class="math inline">\(A\)</span>”, and <span class="math inline">\(a \notin A\)</span> for its negation. A small set can be listed, as in <span class="math inline">\(A = \{\text{Cash}, \text{Inventory}, \text{Loan}, \text{Equity}\}\)</span>, and a set cut out by a property is written with <strong>set-builder notation</strong> <span class="math inline">\(\{a \mid P(a)\}\)</span>, read “the set of <span class="math inline">\(a\)</span> such that <span class="math inline">\(P(a)\)</span>”. The condition <span class="math inline">\(P\)</span> is a predicate of the kind from Chapter 1, and a set is a predicate’s extension: the collection of objects that make it true.</p>
+<p>Two sets are <strong>equal</strong> when they have the same elements. This principle is <strong>extensionality</strong>, and it is the only test for equality of sets; how a set is described does not matter, only which elements it contains.</p>
+<p><span class="math inline">\(A\)</span> is a <strong>subset</strong> of <span class="math inline">\(B\)</span>, written <span class="math inline">\(A \subseteq B\)</span>, when every element of <span class="math inline">\(A\)</span> is an element of <span class="math inline">\(B\)</span>: <span class="math display">\[A \subseteq B \quad\text{means}\quad \forall a,\ a \in A \to a \in B.\]</span> The quantifier and the implication are those of Chapter 1. The <strong>empty set</strong> <span class="math inline">\(\varnothing\)</span> has no elements, so <span class="math inline">\(\varnothing \subseteq B\)</span> for every <span class="math inline">\(B\)</span>, because the implication is vacuously true. And <span class="math inline">\(A = B\)</span> holds exactly when <span class="math inline">\(A \subseteq B\)</span> and <span class="math inline">\(B \subseteq A\)</span>, which is how we prove most set equalities.</p>
+<p>The accounts one transaction touches form a subset of the chart of accounts. A cash sale touches <span class="math inline">\(\{\text{Cash}, \text{Sales}\}\)</span>, repaying a loan touches <span class="math inline">\(\{\text{Cash}, \text{Loan}\}\)</span>, and each is a subset of the full chart.</p>
+<p>The <strong>power set</strong> <span class="math inline">\(\mathcal{P}(A)\)</span> is the set of all subsets of <span class="math inline">\(A\)</span>. If <span class="math inline">\(A\)</span> has <span class="math inline">\(n\)</span> elements, then <span class="math inline">\(\mathcal{P}(A)\)</span> has <span class="math inline">\(2^n\)</span>. For the chart of accounts, <span class="math inline">\(\mathcal{P}(A)\)</span> is the set of every group of accounts a transaction could touch.</p>
 </section>
-<section id="exercises" class="level2" data-number="13.2">
-<h2 data-number="13.2" class="anchored" data-anchor-id="exercises"><span class="header-section-number">13.2</span> Exercises</h2>
+<section id="union-intersection-difference-and-complement" class="level2" data-number="13.2">
+<h2 data-number="13.2" class="anchored" data-anchor-id="union-intersection-difference-and-complement"><span class="header-section-number">13.2</span> Union, intersection, difference, and complement</h2>
+<p>From two sets we build others.</p>
 <ul>
-<li>To be written.</li>
+<li><strong>Union</strong>: <span class="math inline">\(A \cup B = \{x \mid x \in A \lor x \in B\}\)</span>, the elements in <span class="math inline">\(A\)</span>, in <span class="math inline">\(B\)</span>, or in both.</li>
+<li><strong>Intersection</strong>: <span class="math inline">\(A \cap B = \{x \mid x \in A \land x \in B\}\)</span>, the elements in both.</li>
+<li><strong>Difference</strong>: <span class="math inline">\(A \setminus B = \{x \mid x \in A \land x \notin B\}\)</span>, the elements in <span class="math inline">\(A\)</span> but not in <span class="math inline">\(B\)</span>.</li>
+<li><strong>Complement</strong>: <span class="math inline">\(A^{c} = \{x \mid x \notin A\}\)</span>, taken inside a fixed universe <span class="math inline">\(U\)</span>, here the chart of accounts: everything in <span class="math inline">\(U\)</span> that is not in <span class="math inline">\(A\)</span>.</li>
 </ul>
+<p>The connectives <span class="math inline">\(\lor\)</span>, <span class="math inline">\(\land\)</span>, and <span class="math inline">\(\lnot\)</span> define these operations, so the laws of Chapter 1 carry over to sets. With complement taken in a universe <span class="math inline">\(U\)</span>, De Morgan’s laws become <span class="math display">\[(A \cup B)^{c} = A^{c} \cap B^{c}, \qquad (A \cap B)^{c} = A^{c} \cup B^{c}.\]</span> Read the first law for two transactions with touch-sets <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>: an account touched by neither is an account the first does not touch and the second does not touch. It is the logical De Morgan law of Chapter 1 (<a href="01-propositions.html" class="quarto-xref"><span>Chapter 11</span></a>), applied one element at a time. For the same two transactions, <span class="math inline">\(A \cap B\)</span> is the set of accounts both touch, and <span class="math inline">\(A \cup B\)</span> is the set of accounts the pair touches in total.</p>
 </section>
-<section id="formalization" class="level2" data-number="13.3">
-<h2 data-number="13.3" class="anchored" data-anchor-id="formalization"><span class="header-section-number">13.3</span> Formalization</h2>
-<ul>
-<li>The Lean file for this chapter will be added under <code>lean/BokiAlgebra/</code>.</li>
-</ul>
+<section id="cartesian-products" class="level2" data-number="13.3">
+<h2 data-number="13.3" class="anchored" data-anchor-id="cartesian-products"><span class="header-section-number">13.3</span> Cartesian products</h2>
+<p>The <strong>Cartesian product</strong> <span class="math inline">\(A \times B\)</span> is the set of <strong>ordered pairs</strong> <span class="math inline">\((a, b)\)</span> with <span class="math inline">\(a \in A\)</span> and <span class="math inline">\(b \in B\)</span>. Order matters, so <span class="math inline">\((a, b) \ne (b, a)\)</span> unless <span class="math inline">\(a = b\)</span>. If <span class="math inline">\(A\)</span> has <span class="math inline">\(m\)</span> elements and <span class="math inline">\(B\)</span> has <span class="math inline">\(n\)</span>, then <span class="math inline">\(A \times B\)</span> has <span class="math inline">\(mn\)</span>.</p>
+<p>One line of a journal entry is such a pair, an account together with an amount, an element of <span class="math inline">\(A \times \mathbb{Z}\)</span>. The whole entry is a set of these pairs, which the next chapter reads as a map from accounts to amounts (<a href="04-maps.html" class="quarto-xref"><span>Chapter 14</span></a>). The product also prepares the T-account of Part IV, a pair of a debit amount and a credit amount written <span class="math inline">\([d \mathbin{/\mkern-3mu/} c]\)</span> in <span class="math inline">\(\mathbb{N} \times \mathbb{N}\)</span> (<a href="../p04-pacioli/02-pacioli-group.html" class="quarto-xref"><span>Chapter 36</span></a>).</p>
+</section>
+<section id="exercises" class="level2" data-number="13.4">
+<h2 data-number="13.4" class="anchored" data-anchor-id="exercises"><span class="header-section-number">13.4</span> Exercises</h2>
+<p>By hand.</p>
+<ol type="1">
+<li>List every subset of <span class="math inline">\(\{\text{Cash}, \text{Sales}\}\)</span> and confirm that there are <span class="math inline">\(2^2 = 4\)</span> of them.</li>
+<li>Prove the second De Morgan law for sets, <span class="math inline">\((A \cap B)^{c} = A^{c} \cup B^{c}\)</span>, from the definitions and the logical law of Chapter 1.</li>
+<li>Let <span class="math inline">\(A = \{\text{Cash}, \text{Inventory}, \text{Loan}\}\)</span> and <span class="math inline">\(B = \{\text{Cash}, \text{Loan}, \text{Equity}\}\)</span>. Write out <span class="math inline">\(A \cup B\)</span>, <span class="math inline">\(A \cap B\)</span>, <span class="math inline">\(A \setminus B\)</span>, and <span class="math inline">\(B \setminus A\)</span>.</li>
+<li>If <span class="math inline">\(A\)</span> has <span class="math inline">\(m\)</span> elements and <span class="math inline">\(B\)</span> has <span class="math inline">\(n\)</span>, how many elements does <span class="math inline">\(A \times B\)</span> have, and how many does <span class="math inline">\(\mathcal{P}(A)\)</span> have?</li>
+</ol>
+<p>On the running bookkeeping example.</p>
+<ol start="5" type="1">
+<li>Take the chart of accounts <span class="math inline">\(U = \{\text{Cash}, \text{Inventory}, \text{Loan}, \text{Equity}, \text{Sales}\}\)</span>. A cash sale touches <span class="math inline">\(S = \{\text{Cash}, \text{Sales}\}\)</span>. Write <span class="math inline">\(S^{c}\)</span> relative to <span class="math inline">\(U\)</span>, the accounts the sale leaves untouched.</li>
+<li>A cash sale touches <span class="math inline">\(\{\text{Cash}, \text{Sales}\}\)</span> and a loan repayment touches <span class="math inline">\(\{\text{Cash}, \text{Loan}\}\)</span>. Which accounts do both touch, and which accounts does the pair touch in total?</li>
+</ol>
+</section>
+<section id="formalization" class="level2" data-number="13.5">
+<h2 data-number="13.5" class="anchored" data-anchor-id="formalization"><span class="header-section-number">13.5</span> Formalization</h2>
+<p>In Lean we model a set over a type <span class="math inline">\(\alpha\)</span> as a predicate <span class="math inline">\(\alpha \to \text{Prop}\)</span>, which is how <code>Set</code> is defined in the file below. The file <code>lean/BokiAlgebra/Sets.lean</code> formalizes the operations and laws of this chapter.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode lean code-with-copy"><code class="sourceCode lean4"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">module</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="kw">import</span> all BokiAlgebra.Logic</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="kw">namespace</span> BokiAlgebra.Sets</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> Set (α : <span class="dt">Type</span>) : <span class="dt">Type</span> := α → <span class="dt">Prop</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> Mem {α : <span class="dt">Type</span>} (a : α) (s : Set α) : <span class="dt">Prop</span> := s a</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> Subset {α : <span class="dt">Type</span>} (s t : Set α) : <span class="dt">Prop</span> := ∀ a, Mem a s → Mem a t</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> Inter {α : <span class="dt">Type</span>} (s t : Set α) : Set α := <span class="kw">fun</span> a =&gt; Mem a s ∧ Mem a t</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> Union {α : <span class="dt">Type</span>} (s t : Set α) : Set α := <span class="kw">fun</span> a =&gt; Mem a s ∨ Mem a t</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> Compl {α : <span class="dt">Type</span>} (s : Set α) : Set α := <span class="kw">fun</span> a =&gt; ¬ Mem a s</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="kw">theorem</span> inter_subset_left {α : <span class="dt">Type</span>} (s t : Set α) : Subset (Inter s t) s :=</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>  <span class="kw">fun</span> _ h =&gt; h.<span class="dv">1</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="kw">theorem</span> subset_union_left {α : <span class="dt">Type</span>} (s t : Set α) : Subset s (Union s t) :=</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>  <span class="kw">fun</span> _ h =&gt; Or.inl h</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="kw">theorem</span> compl_union {α : <span class="dt">Type</span>} (s t : Set α) (a : α) :</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>    Mem a (Compl (Union s t)) ↔ Mem a (Inter (Compl s) (Compl t)) :=</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>  BokiAlgebra.Logic.not_or_iff (Mem a s) (Mem a t)</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> touched {α : <span class="dt">Type</span>} (debit credit : α → Nat) : Set α :=</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>  <span class="kw">fun</span> a =&gt; debit a ≠ <span class="dv">0</span> ∨ credit a ≠ <span class="dv">0</span></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a><span class="kw">theorem</span> untouched_mem_compl {α : <span class="dt">Type</span>} (debit credit : α → Nat) (a : α)</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>    (hd : debit a = <span class="dv">0</span>) (hc : credit a = <span class="dv">0</span>) :</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>    Mem a (Compl (touched debit credit)) := <span class="kw">by</span></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>  intro h</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>  cases h <span class="kw">with</span></span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>  | inl hne =&gt; exact hne hd</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>  | inr hne =&gt; exact hne hc</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span> BokiAlgebra.Sets</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Here <code>Mem a s</code> is membership, and <code>Subset</code>, <code>Inter</code>, <code>Union</code>, and <code>Compl</code> repeat the definitions above. The theorems <code>inter_subset_left</code> and <code>subset_union_left</code> are the two basic containments. The theorem <code>compl_union</code> is the set De Morgan law, and its proof is the logical De Morgan law <code>not_or_iff</code> from Chapter 1 (<a href="01-propositions.html" class="quarto-xref"><span>Chapter 11</span></a>), reused by importing that chapter’s file: the two laws are one statement, read at the level of elements. The definition <code>touched</code> is the set of accounts an entry touches, and <code>untouched_mem_compl</code> shows that an account with zero debit and zero credit lies in the complement of that set. Part XI teaches Lean from the beginning (<a href="../p11-lean/01-lean-basics.html" class="quarto-xref"><span>Chapter 83</span></a>); this chapter only previews it.</p>
 
 
 </section>

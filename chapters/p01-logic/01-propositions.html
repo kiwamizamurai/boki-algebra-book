@@ -27,7 +27,61 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -50,9 +104,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-e3a0307bf87dea633ae254d873c6233f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-21d6fceeb25172fe2fb34cb0b56a437d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-e3a0307bf87dea633ae254d873c6233f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-646ce25bfb392e3c7e01cc0979b35866.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-a46ce148ac04c06f1f17ba40ea775dde.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-646ce25bfb392e3c7e01cc0979b35866.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -81,6 +135,35 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -1154,9 +1237,12 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#planned-sections" id="toc-planned-sections" class="nav-link active" data-scroll-target="#planned-sections"><span class="header-section-number">11.1</span> Planned sections</a></li>
-  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">11.2</span> Exercises</a></li>
-  <li><a href="#formalization" id="toc-formalization" class="nav-link" data-scroll-target="#formalization"><span class="header-section-number">11.3</span> Formalization</a></li>
+  <li><a href="#propositions-and-truth-values" id="toc-propositions-and-truth-values" class="nav-link active" data-scroll-target="#propositions-and-truth-values"><span class="header-section-number">11.1</span> Propositions and truth values</a></li>
+  <li><a href="#connectives-and-truth-tables" id="toc-connectives-and-truth-tables" class="nav-link" data-scroll-target="#connectives-and-truth-tables"><span class="header-section-number">11.2</span> Connectives and truth tables</a></li>
+  <li><a href="#quantifiers" id="toc-quantifiers" class="nav-link" data-scroll-target="#quantifiers"><span class="header-section-number">11.3</span> Quantifiers</a></li>
+  <li><a href="#the-balance-rule-as-a-proposition" id="toc-the-balance-rule-as-a-proposition" class="nav-link" data-scroll-target="#the-balance-rule-as-a-proposition"><span class="header-section-number">11.4</span> The balance rule as a proposition</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">11.5</span> Exercises</a></li>
+  <li><a href="#formalization" id="toc-formalization" class="nav-link" data-scroll-target="#formalization"><span class="header-section-number">11.6</span> Formalization</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/kiwamizamurai/boki-algebra-book/edit/main/chapters/p01-logic/01-propositions.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/kiwamizamurai/boki-algebra-book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/kiwamizamurai/boki-algebra-book/blob/main/chapters/p01-logic/01-propositions.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
     </div>
@@ -1184,41 +1270,281 @@ ul.task-list li input[type="checkbox"] {
 
 
 <p>Level: ★</p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Note
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>This chapter is a placeholder. The sections below list what it will cover.</p>
-</div>
-</div>
-<section id="planned-sections" class="level2" data-number="11.1">
-<h2 data-number="11.1" class="anchored" data-anchor-id="planned-sections"><span class="header-section-number">11.1</span> Planned sections</h2>
+<p>Mathematics makes its claims precise, then proves them. This chapter fixes the language we need for both: propositions, the connectives that join them, and the quantifiers that let a claim range over a whole set. The running example is the central rule of double-entry bookkeeping, that the debits of an entry equal its credits. Here we write that rule as a precise proposition; later parts turn it into a theorem about a group (<a href="../p04-pacioli/02-pacioli-group.html" class="quarto-xref"><span>Chapter 36</span></a>).</p>
+<section id="propositions-and-truth-values" class="level2" data-number="11.1">
+<h2 data-number="11.1" class="anchored" data-anchor-id="propositions-and-truth-values"><span class="header-section-number">11.1</span> Propositions and truth values</h2>
+<p>A <strong>proposition</strong> is a declarative sentence that is either true or false, and not both. Its <strong>truth value</strong> is one of <span class="math inline">\(\mathrm{T}\)</span> (true) and <span class="math inline">\(\mathrm{F}\)</span> (false).</p>
+<p>These are propositions.</p>
 <ul>
-<li>Propositions and truth values</li>
-<li>Connectives: and, or, not, implies; truth tables</li>
-<li>Quantifiers: for all, there exists; negating quantified statements</li>
-<li>Bookkeeping example: stating the balance rule as a quantified proposition</li>
+<li><span class="math inline">\(7\)</span> is a prime number. (true)</li>
+<li>Every integer is even. (false)</li>
+<li>In an entry that records a <span class="math inline">\(1{,}000\)</span> cash sale, the debit to Cash equals the credit to Sales. (true or false of a given entry)</li>
 </ul>
+<p>These are not propositions.</p>
+<ul>
+<li>What is the balance of the Cash account? (a question)</li>
+<li>Post the entry to the ledger. (a command)</li>
+<li><span class="math inline">\(x\)</span> is prime. (its truth value depends on <span class="math inline">\(x\)</span>)</li>
+</ul>
+<p>The last line is a <strong>predicate</strong>: a statement with a variable that becomes a proposition once we fix the variable to a value, or once a quantifier binds it. Quantifiers are the subject of a later section.</p>
+<p>A sentence can be a proposition even when we do not know its truth value. “There are infinitely many prime pairs” is a proposition, because it is true or false, even though no one yet knows which.</p>
 </section>
-<section id="exercises" class="level2" data-number="11.2">
-<h2 data-number="11.2" class="anchored" data-anchor-id="exercises"><span class="header-section-number">11.2</span> Exercises</h2>
+<section id="connectives-and-truth-tables" class="level2" data-number="11.2">
+<h2 data-number="11.2" class="anchored" data-anchor-id="connectives-and-truth-tables"><span class="header-section-number">11.2</span> Connectives and truth tables</h2>
+<p>From propositions <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span> we build compound propositions with five <strong>logical connectives</strong>.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Symbol</th>
+<th>Name</th>
+<th>Read as</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(\lnot P\)</span></td>
+<td>negation</td>
+<td>not <span class="math inline">\(P\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(P \land Q\)</span></td>
+<td>conjunction</td>
+<td><span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(P \lor Q\)</span></td>
+<td>disjunction</td>
+<td><span class="math inline">\(P\)</span> or <span class="math inline">\(Q\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(P \to Q\)</span></td>
+<td>implication</td>
+<td>if <span class="math inline">\(P\)</span> then <span class="math inline">\(Q\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(P \leftrightarrow Q\)</span></td>
+<td>biconditional</td>
+<td><span class="math inline">\(P\)</span> if and only if <span class="math inline">\(Q\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>A <strong>truth table</strong> lists the truth value of a compound proposition for every combination of truth values of its parts. The five connectives are defined by these tables.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th><span class="math inline">\(P\)</span></th>
+<th><span class="math inline">\(Q\)</span></th>
+<th><span class="math inline">\(\lnot P\)</span></th>
+<th><span class="math inline">\(P \land Q\)</span></th>
+<th><span class="math inline">\(P \lor Q\)</span></th>
+<th><span class="math inline">\(P \to Q\)</span></th>
+<th><span class="math inline">\(P \leftrightarrow Q\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>T</td>
+<td>T</td>
+<td>F</td>
+<td>T</td>
+<td>T</td>
+<td>T</td>
+<td>T</td>
+</tr>
+<tr class="even">
+<td>T</td>
+<td>F</td>
+<td>F</td>
+<td>F</td>
+<td>T</td>
+<td>F</td>
+<td>F</td>
+</tr>
+<tr class="odd">
+<td>F</td>
+<td>T</td>
+<td>T</td>
+<td>F</td>
+<td>T</td>
+<td>T</td>
+<td>F</td>
+</tr>
+<tr class="even">
+<td>F</td>
+<td>F</td>
+<td>T</td>
+<td>F</td>
+<td>F</td>
+<td>T</td>
+<td>T</td>
+</tr>
+</tbody>
+</table>
+<p>Disjunction is inclusive: <span class="math inline">\(P \lor Q\)</span> is true when <span class="math inline">\(P\)</span>, or <span class="math inline">\(Q\)</span>, or both are true. Implication is false in one case only, when <span class="math inline">\(P\)</span> is true and <span class="math inline">\(Q\)</span> is false; whenever <span class="math inline">\(P\)</span> is false the implication is true, a case we call <strong>vacuously true</strong>. In bookkeeping terms, “if an entry is posted, then its debits equal its credits” holds for any entry that was never posted, because the hypothesis fails.</p>
+<p>Two propositions are <strong>logically equivalent</strong>, written <span class="math inline">\(\equiv\)</span>, when they have the same truth value in every row of the truth table. We prove an equivalence by filling in the table and checking that the two columns agree. These equivalences recur throughout the book.</p>
 <ul>
-<li>To be written.</li>
+<li>Double negation: <span class="math inline">\(\lnot\lnot P \equiv P\)</span>.</li>
+<li>De Morgan’s laws: <span class="math inline">\(\lnot(P \land Q) \equiv \lnot P \lor \lnot Q\)</span> and <span class="math inline">\(\lnot(P \lor Q) \equiv \lnot P \land \lnot Q\)</span>.</li>
 </ul>
+<p>Here is the truth table that proves the second De Morgan law.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th><span class="math inline">\(P\)</span></th>
+<th><span class="math inline">\(Q\)</span></th>
+<th><span class="math inline">\(P \lor Q\)</span></th>
+<th><span class="math inline">\(\lnot(P \lor Q)\)</span></th>
+<th><span class="math inline">\(\lnot P\)</span></th>
+<th><span class="math inline">\(\lnot Q\)</span></th>
+<th><span class="math inline">\(\lnot P \land \lnot Q\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>T</td>
+<td>T</td>
+<td>T</td>
+<td>F</td>
+<td>F</td>
+<td>F</td>
+<td>F</td>
+</tr>
+<tr class="even">
+<td>T</td>
+<td>F</td>
+<td>T</td>
+<td>F</td>
+<td>F</td>
+<td>T</td>
+<td>F</td>
+</tr>
+<tr class="odd">
+<td>F</td>
+<td>T</td>
+<td>T</td>
+<td>F</td>
+<td>T</td>
+<td>F</td>
+<td>F</td>
+</tr>
+<tr class="even">
+<td>F</td>
+<td>F</td>
+<td>F</td>
+<td>T</td>
+<td>T</td>
+<td>T</td>
+<td>T</td>
+</tr>
+</tbody>
+</table>
+<p>The column for <span class="math inline">\(\lnot(P \lor Q)\)</span> and the column for <span class="math inline">\(\lnot P \land \lnot Q\)</span> are identical, so the two propositions are equivalent.</p>
 </section>
-<section id="formalization" class="level2" data-number="11.3">
-<h2 data-number="11.3" class="anchored" data-anchor-id="formalization"><span class="header-section-number">11.3</span> Formalization</h2>
+<section id="quantifiers" class="level2" data-number="11.3">
+<h2 data-number="11.3" class="anchored" data-anchor-id="quantifiers"><span class="header-section-number">11.3</span> Quantifiers</h2>
+<p>A predicate <span class="math inline">\(P(x)\)</span> draws its variable <span class="math inline">\(x\)</span> from a set <span class="math inline">\(D\)</span>, the <strong>domain</strong>. Two <strong>quantifiers</strong> turn a predicate into a proposition.</p>
 <ul>
-<li>The Lean file for this chapter will be added under <code>lean/BokiAlgebra/</code>.</li>
+<li>The universal quantifier: <span class="math inline">\(\forall x \in D,\ P(x)\)</span> reads “for every <span class="math inline">\(x\)</span> in <span class="math inline">\(D\)</span>, <span class="math inline">\(P(x)\)</span>”. It is true when <span class="math inline">\(P(x)\)</span> holds for every member of <span class="math inline">\(D\)</span>.</li>
+<li>The existential quantifier: <span class="math inline">\(\exists x \in D,\ P(x)\)</span> reads “there exists an <span class="math inline">\(x\)</span> in <span class="math inline">\(D\)</span> such that <span class="math inline">\(P(x)\)</span>”. It is true when <span class="math inline">\(P(x)\)</span> holds for at least one member of <span class="math inline">\(D\)</span>.</li>
 </ul>
+<p>In <span class="math inline">\(\forall x \in D,\ P(x)\)</span> the variable <span class="math inline">\(x\)</span> is <strong>bound</strong>: it is a placeholder for the members of <span class="math inline">\(D\)</span>, and the proposition means the same thing if we rename it <span class="math inline">\(y\)</span>. A variable that is not bound is <strong>free</strong>, and a statement with a free variable is a predicate, not yet a proposition.</p>
+<p>To negate a quantified statement, swap the quantifier and push the negation inward.</p>
+<p><span class="math display">\[\lnot(\forall x \in D,\ P(x)) \equiv \exists x \in D,\ \lnot P(x),\]</span> <span class="math display">\[\lnot(\exists x \in D,\ P(x)) \equiv \forall x \in D,\ \lnot P(x).\]</span></p>
+<p>“Not every account balances” means “some account fails to balance”; “no account balances” means “every account fails to balance”. These two laws are the quantifier form of De Morgan’s laws, and we use them whenever we describe what it means for a rule to fail.</p>
+</section>
+<section id="the-balance-rule-as-a-proposition" class="level2" data-number="11.4">
+<h2 data-number="11.4" class="anchored" data-anchor-id="the-balance-rule-as-a-proposition"><span class="header-section-number">11.4</span> The balance rule as a proposition</h2>
+<p>We can now state the rule that the rest of the book builds on. Part II defines these bookkeeping terms in full (<a href="../p02-bookkeeping/01-what-is-bookkeeping.html" class="quarto-xref"><span>Chapter 19</span></a>); here we need only enough to write the rule down.</p>
+<p>Fix a finite set <span class="math inline">\(A\)</span> of <strong>accounts</strong>. A <strong>journal entry</strong> <span class="math inline">\(e\)</span> records one transaction by assigning to each account <span class="math inline">\(a \in A\)</span> a <strong>debit</strong> amount <span class="math inline">\(d_e(a) \ge 0\)</span> and a <strong>credit</strong> amount <span class="math inline">\(c_e(a) \ge 0\)</span>, both zero for the accounts the transaction does not touch. The <strong>balance rule</strong> for a single entry says that its total debit equals its total credit: <span class="math display">\[\sum_{a \in A} d_e(a) = \sum_{a \in A} c_e(a).\]</span></p>
+<p>A <strong>journal</strong> is a finite list of entries <span class="math inline">\(e_1, \dots, e_n\)</span>. The balance rule for the whole journal is a universally quantified proposition: <span class="math display">\[\forall i \in \{1, \dots, n\},\ \sum_{a \in A} d_{e_i}(a) = \sum_{a \in A} c_{e_i}(a).\]</span></p>
+<p>Its negation describes the error a bookkeeper hunts for, an entry whose two sides disagree: <span class="math display">\[\exists i \in \{1, \dots, n\},\ \sum_{a \in A} d_{e_i}(a) \ne \sum_{a \in A} c_{e_i}(a).\]</span></p>
+<p>The balance rule is the double-entry principle. Ellerman phrases it as the requirement that “each transaction must be recorded with equal debits and credits” <span class="citation" data-cites="ellerman2014">(<a href="../../appendix/f-references.html#ref-ellerman2014" role="doc-biblioref">Ellerman 2014</a>)</span>, and encodes each entry so that its two sides cancel to a single zero element. Part IV turns that encoding into an equation in a group (<a href="../p04-pacioli/02-pacioli-group.html" class="quarto-xref"><span>Chapter 36</span></a>), and the same rule reappears as the accounting equation <span class="math inline">\(\text{Assets} = \text{Liabilities} + \text{Equity}\)</span> (<a href="../p02-bookkeeping/02-accounting-equation.html" class="quarto-xref"><span>Chapter 20</span></a>). For now it is a proposition in the language of this chapter.</p>
+</section>
+<section id="exercises" class="level2" data-number="11.5">
+<h2 data-number="11.5" class="anchored" data-anchor-id="exercises"><span class="header-section-number">11.5</span> Exercises</h2>
+<p>By hand.</p>
+<ol type="1">
+<li>Write the truth table for <span class="math inline">\((P \to Q) \leftrightarrow (\lnot P \lor Q)\)</span> and conclude that <span class="math inline">\(P \to Q\)</span> and <span class="math inline">\(\lnot P \lor Q\)</span> are logically equivalent.</li>
+<li>Prove the first De Morgan law, <span class="math inline">\(\lnot(P \land Q) \equiv \lnot P \lor \lnot Q\)</span>, by truth table.</li>
+<li>Negate the statement “every account with a nonzero balance appears in the trial balance”, and read your negation aloud as a plain English sentence.</li>
+<li>Let <span class="math inline">\(D = \{1, 2\}\)</span> and let <span class="math inline">\(P(x, y)\)</span> be “<span class="math inline">\(x = y\)</span>”. Write out <span class="math inline">\(\forall x \in D,\ \exists y \in D,\ P(x,y)\)</span> and <span class="math inline">\(\exists y \in D,\ \forall x \in D,\ P(x,y)\)</span> in full, and decide the truth value of each. Do the two statements mean the same thing?</li>
+</ol>
+<p>On the running bookkeeping example.</p>
+<ol start="5" type="1">
+<li>Write the balance rule for a single entry <span class="math inline">\(e\)</span> as a proposition using the <span class="math inline">\(\sum\)</span> notation above, then write its negation.</li>
+<li>State “<span class="math inline">\(\text{Assets} = \text{Liabilities} + \text{Equity}\)</span>” as a proposition about three amounts. Give its truth value for the amounts <span class="math inline">\((15{,}000,\ 10{,}000,\ 5{,}000)\)</span> and for <span class="math inline">\((15{,}000,\ 10{,}000,\ 4{,}000)\)</span>.</li>
+</ol>
+</section>
+<section id="formalization" class="level2" data-number="11.6">
+<h2 data-number="11.6" class="anchored" data-anchor-id="formalization"><span class="header-section-number">11.6</span> Formalization</h2>
+<p>In Lean we can write these propositions and have the machine check their proofs. The file <code>lean/BokiAlgebra/Logic.lean</code> formalizes the connective and quantifier laws of this chapter together with the balance rule.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode lean code-with-copy"><code class="sourceCode lean4"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">module</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="kw">namespace</span> BokiAlgebra.Logic</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="kw">theorem</span> and_comm_imp (p q : <span class="dt">Prop</span>) : p ∧ q → q ∧ p := <span class="kw">by</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  intro h</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  exact ⟨h.<span class="dv">2</span>, h.<span class="dv">1</span>⟩</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="kw">theorem</span> not_or_iff (p q : <span class="dt">Prop</span>) : ¬(p ∨ q) ↔ ¬p ∧ ¬q := <span class="kw">by</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  constructor</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  · intro h</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    exact ⟨fun hp =&gt; h (Or.inl hp), <span class="kw">fun</span> hq =&gt; h (Or.inr hq)⟩</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  · intro h hpq</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    cases hpq <span class="kw">with</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    | inl hp =&gt; exact h.<span class="dv">1</span> hp</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    | inr hq =&gt; exact h.<span class="dv">2</span> hq</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="kw">theorem</span> not_exists_iff {α : <span class="dt">Type</span>} (P : α → <span class="dt">Prop</span>) :</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    (¬ ∃ x, P x) ↔ ∀ x, ¬ P x := <span class="kw">by</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>  constructor</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>  · intro h x hx</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    exact h ⟨x, hx⟩</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>  · intro h hex</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>    cases hex <span class="kw">with</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>    | intro x hx =&gt; exact h x hx</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> Balanced {Entry : <span class="dt">Type</span>} (debit credit : Entry → Nat) : <span class="dt">Prop</span> :=</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>  ∀ e, debit e = credit e</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="kw">theorem</span> balanced_entry {Entry : <span class="dt">Type</span>} (debit credit : Entry → Nat)</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>    (h : Balanced debit credit) (e : Entry) : debit e = credit e :=</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>  h e</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> AccountingEquation (assets liabilities equity : Int) : <span class="dt">Prop</span> :=</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>  assets = liabilities + equity</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a><span class="kw">theorem</span> beginning_balance_sheet : AccountingEquation <span class="dv">15000</span> <span class="dv">10000</span> <span class="dv">5000</span> := <span class="kw">by</span></span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>  unfold AccountingEquation</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>  decide</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span> BokiAlgebra.Logic</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The file opens with the <code>module</code> keyword and a namespace, which Part XI explains (<a href="../p11-lean/01-lean-basics.html" class="quarto-xref"><span>Chapter 83</span></a>). The theorem <code>and_comm_imp</code> is a connective law; <code>not_or_iff</code> is the second De Morgan law; and <code>not_exists_iff</code> is one of the quantifier negations. The definition <code>Balanced</code> states the balance rule as a universal proposition, and <code>balanced_entry</code> applies it to a single entry. Finally <code>AccountingEquation</code> writes the accounting equation as a proposition about three integers, and <code>beginning_balance_sheet</code> has Lean check that <span class="math inline">\(15{,}000 = 10{,}000 + 5{,}000\)</span>. Part XI teaches Lean itself from the beginning (<a href="../p11-lean/01-lean-basics.html" class="quarto-xref"><span>Chapter 83</span></a>); this chapter only previews it.</p>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-ellerman2014" class="csl-entry" role="listitem">
+Ellerman, David. 2014. <span>“On Double-Entry Bookkeeping: The Mathematical Treatment.”</span> <em>Accounting Education</em> 23 (5): 483–501. <a href="https://doi.org/10.1080/09639284.2014.949803">https://doi.org/10.1080/09639284.2014.949803</a>.
+</div>
+</div>
 </section>
 
 </main> <!-- /main -->

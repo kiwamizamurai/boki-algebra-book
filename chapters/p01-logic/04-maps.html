@@ -27,7 +27,61 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -50,9 +104,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-e3a0307bf87dea633ae254d873c6233f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-21d6fceeb25172fe2fb34cb0b56a437d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-e3a0307bf87dea633ae254d873c6233f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-646ce25bfb392e3c7e01cc0979b35866.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-a46ce148ac04c06f1f17ba40ea775dde.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-646ce25bfb392e3c7e01cc0979b35866.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -81,6 +135,35 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -1154,9 +1237,11 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#planned-sections" id="toc-planned-sections" class="nav-link active" data-scroll-target="#planned-sections"><span class="header-section-number">14.1</span> Planned sections</a></li>
-  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">14.2</span> Exercises</a></li>
-  <li><a href="#formalization" id="toc-formalization" class="nav-link" data-scroll-target="#formalization"><span class="header-section-number">14.3</span> Formalization</a></li>
+  <li><a href="#maps-domain-codomain-and-image" id="toc-maps-domain-codomain-and-image" class="nav-link active" data-scroll-target="#maps-domain-codomain-and-image"><span class="header-section-number">14.1</span> Maps, domain, codomain, and image</a></li>
+  <li><a href="#injective-surjective-and-bijective" id="toc-injective-surjective-and-bijective" class="nav-link" data-scroll-target="#injective-surjective-and-bijective"><span class="header-section-number">14.2</span> Injective, surjective, and bijective</a></li>
+  <li><a href="#composition-identity-and-inverse" id="toc-composition-identity-and-inverse" class="nav-link" data-scroll-target="#composition-identity-and-inverse"><span class="header-section-number">14.3</span> Composition, identity, and inverse</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">14.4</span> Exercises</a></li>
+  <li><a href="#formalization" id="toc-formalization" class="nav-link" data-scroll-target="#formalization"><span class="header-section-number">14.5</span> Formalization</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/kiwamizamurai/boki-algebra-book/edit/main/chapters/p01-logic/04-maps.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/kiwamizamurai/boki-algebra-book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/kiwamizamurai/boki-algebra-book/blob/main/chapters/p01-logic/04-maps.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
     </div>
@@ -1184,41 +1269,81 @@ ul.task-list li input[type="checkbox"] {
 
 
 <p>Level: ★</p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Note
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>This chapter is a placeholder. The sections below list what it will cover.</p>
-</div>
-</div>
-<section id="planned-sections" class="level2" data-number="14.1">
-<h2 data-number="14.1" class="anchored" data-anchor-id="planned-sections"><span class="header-section-number">14.1</span> Planned sections</h2>
-<ul>
-<li>Maps, domain, codomain, image, preimage</li>
-<li>Injective, surjective, and bijective maps</li>
-<li>Composition and inverse maps</li>
-<li>Bookkeeping example: a journal entry as a map from accounts to amounts</li>
-</ul>
+<p>Chapter 3 built sets (<a href="03-sets.html" class="quarto-xref"><span>Chapter 13</span></a>); this chapter adds the arrows between them. A <strong>map</strong> sends each element of one set to an element of another, and a journal entry is one: it sends each account to the amount posted to it. We define maps, the ways one map can be special (injective, surjective, bijective), and how maps compose.</p>
+<section id="maps-domain-codomain-and-image" class="level2" data-number="14.1">
+<h2 data-number="14.1" class="anchored" data-anchor-id="maps-domain-codomain-and-image"><span class="header-section-number">14.1</span> Maps, domain, codomain, and image</h2>
+<p>A <strong>map</strong> (or <strong>function</strong>) <span class="math inline">\(f \colon A \to B\)</span> assigns to each element <span class="math inline">\(a \in A\)</span> exactly one element <span class="math inline">\(f(a) \in B\)</span>. The set <span class="math inline">\(A\)</span> is the <strong>domain</strong>, <span class="math inline">\(B\)</span> is the <strong>codomain</strong>, and <span class="math inline">\(f(a)\)</span> is the <strong>value</strong> of <span class="math inline">\(f\)</span> at <span class="math inline">\(a\)</span>. The <strong>image</strong> is the set of values that occur, <span class="math display">\[f(A) = \{\, f(a) \mid a \in A \,\} \subseteq B,\]</span> written with the set-builder notation of Chapter 3. Two maps with the same domain and codomain are <strong>equal</strong> when they agree at every point: <span class="math inline">\(f = g\)</span> when <span class="math inline">\(f(a) = g(a)\)</span> for all <span class="math inline">\(a \in A\)</span>.</p>
+<p>A journal entry is a map. Fix the chart of accounts <span class="math inline">\(A\)</span> from Chapter 3. One entry sends each account to the amount posted to it, with debits counted positive and credits negative, so it is a map <span class="math display">\[e \colon A \to \mathbb{Z}, \qquad e(a) = (\text{debit to } a) - (\text{credit to } a),\]</span> equal to zero at every account the transaction leaves untouched. In this signed form the balance rule of Chapter 1 (<a href="01-propositions.html" class="quarto-xref"><span>Chapter 11</span></a>) reads <span class="math display">\[\sum_{a \in A} e(a) = 0,\]</span> since the debits and the credits each sum to the same total. Ellerman calls such a signed, zero-summing record a zero-row <span class="citation" data-cites="ellerman2014">(<a href="../../appendix/f-references.html#ref-ellerman2014" role="doc-biblioref">Ellerman 2014</a>)</span>. The image <span class="math inline">\(e(A)\)</span> is the set of amounts the entry uses.</p>
 </section>
-<section id="exercises" class="level2" data-number="14.2">
-<h2 data-number="14.2" class="anchored" data-anchor-id="exercises"><span class="header-section-number">14.2</span> Exercises</h2>
+<section id="injective-surjective-and-bijective" class="level2" data-number="14.2">
+<h2 data-number="14.2" class="anchored" data-anchor-id="injective-surjective-and-bijective"><span class="header-section-number">14.2</span> Injective, surjective, and bijective</h2>
+<p>Three properties describe how a map pairs its domain with its codomain.</p>
 <ul>
-<li>To be written.</li>
+<li><strong>Injective</strong> (one-to-one): different inputs give different outputs. Equivalently, <span class="math inline">\(f(a) = f(a')\)</span> forces <span class="math inline">\(a = a'\)</span>.</li>
+<li><strong>Surjective</strong> (onto): every element of the codomain is a value, so <span class="math inline">\(f(A) = B\)</span>.</li>
+<li><strong>Bijective</strong>: both injective and surjective. A bijection matches the elements of <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> one for one.</li>
 </ul>
+<p>The map that sends each account to its name is injective, because distinct accounts carry distinct names. Bijections matter later: Ellerman’s debit map, which sends a T-account <span class="math inline">\([d \mathbin{/\mkern-3mu/} c]\)</span> to the signed number <span class="math inline">\(d - c\)</span>, is a bijection between T-accounts and the integers, and Part IV builds on it (<a href="../p04-pacioli/02-pacioli-group.html" class="quarto-xref"><span>Chapter 36</span></a>).</p>
 </section>
-<section id="formalization" class="level2" data-number="14.3">
-<h2 data-number="14.3" class="anchored" data-anchor-id="formalization"><span class="header-section-number">14.3</span> Formalization</h2>
-<ul>
-<li>The Lean file for this chapter will be added under <code>lean/BokiAlgebra/</code>.</li>
-</ul>
+<section id="composition-identity-and-inverse" class="level2" data-number="14.3">
+<h2 data-number="14.3" class="anchored" data-anchor-id="composition-identity-and-inverse"><span class="header-section-number">14.3</span> Composition, identity, and inverse</h2>
+<p>Maps chain together. Given <span class="math inline">\(f \colon A \to B\)</span> and <span class="math inline">\(g \colon B \to C\)</span>, their <strong>composition</strong> <span class="math inline">\(g \circ f \colon A \to C\)</span> is <span class="math display">\[(g \circ f)(a) = g(f(a)).\]</span> Composition is associative. The <strong>identity map</strong> <span class="math inline">\(\mathrm{id}_A \colon A \to A\)</span> sends every element to itself, <span class="math inline">\(\mathrm{id}_A(a) = a\)</span>, and leaves other maps unchanged under composition. A map <span class="math inline">\(f \colon A \to B\)</span> is bijective exactly when it has an <strong>inverse</strong> <span class="math inline">\(g \colon B \to A\)</span> with <span class="math inline">\(g \circ f = \mathrm{id}_A\)</span> and <span class="math inline">\(f \circ g = \mathrm{id}_B\)</span>. Composition preserves these properties: the composition of two injective maps is injective, and likewise for surjective and bijective maps.</p>
+<p>Reversing a journal entry negates its signed map, sending <span class="math inline">\(e\)</span> to <span class="math inline">\(-e\)</span>. Reversing twice returns the original entry, so reversal is its own inverse. This is the entry-level shadow of the inverse in Part IV, where the T-account <span class="math inline">\([d \mathbin{/\mkern-3mu/} c]\)</span> has inverse <span class="math inline">\([c \mathbin{/\mkern-3mu/} d]\)</span> (<a href="../p04-pacioli/02-pacioli-group.html" class="quarto-xref"><span>Chapter 36</span></a>).</p>
+</section>
+<section id="exercises" class="level2" data-number="14.4">
+<h2 data-number="14.4" class="anchored" data-anchor-id="exercises"><span class="header-section-number">14.4</span> Exercises</h2>
+<p>By hand.</p>
+<ol type="1">
+<li>For <span class="math inline">\(f \colon \mathbb{Z} \to \mathbb{Z}\)</span> with <span class="math inline">\(f(n) = 2n\)</span>, decide whether <span class="math inline">\(f\)</span> is injective and whether it is surjective.</li>
+<li>Give a map <span class="math inline">\(\mathbb{N} \to \mathbb{N}\)</span> that is surjective but not injective, and one that is injective but not surjective.</li>
+<li>Prove that if <span class="math inline">\(g \circ f\)</span> is injective, then <span class="math inline">\(f\)</span> is injective.</li>
+<li>An entry map <span class="math inline">\(e \colon A \to \mathbb{Z}\)</span> posts the same nonzero amount to two different accounts. Is <span class="math inline">\(e\)</span> injective? Explain.</li>
+</ol>
+<p>On the running bookkeeping example.</p>
+<ol start="5" type="1">
+<li>On the chart <span class="math inline">\(U = \{\text{Cash}, \text{Inventory}, \text{Loan}, \text{Equity}, \text{Sales}\}\)</span>, a <span class="math inline">\(1{,}000\)</span> cash sale debits Cash and credits Sales. Write the signed entry map <span class="math inline">\(e \colon U \to \mathbb{Z}\)</span> by giving <span class="math inline">\(e(a)\)</span> for each account, and check that <span class="math inline">\(\sum_{a \in U} e(a) = 0\)</span>.</li>
+<li>Show that reversing an entry twice returns the original map <span class="math inline">\(e\)</span>.</li>
+</ol>
+</section>
+<section id="formalization" class="level2" data-number="14.5">
+<h2 data-number="14.5" class="anchored" data-anchor-id="formalization"><span class="header-section-number">14.5</span> Formalization</h2>
+<p>The file <code>lean/BokiAlgebra/Maps.lean</code> formalizes the map properties of this chapter and the signed entry map.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode lean code-with-copy"><code class="sourceCode lean4"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">module</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="kw">namespace</span> BokiAlgebra.Maps</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="kw">open</span> Function</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> Bijective {α β : <span class="dt">Type</span>} (f : α → β) : <span class="dt">Prop</span> := Injective f ∧ Surjective f</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="kw">theorem</span> injective_id {α : <span class="dt">Type</span>} : Injective (id : α → α) := <span class="kw">by</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  intro a b h</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  exact h</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="kw">theorem</span> bijective_id {α : <span class="dt">Type</span>} : Bijective (id : α → α) :=</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>  ⟨injective_id, <span class="kw">fun</span> b =&gt; ⟨b, rfl⟩⟩</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="kw">theorem</span> injective_comp {α β γ : <span class="dt">Type</span>} {g : β → γ} {f : α → β}</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    (hg : Injective g) (hf : Injective f) : Injective (g ∘ f) :=</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>  hg.comp hf</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> signed {α : <span class="dt">Type</span>} (debit credit : α → Int) : α → Int :=</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>  <span class="kw">fun</span> a =&gt; debit a - credit a</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="kw">theorem</span> signed_reverse {α : <span class="dt">Type</span>} (debit credit : α → Int) (a : α) :</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>    signed credit debit a = -(signed debit credit a) := <span class="kw">by</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>  unfold signed</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>  omega</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span> BokiAlgebra.Maps</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The line <code>open Function</code> brings Lean’s own <code>Injective</code> and <code>Surjective</code> into scope; they match the definitions above. <code>Bijective</code> is defined here as their conjunction. The theorems <code>injective_id</code> and <code>bijective_id</code> are about the identity map, and <code>injective_comp</code> is the composition law, which reuses Lean’s <code>Injective.comp</code>. The definition <code>signed</code> is the signed entry map <span class="math inline">\(e(a) = \text{debit}(a) - \text{credit}(a)\)</span>, and <code>signed_reverse</code> proves that reversing an entry, which swaps its debit and credit sides, negates that map. Part XI teaches Lean from the beginning (<a href="../p11-lean/01-lean-basics.html" class="quarto-xref"><span>Chapter 83</span></a>); this chapter only previews it.</p>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-ellerman2014" class="csl-entry" role="listitem">
+Ellerman, David. 2014. <span>“On Double-Entry Bookkeeping: The Mathematical Treatment.”</span> <em>Accounting Education</em> 23 (5): 483–501. <a href="https://doi.org/10.1080/09639284.2014.949803">https://doi.org/10.1080/09639284.2014.949803</a>.
+</div>
+</div>
 </section>
 
 </main> <!-- /main -->

@@ -593,18 +593,51 @@
     "href": "chapters/p01-logic/01-propositions.html",
     "title": "11  Propositions and Logic",
     "section": "",
-    "text": "11.1 Planned sections\nLevel: ★",
+    "text": "11.1 Propositions and truth values\nLevel: ★\nMathematics makes its claims precise, then proves them. This chapter fixes the language we need for both: propositions, the connectives that join them, and the quantifiers that let a claim range over a whole set. The running example is the central rule of double-entry bookkeeping, that the debits of an entry equal its credits. Here we write that rule as a precise proposition; later parts turn it into a theorem about a group (Chapter 36).\nA proposition is a declarative sentence that is either true or false, and not both. Its truth value is one of \\(\\mathrm{T}\\) (true) and \\(\\mathrm{F}\\) (false).\nThese are propositions.\nThese are not propositions.\nThe last line is a predicate: a statement with a variable that becomes a proposition once we fix the variable to a value, or once a quantifier binds it. Quantifiers are the subject of a later section.\nA sentence can be a proposition even when we do not know its truth value. “There are infinitely many prime pairs” is a proposition, because it is true or false, even though no one yet knows which.",
     "crumbs": [
       "Part I: The Language of Mathematics and Proof",
       "<span class='chapter-number'>11</span>  <span class='chapter-title'>Propositions and Logic</span>"
     ]
   },
   {
-    "objectID": "chapters/p01-logic/01-propositions.html#planned-sections",
-    "href": "chapters/p01-logic/01-propositions.html#planned-sections",
+    "objectID": "chapters/p01-logic/01-propositions.html#propositions-and-truth-values",
+    "href": "chapters/p01-logic/01-propositions.html#propositions-and-truth-values",
     "title": "11  Propositions and Logic",
     "section": "",
-    "text": "Propositions and truth values\nConnectives: and, or, not, implies; truth tables\nQuantifiers: for all, there exists; negating quantified statements\nBookkeeping example: stating the balance rule as a quantified proposition",
+    "text": "\\(7\\) is a prime number. (true)\nEvery integer is even. (false)\nIn an entry that records a \\(1{,}000\\) cash sale, the debit to Cash equals the credit to Sales. (true or false of a given entry)\n\n\n\nWhat is the balance of the Cash account? (a question)\nPost the entry to the ledger. (a command)\n\\(x\\) is prime. (its truth value depends on \\(x\\))",
+    "crumbs": [
+      "Part I: The Language of Mathematics and Proof",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Propositions and Logic</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/p01-logic/01-propositions.html#connectives-and-truth-tables",
+    "href": "chapters/p01-logic/01-propositions.html#connectives-and-truth-tables",
+    "title": "11  Propositions and Logic",
+    "section": "11.2 Connectives and truth tables",
+    "text": "11.2 Connectives and truth tables\nFrom propositions \\(P\\) and \\(Q\\) we build compound propositions with five logical connectives.\n\n\n\nSymbol\nName\nRead as\n\n\n\n\n\\(\\lnot P\\)\nnegation\nnot \\(P\\)\n\n\n\\(P \\land Q\\)\nconjunction\n\\(P\\) and \\(Q\\)\n\n\n\\(P \\lor Q\\)\ndisjunction\n\\(P\\) or \\(Q\\)\n\n\n\\(P \\to Q\\)\nimplication\nif \\(P\\) then \\(Q\\)\n\n\n\\(P \\leftrightarrow Q\\)\nbiconditional\n\\(P\\) if and only if \\(Q\\)\n\n\n\nA truth table lists the truth value of a compound proposition for every combination of truth values of its parts. The five connectives are defined by these tables.\n\n\n\n\n\n\n\n\n\n\n\n\n\\(P\\)\n\\(Q\\)\n\\(\\lnot P\\)\n\\(P \\land Q\\)\n\\(P \\lor Q\\)\n\\(P \\to Q\\)\n\\(P \\leftrightarrow Q\\)\n\n\n\n\nT\nT\nF\nT\nT\nT\nT\n\n\nT\nF\nF\nF\nT\nF\nF\n\n\nF\nT\nT\nF\nT\nT\nF\n\n\nF\nF\nT\nF\nF\nT\nT\n\n\n\nDisjunction is inclusive: \\(P \\lor Q\\) is true when \\(P\\), or \\(Q\\), or both are true. Implication is false in one case only, when \\(P\\) is true and \\(Q\\) is false; whenever \\(P\\) is false the implication is true, a case we call vacuously true. In bookkeeping terms, “if an entry is posted, then its debits equal its credits” holds for any entry that was never posted, because the hypothesis fails.\nTwo propositions are logically equivalent, written \\(\\equiv\\), when they have the same truth value in every row of the truth table. We prove an equivalence by filling in the table and checking that the two columns agree. These equivalences recur throughout the book.\n\nDouble negation: \\(\\lnot\\lnot P \\equiv P\\).\nDe Morgan’s laws: \\(\\lnot(P \\land Q) \\equiv \\lnot P \\lor \\lnot Q\\) and \\(\\lnot(P \\lor Q) \\equiv \\lnot P \\land \\lnot Q\\).\n\nHere is the truth table that proves the second De Morgan law.\n\n\n\n\n\n\n\n\n\n\n\n\n\\(P\\)\n\\(Q\\)\n\\(P \\lor Q\\)\n\\(\\lnot(P \\lor Q)\\)\n\\(\\lnot P\\)\n\\(\\lnot Q\\)\n\\(\\lnot P \\land \\lnot Q\\)\n\n\n\n\nT\nT\nT\nF\nF\nF\nF\n\n\nT\nF\nT\nF\nF\nT\nF\n\n\nF\nT\nT\nF\nT\nF\nF\n\n\nF\nF\nF\nT\nT\nT\nT\n\n\n\nThe column for \\(\\lnot(P \\lor Q)\\) and the column for \\(\\lnot P \\land \\lnot Q\\) are identical, so the two propositions are equivalent.",
+    "crumbs": [
+      "Part I: The Language of Mathematics and Proof",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Propositions and Logic</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/p01-logic/01-propositions.html#quantifiers",
+    "href": "chapters/p01-logic/01-propositions.html#quantifiers",
+    "title": "11  Propositions and Logic",
+    "section": "11.3 Quantifiers",
+    "text": "11.3 Quantifiers\nA predicate \\(P(x)\\) draws its variable \\(x\\) from a set \\(D\\), the domain. Two quantifiers turn a predicate into a proposition.\n\nThe universal quantifier: \\(\\forall x \\in D,\\ P(x)\\) reads “for every \\(x\\) in \\(D\\), \\(P(x)\\)”. It is true when \\(P(x)\\) holds for every member of \\(D\\).\nThe existential quantifier: \\(\\exists x \\in D,\\ P(x)\\) reads “there exists an \\(x\\) in \\(D\\) such that \\(P(x)\\)”. It is true when \\(P(x)\\) holds for at least one member of \\(D\\).\n\nIn \\(\\forall x \\in D,\\ P(x)\\) the variable \\(x\\) is bound: it is a placeholder for the members of \\(D\\), and the proposition means the same thing if we rename it \\(y\\). A variable that is not bound is free, and a statement with a free variable is a predicate, not yet a proposition.\nTo negate a quantified statement, swap the quantifier and push the negation inward.\n\\[\\lnot(\\forall x \\in D,\\ P(x)) \\equiv \\exists x \\in D,\\ \\lnot P(x),\\] \\[\\lnot(\\exists x \\in D,\\ P(x)) \\equiv \\forall x \\in D,\\ \\lnot P(x).\\]\n“Not every account balances” means “some account fails to balance”; “no account balances” means “every account fails to balance”. These two laws are the quantifier form of De Morgan’s laws, and we use them whenever we describe what it means for a rule to fail.",
+    "crumbs": [
+      "Part I: The Language of Mathematics and Proof",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Propositions and Logic</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/p01-logic/01-propositions.html#the-balance-rule-as-a-proposition",
+    "href": "chapters/p01-logic/01-propositions.html#the-balance-rule-as-a-proposition",
+    "title": "11  Propositions and Logic",
+    "section": "11.4 The balance rule as a proposition",
+    "text": "11.4 The balance rule as a proposition\nWe can now state the rule that the rest of the book builds on. Part II defines these bookkeeping terms in full (Chapter 19); here we need only enough to write the rule down.\nFix a finite set \\(A\\) of accounts. A journal entry \\(e\\) records one transaction by assigning to each account \\(a \\in A\\) a debit amount \\(d_e(a) \\ge 0\\) and a credit amount \\(c_e(a) \\ge 0\\), both zero for the accounts the transaction does not touch. The balance rule for a single entry says that its total debit equals its total credit: \\[\\sum_{a \\in A} d_e(a) = \\sum_{a \\in A} c_e(a).\\]\nA journal is a finite list of entries \\(e_1, \\dots, e_n\\). The balance rule for the whole journal is a universally quantified proposition: \\[\\forall i \\in \\{1, \\dots, n\\},\\ \\sum_{a \\in A} d_{e_i}(a) = \\sum_{a \\in A} c_{e_i}(a).\\]\nIts negation describes the error a bookkeeper hunts for, an entry whose two sides disagree: \\[\\exists i \\in \\{1, \\dots, n\\},\\ \\sum_{a \\in A} d_{e_i}(a) \\ne \\sum_{a \\in A} c_{e_i}(a).\\]\nThe balance rule is the double-entry principle. Ellerman phrases it as the requirement that “each transaction must be recorded with equal debits and credits” (Ellerman 2014), and encodes each entry so that its two sides cancel to a single zero element. Part IV turns that encoding into an equation in a group (Chapter 36), and the same rule reappears as the accounting equation \\(\\text{Assets} = \\text{Liabilities} + \\text{Equity}\\) (Chapter 20). For now it is a proposition in the language of this chapter.",
     "crumbs": [
       "Part I: The Language of Mathematics and Proof",
       "<span class='chapter-number'>11</span>  <span class='chapter-title'>Propositions and Logic</span>"
@@ -614,8 +647,8 @@
     "objectID": "chapters/p01-logic/01-propositions.html#exercises",
     "href": "chapters/p01-logic/01-propositions.html#exercises",
     "title": "11  Propositions and Logic",
-    "section": "11.2 Exercises",
-    "text": "11.2 Exercises\n\nTo be written.",
+    "section": "11.5 Exercises",
+    "text": "11.5 Exercises\nBy hand.\n\nWrite the truth table for \\((P \\to Q) \\leftrightarrow (\\lnot P \\lor Q)\\) and conclude that \\(P \\to Q\\) and \\(\\lnot P \\lor Q\\) are logically equivalent.\nProve the first De Morgan law, \\(\\lnot(P \\land Q) \\equiv \\lnot P \\lor \\lnot Q\\), by truth table.\nNegate the statement “every account with a nonzero balance appears in the trial balance”, and read your negation aloud as a plain English sentence.\nLet \\(D = \\{1, 2\\}\\) and let \\(P(x, y)\\) be “\\(x = y\\)”. Write out \\(\\forall x \\in D,\\ \\exists y \\in D,\\ P(x,y)\\) and \\(\\exists y \\in D,\\ \\forall x \\in D,\\ P(x,y)\\) in full, and decide the truth value of each. Do the two statements mean the same thing?\n\nOn the running bookkeeping example.\n\nWrite the balance rule for a single entry \\(e\\) as a proposition using the \\(\\sum\\) notation above, then write its negation.\nState “\\(\\text{Assets} = \\text{Liabilities} + \\text{Equity}\\)” as a proposition about three amounts. Give its truth value for the amounts \\((15{,}000,\\ 10{,}000,\\ 5{,}000)\\) and for \\((15{,}000,\\ 10{,}000,\\ 4{,}000)\\).",
     "crumbs": [
       "Part I: The Language of Mathematics and Proof",
       "<span class='chapter-number'>11</span>  <span class='chapter-title'>Propositions and Logic</span>"
@@ -625,8 +658,8 @@
     "objectID": "chapters/p01-logic/01-propositions.html#formalization",
     "href": "chapters/p01-logic/01-propositions.html#formalization",
     "title": "11  Propositions and Logic",
-    "section": "11.3 Formalization",
-    "text": "11.3 Formalization\n\nThe Lean file for this chapter will be added under lean/BokiAlgebra/.",
+    "section": "11.6 Formalization",
+    "text": "11.6 Formalization\nIn Lean we can write these propositions and have the machine check their proofs. The file lean/BokiAlgebra/Logic.lean formalizes the connective and quantifier laws of this chapter together with the balance rule.\nmodule\n\nnamespace BokiAlgebra.Logic\n\ntheorem and_comm_imp (p q : Prop) : p ∧ q → q ∧ p := by\n  intro h\n  exact ⟨h.2, h.1⟩\n\ntheorem not_or_iff (p q : Prop) : ¬(p ∨ q) ↔ ¬p ∧ ¬q := by\n  constructor\n  · intro h\n    exact ⟨fun hp =&gt; h (Or.inl hp), fun hq =&gt; h (Or.inr hq)⟩\n  · intro h hpq\n    cases hpq with\n    | inl hp =&gt; exact h.1 hp\n    | inr hq =&gt; exact h.2 hq\n\ntheorem not_exists_iff {α : Type} (P : α → Prop) :\n    (¬ ∃ x, P x) ↔ ∀ x, ¬ P x := by\n  constructor\n  · intro h x hx\n    exact h ⟨x, hx⟩\n  · intro h hex\n    cases hex with\n    | intro x hx =&gt; exact h x hx\n\ndef Balanced {Entry : Type} (debit credit : Entry → Nat) : Prop :=\n  ∀ e, debit e = credit e\n\ntheorem balanced_entry {Entry : Type} (debit credit : Entry → Nat)\n    (h : Balanced debit credit) (e : Entry) : debit e = credit e :=\n  h e\n\ndef AccountingEquation (assets liabilities equity : Int) : Prop :=\n  assets = liabilities + equity\n\ntheorem beginning_balance_sheet : AccountingEquation 15000 10000 5000 := by\n  unfold AccountingEquation\n  decide\n\nend BokiAlgebra.Logic\nThe file opens with the module keyword and a namespace, which Part XI explains (Chapter 83). The theorem and_comm_imp is a connective law; not_or_iff is the second De Morgan law; and not_exists_iff is one of the quantifier negations. The definition Balanced states the balance rule as a universal proposition, and balanced_entry applies it to a single entry. Finally AccountingEquation writes the accounting equation as a proposition about three integers, and beginning_balance_sheet has Lean check that \\(15{,}000 = 10{,}000 + 5{,}000\\). Part XI teaches Lean itself from the beginning (Chapter 83); this chapter only previews it.\n\n\n\n\nEllerman, David. 2014. “On Double-Entry Bookkeeping: The Mathematical Treatment.” Accounting Education 23 (5): 483–501. https://doi.org/10.1080/09639284.2014.949803.",
     "crumbs": [
       "Part I: The Language of Mathematics and Proof",
       "<span class='chapter-number'>11</span>  <span class='chapter-title'>Propositions and Logic</span>"
@@ -637,18 +670,18 @@
     "href": "chapters/p01-logic/02-proofs.html",
     "title": "12  Writing Proofs",
     "section": "",
-    "text": "12.1 Planned sections\nLevel: ★",
+    "text": "12.1 Four shapes of proof\nLevel: ★\nChapter 1 gave us the language of propositions (Chapter 11). A proof derives a proposition from definitions, from stated assumptions, and from results already proved, in steps a reader can check. A proposition with a proof is a theorem. This chapter covers the shapes most proofs take, how to read and write one, and a first proof checked by machine in Lean. The running example is the balance rule from Chapter 1: we prove that posting two entries keeps the books in balance.\nMost proofs in this book follow one of four shapes.\nDirect proof. To prove \\(P \\to Q\\), assume \\(P\\) and derive \\(Q\\). For the bookkeeping example, let entry \\(e\\) have total debit \\(D_1\\) and total credit \\(C_1\\), and let entry \\(f\\) have total debit \\(D_2\\) and total credit \\(C_2\\). Suppose both entries balance, so \\(D_1 = C_1\\) and \\(D_2 = C_2\\). Posting both records a combined total debit \\(D_1 + D_2\\) and total credit \\(C_1 + C_2\\), and \\[D_1 + D_2 = C_1 + C_2\\] because we may substitute \\(C_1\\) for \\(D_1\\) and \\(C_2\\) for \\(D_2\\). So the combined record balances. A pure-mathematics example runs the same way: if \\(n\\) is even, then \\(n = 2k\\) for some integer \\(k\\), so \\(n^2 = 4k^2 = 2(2k^2)\\), which is even.\nContrapositive. The implication \\(P \\to Q\\) is logically equivalent to \\(\\lnot Q \\to \\lnot P\\), as the truth table in Chapter 1 shows. To prove the first, it is enough to prove the second. The claim “if every entry balances, then the trial balance balances” has the contrapositive “if the trial balance does not balance, then some entry does not balance”, and this is how a bookkeeper turns a failed trial balance into a search for the entry at fault. In mathematics, “if \\(n^2\\) is even then \\(n\\) is even” is awkward to prove directly but immediate by its contrapositive, “if \\(n\\) is odd then \\(n^2\\) is odd”.\nProof by contradiction. To prove \\(P\\), assume \\(\\lnot P\\) and derive a contradiction, a proposition that is both claimed and denied. Since the assumption leads to something false, the assumption was false, so \\(P\\) holds. For example, there is no largest integer: if \\(N\\) were the largest, then \\(N + 1\\) would be a larger integer, contradicting the choice of \\(N\\).\nProof by cases. To prove \\(P\\), split the possibilities into cases that cover everything, and prove \\(P\\) in each. For example, \\(n(n+1)\\) is even for every integer \\(n\\). If \\(n\\) is even, the product is even; if \\(n\\) is odd, then \\(n + 1\\) is even, so the product is even again. The two cases exhaust the integers, so the claim holds for all of them.",
     "crumbs": [
       "Part I: The Language of Mathematics and Proof",
       "<span class='chapter-number'>12</span>  <span class='chapter-title'>Writing Proofs</span>"
     ]
   },
   {
-    "objectID": "chapters/p01-logic/02-proofs.html#planned-sections",
-    "href": "chapters/p01-logic/02-proofs.html#planned-sections",
+    "objectID": "chapters/p01-logic/02-proofs.html#reading-and-writing-a-proof",
+    "href": "chapters/p01-logic/02-proofs.html#reading-and-writing-a-proof",
     "title": "12  Writing Proofs",
-    "section": "",
-    "text": "Direct proof, contrapositive, contradiction, and proof by cases\nHow to read and write a proof\nA first proof in Lean: definitions, theorem, and simple tactics",
+    "section": "12.2 Reading and writing a proof",
+    "text": "12.2 Reading and writing a proof\nTo read a proof, separate what it assumes from what it must show. Mark the hypotheses, mark the goal, and check that each step follows from a definition or an earlier result. When a step is unclear, expand a definition and look again; most gaps close once a defined term is replaced by its meaning.\nTo write a proof, state the hypotheses and the goal, name the shape you will use, and keep each step small enough to check on its own. Stop when the goal is reached. A good proof is a sequence another reader can follow and confirm, step by step, whether that reader is a person or a machine.",
     "crumbs": [
       "Part I: The Language of Mathematics and Proof",
       "<span class='chapter-number'>12</span>  <span class='chapter-title'>Writing Proofs</span>"
@@ -658,8 +691,8 @@
     "objectID": "chapters/p01-logic/02-proofs.html#exercises",
     "href": "chapters/p01-logic/02-proofs.html#exercises",
     "title": "12  Writing Proofs",
-    "section": "12.2 Exercises",
-    "text": "12.2 Exercises\n\nTo be written.",
+    "section": "12.3 Exercises",
+    "text": "12.3 Exercises\nBy hand.\n\nProve directly that if \\(m\\) and \\(n\\) are even, then \\(m + n\\) is even.\nProve by contrapositive that if \\(n^2\\) is odd, then \\(n\\) is odd.\nProve by contradiction that there is no smallest positive rational number.\nProve by cases that \\(n^2 - n\\) is even for every integer \\(n\\).\n\nOn the running bookkeeping example.\n\nState and prove directly that reversing an entry, which swaps its total debit and total credit, keeps it in balance.\nWrite the contrapositive of “if every entry in the journal balances, then the total debit equals the total credit”, and explain how a bookkeeper uses it to find an error.",
     "crumbs": [
       "Part I: The Language of Mathematics and Proof",
       "<span class='chapter-number'>12</span>  <span class='chapter-title'>Writing Proofs</span>"
@@ -669,8 +702,8 @@
     "objectID": "chapters/p01-logic/02-proofs.html#formalization",
     "href": "chapters/p01-logic/02-proofs.html#formalization",
     "title": "12  Writing Proofs",
-    "section": "12.3 Formalization",
-    "text": "12.3 Formalization\n\nThe Lean file for this chapter will be added under lean/BokiAlgebra/.",
+    "section": "12.4 Formalization",
+    "text": "12.4 Formalization\nA proof assistant checks a proof written in a formal language. In Lean we state a theorem and build its proof from tactics, small commands that transform the goal; Lean accepts the theorem only when the tactics reduce the goal to something already settled. The file lean/BokiAlgebra/Proofs.lean formalizes the proofs above.\nmodule\n\nnamespace BokiAlgebra.Proofs\n\ndef Balances (debit credit : Int) : Prop := debit = credit\n\ntheorem balances_add (d₁ c₁ d₂ c₂ : Int)\n    (h₁ : Balances d₁ c₁) (h₂ : Balances d₂ c₂) :\n    Balances (d₁ + d₂) (c₁ + c₂) := by\n  unfold Balances at *\n  rw [h₁, h₂]\n\ntheorem not_balances_of_ne (debit credit : Int)\n    (h : debit ≠ credit) : ¬ Balances debit credit :=\n  h\n\ntheorem zero_or_pos (n : Nat) : n = 0 ∨ 0 &lt; n := by\n  cases n with\n  | zero =&gt; exact Or.inl rfl\n  | succ k =&gt; exact Or.inr (Nat.succ_pos k)\n\nend BokiAlgebra.Proofs\nThe definition Balances says that an entry’s two totals balance when they are equal. The theorem balances_add is the direct proof that posting two balanced entries leaves the combined record in balance: unfold Balances at * replaces Balances by its definition in both hypotheses and goal, and rw [h₁, h₂] rewrites with the two equalities until the goal reads \\(c_1 + c_2 = c_1 + c_2\\). The theorem not_balances_of_ne records that an entry whose totals differ fails to balance, the negation we met in Chapter 1. The theorem zero_or_pos is a proof by cases on a natural number: cases n splits the proof into \\(n = 0\\) and \\(n = k + 1\\), and we prove the disjunction in each. Lean checks these with lake build, and a proof that does not hold does not compile. Part XI teaches Lean from the beginning (Chapter 83); this chapter only previews it.",
     "crumbs": [
       "Part I: The Language of Mathematics and Proof",
       "<span class='chapter-number'>12</span>  <span class='chapter-title'>Writing Proofs</span>"
@@ -681,18 +714,29 @@
     "href": "chapters/p01-logic/03-sets.html",
     "title": "13  Sets",
     "section": "",
-    "text": "13.1 Planned sections\nLevel: ★",
+    "text": "13.1 Sets, subsets, and power sets\nLevel: ★\nChapter 1 wrote the balance rule as a sum over a set of accounts (Chapter 11). This chapter makes “set” precise. A set is a collection of objects, its elements, where order and repetition carry no meaning. Two sets run through the book: the chart of accounts, the finite set of accounts a business keeps, and the set of transactions it records in a period. Maps between sets come in the next chapter (Chapter 14), and the step from a transaction to its numbers comes in Part II (Chapter 21); here we fix the sets themselves.\nWe write \\(a \\in A\\) for “\\(a\\) is an element of \\(A\\)”, and \\(a \\notin A\\) for its negation. A small set can be listed, as in \\(A = \\{\\text{Cash}, \\text{Inventory}, \\text{Loan}, \\text{Equity}\\}\\), and a set cut out by a property is written with set-builder notation \\(\\{a \\mid P(a)\\}\\), read “the set of \\(a\\) such that \\(P(a)\\)”. The condition \\(P\\) is a predicate of the kind from Chapter 1, and a set is a predicate’s extension: the collection of objects that make it true.\nTwo sets are equal when they have the same elements. This principle is extensionality, and it is the only test for equality of sets; how a set is described does not matter, only which elements it contains.\n\\(A\\) is a subset of \\(B\\), written \\(A \\subseteq B\\), when every element of \\(A\\) is an element of \\(B\\): \\[A \\subseteq B \\quad\\text{means}\\quad \\forall a,\\ a \\in A \\to a \\in B.\\] The quantifier and the implication are those of Chapter 1. The empty set \\(\\varnothing\\) has no elements, so \\(\\varnothing \\subseteq B\\) for every \\(B\\), because the implication is vacuously true. And \\(A = B\\) holds exactly when \\(A \\subseteq B\\) and \\(B \\subseteq A\\), which is how we prove most set equalities.\nThe accounts one transaction touches form a subset of the chart of accounts. A cash sale touches \\(\\{\\text{Cash}, \\text{Sales}\\}\\), repaying a loan touches \\(\\{\\text{Cash}, \\text{Loan}\\}\\), and each is a subset of the full chart.\nThe power set \\(\\mathcal{P}(A)\\) is the set of all subsets of \\(A\\). If \\(A\\) has \\(n\\) elements, then \\(\\mathcal{P}(A)\\) has \\(2^n\\). For the chart of accounts, \\(\\mathcal{P}(A)\\) is the set of every group of accounts a transaction could touch.",
     "crumbs": [
       "Part I: The Language of Mathematics and Proof",
       "<span class='chapter-number'>13</span>  <span class='chapter-title'>Sets</span>"
     ]
   },
   {
-    "objectID": "chapters/p01-logic/03-sets.html#planned-sections",
-    "href": "chapters/p01-logic/03-sets.html#planned-sections",
+    "objectID": "chapters/p01-logic/03-sets.html#union-intersection-difference-and-complement",
+    "href": "chapters/p01-logic/03-sets.html#union-intersection-difference-and-complement",
     "title": "13  Sets",
-    "section": "",
-    "text": "Sets, subsets, and power sets\nUnion, intersection, difference, and complement\nCartesian products\nBookkeeping example: the set of accounts and the set of transactions",
+    "section": "13.2 Union, intersection, difference, and complement",
+    "text": "13.2 Union, intersection, difference, and complement\nFrom two sets we build others.\n\nUnion: \\(A \\cup B = \\{x \\mid x \\in A \\lor x \\in B\\}\\), the elements in \\(A\\), in \\(B\\), or in both.\nIntersection: \\(A \\cap B = \\{x \\mid x \\in A \\land x \\in B\\}\\), the elements in both.\nDifference: \\(A \\setminus B = \\{x \\mid x \\in A \\land x \\notin B\\}\\), the elements in \\(A\\) but not in \\(B\\).\nComplement: \\(A^{c} = \\{x \\mid x \\notin A\\}\\), taken inside a fixed universe \\(U\\), here the chart of accounts: everything in \\(U\\) that is not in \\(A\\).\n\nThe connectives \\(\\lor\\), \\(\\land\\), and \\(\\lnot\\) define these operations, so the laws of Chapter 1 carry over to sets. With complement taken in a universe \\(U\\), De Morgan’s laws become \\[(A \\cup B)^{c} = A^{c} \\cap B^{c}, \\qquad (A \\cap B)^{c} = A^{c} \\cup B^{c}.\\] Read the first law for two transactions with touch-sets \\(A\\) and \\(B\\): an account touched by neither is an account the first does not touch and the second does not touch. It is the logical De Morgan law of Chapter 1 (Chapter 11), applied one element at a time. For the same two transactions, \\(A \\cap B\\) is the set of accounts both touch, and \\(A \\cup B\\) is the set of accounts the pair touches in total.",
+    "crumbs": [
+      "Part I: The Language of Mathematics and Proof",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Sets</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/p01-logic/03-sets.html#cartesian-products",
+    "href": "chapters/p01-logic/03-sets.html#cartesian-products",
+    "title": "13  Sets",
+    "section": "13.3 Cartesian products",
+    "text": "13.3 Cartesian products\nThe Cartesian product \\(A \\times B\\) is the set of ordered pairs \\((a, b)\\) with \\(a \\in A\\) and \\(b \\in B\\). Order matters, so \\((a, b) \\ne (b, a)\\) unless \\(a = b\\). If \\(A\\) has \\(m\\) elements and \\(B\\) has \\(n\\), then \\(A \\times B\\) has \\(mn\\).\nOne line of a journal entry is such a pair, an account together with an amount, an element of \\(A \\times \\mathbb{Z}\\). The whole entry is a set of these pairs, which the next chapter reads as a map from accounts to amounts (Chapter 14). The product also prepares the T-account of Part IV, a pair of a debit amount and a credit amount written \\([d \\mathbin{/\\mkern-3mu/} c]\\) in \\(\\mathbb{N} \\times \\mathbb{N}\\) (Chapter 36).",
     "crumbs": [
       "Part I: The Language of Mathematics and Proof",
       "<span class='chapter-number'>13</span>  <span class='chapter-title'>Sets</span>"
@@ -702,8 +746,8 @@
     "objectID": "chapters/p01-logic/03-sets.html#exercises",
     "href": "chapters/p01-logic/03-sets.html#exercises",
     "title": "13  Sets",
-    "section": "13.2 Exercises",
-    "text": "13.2 Exercises\n\nTo be written.",
+    "section": "13.4 Exercises",
+    "text": "13.4 Exercises\nBy hand.\n\nList every subset of \\(\\{\\text{Cash}, \\text{Sales}\\}\\) and confirm that there are \\(2^2 = 4\\) of them.\nProve the second De Morgan law for sets, \\((A \\cap B)^{c} = A^{c} \\cup B^{c}\\), from the definitions and the logical law of Chapter 1.\nLet \\(A = \\{\\text{Cash}, \\text{Inventory}, \\text{Loan}\\}\\) and \\(B = \\{\\text{Cash}, \\text{Loan}, \\text{Equity}\\}\\). Write out \\(A \\cup B\\), \\(A \\cap B\\), \\(A \\setminus B\\), and \\(B \\setminus A\\).\nIf \\(A\\) has \\(m\\) elements and \\(B\\) has \\(n\\), how many elements does \\(A \\times B\\) have, and how many does \\(\\mathcal{P}(A)\\) have?\n\nOn the running bookkeeping example.\n\nTake the chart of accounts \\(U = \\{\\text{Cash}, \\text{Inventory}, \\text{Loan}, \\text{Equity}, \\text{Sales}\\}\\). A cash sale touches \\(S = \\{\\text{Cash}, \\text{Sales}\\}\\). Write \\(S^{c}\\) relative to \\(U\\), the accounts the sale leaves untouched.\nA cash sale touches \\(\\{\\text{Cash}, \\text{Sales}\\}\\) and a loan repayment touches \\(\\{\\text{Cash}, \\text{Loan}\\}\\). Which accounts do both touch, and which accounts does the pair touch in total?",
     "crumbs": [
       "Part I: The Language of Mathematics and Proof",
       "<span class='chapter-number'>13</span>  <span class='chapter-title'>Sets</span>"
@@ -713,8 +757,8 @@
     "objectID": "chapters/p01-logic/03-sets.html#formalization",
     "href": "chapters/p01-logic/03-sets.html#formalization",
     "title": "13  Sets",
-    "section": "13.3 Formalization",
-    "text": "13.3 Formalization\n\nThe Lean file for this chapter will be added under lean/BokiAlgebra/.",
+    "section": "13.5 Formalization",
+    "text": "13.5 Formalization\nIn Lean we model a set over a type \\(\\alpha\\) as a predicate \\(\\alpha \\to \\text{Prop}\\), which is how Set is defined in the file below. The file lean/BokiAlgebra/Sets.lean formalizes the operations and laws of this chapter.\nmodule\n\nimport all BokiAlgebra.Logic\n\nnamespace BokiAlgebra.Sets\n\ndef Set (α : Type) : Type := α → Prop\n\ndef Mem {α : Type} (a : α) (s : Set α) : Prop := s a\n\ndef Subset {α : Type} (s t : Set α) : Prop := ∀ a, Mem a s → Mem a t\n\ndef Inter {α : Type} (s t : Set α) : Set α := fun a =&gt; Mem a s ∧ Mem a t\n\ndef Union {α : Type} (s t : Set α) : Set α := fun a =&gt; Mem a s ∨ Mem a t\n\ndef Compl {α : Type} (s : Set α) : Set α := fun a =&gt; ¬ Mem a s\n\ntheorem inter_subset_left {α : Type} (s t : Set α) : Subset (Inter s t) s :=\n  fun _ h =&gt; h.1\n\ntheorem subset_union_left {α : Type} (s t : Set α) : Subset s (Union s t) :=\n  fun _ h =&gt; Or.inl h\n\ntheorem compl_union {α : Type} (s t : Set α) (a : α) :\n    Mem a (Compl (Union s t)) ↔ Mem a (Inter (Compl s) (Compl t)) :=\n  BokiAlgebra.Logic.not_or_iff (Mem a s) (Mem a t)\n\ndef touched {α : Type} (debit credit : α → Nat) : Set α :=\n  fun a =&gt; debit a ≠ 0 ∨ credit a ≠ 0\n\ntheorem untouched_mem_compl {α : Type} (debit credit : α → Nat) (a : α)\n    (hd : debit a = 0) (hc : credit a = 0) :\n    Mem a (Compl (touched debit credit)) := by\n  intro h\n  cases h with\n  | inl hne =&gt; exact hne hd\n  | inr hne =&gt; exact hne hc\n\nend BokiAlgebra.Sets\nHere Mem a s is membership, and Subset, Inter, Union, and Compl repeat the definitions above. The theorems inter_subset_left and subset_union_left are the two basic containments. The theorem compl_union is the set De Morgan law, and its proof is the logical De Morgan law not_or_iff from Chapter 1 (Chapter 11), reused by importing that chapter’s file: the two laws are one statement, read at the level of elements. The definition touched is the set of accounts an entry touches, and untouched_mem_compl shows that an account with zero debit and zero credit lies in the complement of that set. Part XI teaches Lean from the beginning (Chapter 83); this chapter only previews it.",
     "crumbs": [
       "Part I: The Language of Mathematics and Proof",
       "<span class='chapter-number'>13</span>  <span class='chapter-title'>Sets</span>"
@@ -725,18 +769,29 @@
     "href": "chapters/p01-logic/04-maps.html",
     "title": "14  Maps",
     "section": "",
-    "text": "14.1 Planned sections\nLevel: ★",
+    "text": "14.1 Maps, domain, codomain, and image\nLevel: ★\nChapter 3 built sets (Chapter 13); this chapter adds the arrows between them. A map sends each element of one set to an element of another, and a journal entry is one: it sends each account to the amount posted to it. We define maps, the ways one map can be special (injective, surjective, bijective), and how maps compose.\nA map (or function) \\(f \\colon A \\to B\\) assigns to each element \\(a \\in A\\) exactly one element \\(f(a) \\in B\\). The set \\(A\\) is the domain, \\(B\\) is the codomain, and \\(f(a)\\) is the value of \\(f\\) at \\(a\\). The image is the set of values that occur, \\[f(A) = \\{\\, f(a) \\mid a \\in A \\,\\} \\subseteq B,\\] written with the set-builder notation of Chapter 3. Two maps with the same domain and codomain are equal when they agree at every point: \\(f = g\\) when \\(f(a) = g(a)\\) for all \\(a \\in A\\).\nA journal entry is a map. Fix the chart of accounts \\(A\\) from Chapter 3. One entry sends each account to the amount posted to it, with debits counted positive and credits negative, so it is a map \\[e \\colon A \\to \\mathbb{Z}, \\qquad e(a) = (\\text{debit to } a) - (\\text{credit to } a),\\] equal to zero at every account the transaction leaves untouched. In this signed form the balance rule of Chapter 1 (Chapter 11) reads \\[\\sum_{a \\in A} e(a) = 0,\\] since the debits and the credits each sum to the same total. Ellerman calls such a signed, zero-summing record a zero-row (Ellerman 2014). The image \\(e(A)\\) is the set of amounts the entry uses.",
     "crumbs": [
       "Part I: The Language of Mathematics and Proof",
       "<span class='chapter-number'>14</span>  <span class='chapter-title'>Maps</span>"
     ]
   },
   {
-    "objectID": "chapters/p01-logic/04-maps.html#planned-sections",
-    "href": "chapters/p01-logic/04-maps.html#planned-sections",
+    "objectID": "chapters/p01-logic/04-maps.html#injective-surjective-and-bijective",
+    "href": "chapters/p01-logic/04-maps.html#injective-surjective-and-bijective",
     "title": "14  Maps",
-    "section": "",
-    "text": "Maps, domain, codomain, image, preimage\nInjective, surjective, and bijective maps\nComposition and inverse maps\nBookkeeping example: a journal entry as a map from accounts to amounts",
+    "section": "14.2 Injective, surjective, and bijective",
+    "text": "14.2 Injective, surjective, and bijective\nThree properties describe how a map pairs its domain with its codomain.\n\nInjective (one-to-one): different inputs give different outputs. Equivalently, \\(f(a) = f(a')\\) forces \\(a = a'\\).\nSurjective (onto): every element of the codomain is a value, so \\(f(A) = B\\).\nBijective: both injective and surjective. A bijection matches the elements of \\(A\\) and \\(B\\) one for one.\n\nThe map that sends each account to its name is injective, because distinct accounts carry distinct names. Bijections matter later: Ellerman’s debit map, which sends a T-account \\([d \\mathbin{/\\mkern-3mu/} c]\\) to the signed number \\(d - c\\), is a bijection between T-accounts and the integers, and Part IV builds on it (Chapter 36).",
+    "crumbs": [
+      "Part I: The Language of Mathematics and Proof",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Maps</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/p01-logic/04-maps.html#composition-identity-and-inverse",
+    "href": "chapters/p01-logic/04-maps.html#composition-identity-and-inverse",
+    "title": "14  Maps",
+    "section": "14.3 Composition, identity, and inverse",
+    "text": "14.3 Composition, identity, and inverse\nMaps chain together. Given \\(f \\colon A \\to B\\) and \\(g \\colon B \\to C\\), their composition \\(g \\circ f \\colon A \\to C\\) is \\[(g \\circ f)(a) = g(f(a)).\\] Composition is associative. The identity map \\(\\mathrm{id}_A \\colon A \\to A\\) sends every element to itself, \\(\\mathrm{id}_A(a) = a\\), and leaves other maps unchanged under composition. A map \\(f \\colon A \\to B\\) is bijective exactly when it has an inverse \\(g \\colon B \\to A\\) with \\(g \\circ f = \\mathrm{id}_A\\) and \\(f \\circ g = \\mathrm{id}_B\\). Composition preserves these properties: the composition of two injective maps is injective, and likewise for surjective and bijective maps.\nReversing a journal entry negates its signed map, sending \\(e\\) to \\(-e\\). Reversing twice returns the original entry, so reversal is its own inverse. This is the entry-level shadow of the inverse in Part IV, where the T-account \\([d \\mathbin{/\\mkern-3mu/} c]\\) has inverse \\([c \\mathbin{/\\mkern-3mu/} d]\\) (Chapter 36).",
     "crumbs": [
       "Part I: The Language of Mathematics and Proof",
       "<span class='chapter-number'>14</span>  <span class='chapter-title'>Maps</span>"
@@ -746,8 +801,8 @@
     "objectID": "chapters/p01-logic/04-maps.html#exercises",
     "href": "chapters/p01-logic/04-maps.html#exercises",
     "title": "14  Maps",
-    "section": "14.2 Exercises",
-    "text": "14.2 Exercises\n\nTo be written.",
+    "section": "14.4 Exercises",
+    "text": "14.4 Exercises\nBy hand.\n\nFor \\(f \\colon \\mathbb{Z} \\to \\mathbb{Z}\\) with \\(f(n) = 2n\\), decide whether \\(f\\) is injective and whether it is surjective.\nGive a map \\(\\mathbb{N} \\to \\mathbb{N}\\) that is surjective but not injective, and one that is injective but not surjective.\nProve that if \\(g \\circ f\\) is injective, then \\(f\\) is injective.\nAn entry map \\(e \\colon A \\to \\mathbb{Z}\\) posts the same nonzero amount to two different accounts. Is \\(e\\) injective? Explain.\n\nOn the running bookkeeping example.\n\nOn the chart \\(U = \\{\\text{Cash}, \\text{Inventory}, \\text{Loan}, \\text{Equity}, \\text{Sales}\\}\\), a \\(1{,}000\\) cash sale debits Cash and credits Sales. Write the signed entry map \\(e \\colon U \\to \\mathbb{Z}\\) by giving \\(e(a)\\) for each account, and check that \\(\\sum_{a \\in U} e(a) = 0\\).\nShow that reversing an entry twice returns the original map \\(e\\).",
     "crumbs": [
       "Part I: The Language of Mathematics and Proof",
       "<span class='chapter-number'>14</span>  <span class='chapter-title'>Maps</span>"
@@ -757,8 +812,8 @@
     "objectID": "chapters/p01-logic/04-maps.html#formalization",
     "href": "chapters/p01-logic/04-maps.html#formalization",
     "title": "14  Maps",
-    "section": "14.3 Formalization",
-    "text": "14.3 Formalization\n\nThe Lean file for this chapter will be added under lean/BokiAlgebra/.",
+    "section": "14.5 Formalization",
+    "text": "14.5 Formalization\nThe file lean/BokiAlgebra/Maps.lean formalizes the map properties of this chapter and the signed entry map.\nmodule\n\nnamespace BokiAlgebra.Maps\n\nopen Function\n\ndef Bijective {α β : Type} (f : α → β) : Prop := Injective f ∧ Surjective f\n\ntheorem injective_id {α : Type} : Injective (id : α → α) := by\n  intro a b h\n  exact h\n\ntheorem bijective_id {α : Type} : Bijective (id : α → α) :=\n  ⟨injective_id, fun b =&gt; ⟨b, rfl⟩⟩\n\ntheorem injective_comp {α β γ : Type} {g : β → γ} {f : α → β}\n    (hg : Injective g) (hf : Injective f) : Injective (g ∘ f) :=\n  hg.comp hf\n\ndef signed {α : Type} (debit credit : α → Int) : α → Int :=\n  fun a =&gt; debit a - credit a\n\ntheorem signed_reverse {α : Type} (debit credit : α → Int) (a : α) :\n    signed credit debit a = -(signed debit credit a) := by\n  unfold signed\n  omega\n\nend BokiAlgebra.Maps\nThe line open Function brings Lean’s own Injective and Surjective into scope; they match the definitions above. Bijective is defined here as their conjunction. The theorems injective_id and bijective_id are about the identity map, and injective_comp is the composition law, which reuses Lean’s Injective.comp. The definition signed is the signed entry map \\(e(a) = \\text{debit}(a) - \\text{credit}(a)\\), and signed_reverse proves that reversing an entry, which swaps its debit and credit sides, negates that map. Part XI teaches Lean from the beginning (Chapter 83); this chapter only previews it.\n\n\n\n\nEllerman, David. 2014. “On Double-Entry Bookkeeping: The Mathematical Treatment.” Accounting Education 23 (5): 483–501. https://doi.org/10.1080/09639284.2014.949803.",
     "crumbs": [
       "Part I: The Language of Mathematics and Proof",
       "<span class='chapter-number'>14</span>  <span class='chapter-title'>Maps</span>"
@@ -769,18 +824,40 @@
     "href": "chapters/p01-logic/05-relations.html",
     "title": "15  Relations and Equivalence Relations",
     "section": "",
-    "text": "15.1 Planned sections\nLevel: ★",
+    "text": "15.1 Relations and their properties\nLevel: ★\nA map sends each element to one value (Chapter 14); a relation is looser, linking elements without naming a value. This chapter studies the relations that behave like equality, and uses one running question to motivate them: when do two records give the same balance? The answer is an equivalence relation whose classes are the balances. Chapter 8 turns that construction into the integers (Chapter 18); Part IV makes it the Pacioli group (Chapter 36).\nA binary relation \\(R\\) on a set \\(A\\) is a subset of the product \\(A \\times A\\) from Chapter 3 (Chapter 13). We write \\(a \\sim b\\) when \\((a, b) \\in R\\) and say \\(a\\) is related to \\(b\\). Three properties recur.\nEquality has all three. So does “has the same parity as” on the whole numbers. A relation can hold some and miss others: on the transactions of a period, “touches a common account” is reflexive and symmetric, but not transitive, since a cash sale and a loan repayment can each touch Cash while a third transaction shares an account with only one of them. A fourth property, antisymmetry, leads instead to orders, the subject of the next chapter (Chapter 16).",
     "crumbs": [
       "Part I: The Language of Mathematics and Proof",
       "<span class='chapter-number'>15</span>  <span class='chapter-title'>Relations and Equivalence Relations</span>"
     ]
   },
   {
-    "objectID": "chapters/p01-logic/05-relations.html#planned-sections",
-    "href": "chapters/p01-logic/05-relations.html#planned-sections",
+    "objectID": "chapters/p01-logic/05-relations.html#relations-and-their-properties",
+    "href": "chapters/p01-logic/05-relations.html#relations-and-their-properties",
     "title": "15  Relations and Equivalence Relations",
     "section": "",
-    "text": "Relations and their properties\nEquivalence relations, equivalence classes, and quotient sets\nBookkeeping example: two records that produce the same balance",
+    "text": "Reflexive: \\(a \\sim a\\) for every \\(a \\in A\\).\nSymmetric: \\(a \\sim b\\) implies \\(b \\sim a\\).\nTransitive: \\(a \\sim b\\) and \\(b \\sim c\\) imply \\(a \\sim c\\).",
+    "crumbs": [
+      "Part I: The Language of Mathematics and Proof",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Relations and Equivalence Relations</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/p01-logic/05-relations.html#equivalence-relations-classes-and-quotient-sets",
+    "href": "chapters/p01-logic/05-relations.html#equivalence-relations-classes-and-quotient-sets",
+    "title": "15  Relations and Equivalence Relations",
+    "section": "15.2 Equivalence relations, classes, and quotient sets",
+    "text": "15.2 Equivalence relations, classes, and quotient sets\nAn equivalence relation is a relation that is reflexive, symmetric, and transitive. It is the general form of “alike in some respect”: equality itself, or sameness of parity, balance, or any feature we choose to track.\nGiven an equivalence relation \\(\\sim\\) on \\(A\\), the equivalence class of \\(a\\) is the set of everything related to it, \\[[a] = \\{\\, x \\in A \\mid x \\sim a \\,\\}.\\] The classes partition \\(A\\): every element lies in exactly one class, and two classes are either equal or disjoint, with \\([a] = [b]\\) exactly when \\(a \\sim b\\). The quotient set \\(A / {\\sim}\\) is the set of these classes. The quotient collapses each class to a single object, which is how we build new number systems.",
+    "crumbs": [
+      "Part I: The Language of Mathematics and Proof",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Relations and Equivalence Relations</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/p01-logic/05-relations.html#records-that-give-the-same-balance",
+    "href": "chapters/p01-logic/05-relations.html#records-that-give-the-same-balance",
+    "title": "15  Relations and Equivalence Relations",
+    "section": "15.3 Records that give the same balance",
+    "text": "15.3 Records that give the same balance\nRecord a running total as a pair \\((a, b)\\) of whole numbers, with \\(a\\) the debit total and \\(b\\) the credit total, written \\([a \\mathbin{/\\mkern-3mu/} b]\\) in Ellerman’s notation (Ellerman 2014). Its balance is \\(a - b\\). Two records give the same balance when \\(a - b = c - d\\). To stay inside the whole numbers and avoid subtraction, move the negatives across: \\[(a, b) \\sim (c, d) \\quad\\text{means}\\quad a + d = b + c.\\] Ellerman defines the same relation on T-accounts, “two T-accounts equal if their cross-sums are equal” (Ellerman 2014). It is an equivalence relation. Reflexivity and symmetry are immediate, and transitivity follows by cancelling the shared terms: from \\(a + d = b + c\\) and \\(c + f = d + e\\), adding and removing \\(c + d\\) gives \\(a + f = b + e\\). The Lean file proves all three.\nThe class of \\([a \\mathbin{/\\mkern-3mu/} b]\\) gathers every record with that balance. For instance \\([5 \\mathbin{/\\mkern-3mu/} 3]\\), \\([2 \\mathbin{/\\mkern-3mu/} 0]\\), and \\([7 \\mathbin{/\\mkern-3mu/} 5]\\) share the balance \\(2\\) and so lie in one class, while \\([0 \\mathbin{/\\mkern-3mu/} 0]\\) is the class of records that balance to zero. The balance \\(a - b\\) is constant on each class, and it names the class: this is Ellerman’s debit isomorphism, sending \\([a \\mathbin{/\\mkern-3mu/} b]\\) to \\(a - b\\).\nThe quotient \\((\\mathbb{N} \\times \\mathbb{N}) / {\\sim}\\) is therefore the set of possible balances. Ellerman calls it the Pacioli group \\(\\mathrm{P}(\\mathbb{N})\\), the group of differences of \\(\\mathbb{N}\\), and it stands in one-to-one correspondence with the integers \\(\\mathbb{Z}\\) (Ellerman 2014). Chapter 8 builds \\(\\mathbb{Z}\\) as this quotient (Chapter 18). Part IV adds the group structure, with sum \\([a \\mathbin{/\\mkern-3mu/} b] + [c \\mathbin{/\\mkern-3mu/} d] = [a + c \\mathbin{/\\mkern-3mu/} b + d]\\) and inverse \\([a \\mathbin{/\\mkern-3mu/} b] \\mapsto [b \\mathbin{/\\mkern-3mu/} a]\\) (Chapter 36, Chapter 39).",
     "crumbs": [
       "Part I: The Language of Mathematics and Proof",
       "<span class='chapter-number'>15</span>  <span class='chapter-title'>Relations and Equivalence Relations</span>"
@@ -790,8 +867,8 @@
     "objectID": "chapters/p01-logic/05-relations.html#exercises",
     "href": "chapters/p01-logic/05-relations.html#exercises",
     "title": "15  Relations and Equivalence Relations",
-    "section": "15.2 Exercises",
-    "text": "15.2 Exercises\n\nTo be written.",
+    "section": "15.4 Exercises",
+    "text": "15.4 Exercises\nBy hand.\n\nOn \\(A = \\{1, 2, 3, 4\\}\\), let \\(a \\sim b\\) mean \\(a\\) and \\(b\\) have the same parity. Check the three properties and list the classes.\nGive three transactions that show “touches a common account” is reflexive and symmetric but not transitive.\nProve that \\((a, b) \\sim (c, d)\\), defined by \\(a + d = b + c\\), is transitive, naming the cancellation step.\nHow many classes does \\(\\sim\\) have on \\(\\mathbb{N} \\times \\mathbb{N}\\), and what does each one correspond to?\n\nOn the running bookkeeping example.\n\nAmong \\([8 \\mathbin{/\\mkern-3mu/} 3]\\), \\([5 \\mathbin{/\\mkern-3mu/} 0]\\), \\([10 \\mathbin{/\\mkern-3mu/} 5]\\), and \\([4 \\mathbin{/\\mkern-3mu/} 2]\\), decide which give the same balance, and group them into classes.\nEach class has one record with a zero entry, its reduced form \\([\\,a - \\min(a,b) \\mathbin{/\\mkern-3mu/} b - \\min(a,b)\\,]\\). Find the reduced form of \\([12 \\mathbin{/\\mkern-3mu/} 5]\\) and of \\([4 \\mathbin{/\\mkern-3mu/} 9]\\).",
     "crumbs": [
       "Part I: The Language of Mathematics and Proof",
       "<span class='chapter-number'>15</span>  <span class='chapter-title'>Relations and Equivalence Relations</span>"
@@ -801,8 +878,8 @@
     "objectID": "chapters/p01-logic/05-relations.html#formalization",
     "href": "chapters/p01-logic/05-relations.html#formalization",
     "title": "15  Relations and Equivalence Relations",
-    "section": "15.3 Formalization",
-    "text": "15.3 Formalization\n\nThe Lean file for this chapter will be added under lean/BokiAlgebra/.",
+    "section": "15.5 Formalization",
+    "text": "15.5 Formalization\nThe file lean/BokiAlgebra/Relations.lean formalizes the same-balance relation and proves it is an equivalence relation.\nmodule\n\nnamespace BokiAlgebra.Relations\n\ndef SameBalance (p q : Nat × Nat) : Prop := p.1 + q.2 = p.2 + q.1\n\ntheorem sameBalance_refl (p : Nat × Nat) : SameBalance p p := by\n  simp only [SameBalance]; omega\n\ntheorem sameBalance_symm {p q : Nat × Nat} (h : SameBalance p q) : SameBalance q p := by\n  simp only [SameBalance] at *; omega\n\ntheorem sameBalance_trans {p q r : Nat × Nat}\n    (h₁ : SameBalance p q) (h₂ : SameBalance q r) : SameBalance p r := by\n  simp only [SameBalance] at *; omega\n\ntheorem sameBalance_equiv : Equivalence SameBalance :=\n  ⟨sameBalance_refl, sameBalance_symm, sameBalance_trans⟩\n\nend BokiAlgebra.Relations\nHere SameBalance p q is the relation \\((a, b) \\sim (c, d)\\) above, written on pairs with p.1 and q.1 the debit totals and p.2 and q.2 the credit totals, so the condition p.1 + q.2 = p.2 + q.1 is the cross-sum equality. The lemmas sameBalance_refl, sameBalance_symm, and sameBalance_trans are the three properties, each closed by omega on whole-number arithmetic. The theorem sameBalance_equiv packages them as Lean’s own Equivalence structure, the bundled form of “reflexive, symmetric, and transitive”. Part XI teaches Lean from the beginning (Chapter 83); this chapter only previews it.\n\n\n\n\nEllerman, David. 2014. “On Double-Entry Bookkeeping: The Mathematical Treatment.” Accounting Education 23 (5): 483–501. https://doi.org/10.1080/09639284.2014.949803.",
     "crumbs": [
       "Part I: The Language of Mathematics and Proof",
       "<span class='chapter-number'>15</span>  <span class='chapter-title'>Relations and Equivalence Relations</span>"
