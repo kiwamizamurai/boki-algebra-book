@@ -2,20 +2,48 @@
 
 Level: ★
 
-::: {.callout-note}
-This chapter is a placeholder. The sections below list what it will cover.
-:::
+Chapter 1 gave us the language of propositions (@sec-p01-propositions). A **proof** derives a proposition from definitions, from stated assumptions, and from results already proved, in steps a reader can check. A proposition with a proof is a **theorem**. This chapter covers the shapes most proofs take, how to read and write one, and a first proof checked by machine in Lean. The running example is the balance rule from Chapter 1: we prove that posting two entries keeps the books in balance.
 
-## Planned sections
+## Four shapes of proof
 
-- Direct proof, contrapositive, contradiction, and proof by cases
-- How to read and write a proof
-- A first proof in Lean: definitions, `theorem`, and simple tactics
+Most proofs in this book follow one of four shapes.
+
+**Direct proof.** To prove $P \to Q$, assume $P$ and derive $Q$. For the bookkeeping example, let entry $e$ have total debit $D_1$ and total credit $C_1$, and let entry $f$ have total debit $D_2$ and total credit $C_2$. Suppose both entries balance, so $D_1 = C_1$ and $D_2 = C_2$. Posting both records a combined total debit $D_1 + D_2$ and total credit $C_1 + C_2$, and
+$$D_1 + D_2 = C_1 + C_2$$
+because we may substitute $C_1$ for $D_1$ and $C_2$ for $D_2$. So the combined record balances. A pure-mathematics example runs the same way: if $n$ is even, then $n = 2k$ for some integer $k$, so $n^2 = 4k^2 = 2(2k^2)$, which is even.
+
+**Contrapositive.** The implication $P \to Q$ is logically equivalent to $\lnot Q \to \lnot P$, as the truth table in Chapter 1 shows. To prove the first, it is enough to prove the second. The claim "if every entry balances, then the trial balance balances" has the contrapositive "if the trial balance does not balance, then some entry does not balance", and this is how a bookkeeper turns a failed trial balance into a search for the entry at fault. In mathematics, "if $n^2$ is even then $n$ is even" is awkward to prove directly but immediate by its contrapositive, "if $n$ is odd then $n^2$ is odd".
+
+**Proof by contradiction.** To prove $P$, assume $\lnot P$ and derive a contradiction, a proposition that is both claimed and denied. Since the assumption leads to something false, the assumption was false, so $P$ holds. For example, there is no largest integer: if $N$ were the largest, then $N + 1$ would be a larger integer, contradicting the choice of $N$.
+
+**Proof by cases.** To prove $P$, split the possibilities into cases that cover everything, and prove $P$ in each. For example, $n(n+1)$ is even for every integer $n$. If $n$ is even, the product is even; if $n$ is odd, then $n + 1$ is even, so the product is even again. The two cases exhaust the integers, so the claim holds for all of them.
+
+## Reading and writing a proof
+
+To read a proof, separate what it assumes from what it must show. Mark the hypotheses, mark the goal, and check that each step follows from a definition or an earlier result. When a step is unclear, expand a definition and look again; most gaps close once a defined term is replaced by its meaning.
+
+To write a proof, state the hypotheses and the goal, name the shape you will use, and keep each step small enough to check on its own. Stop when the goal is reached. A good proof is a sequence another reader can follow and confirm, step by step, whether that reader is a person or a machine.
 
 ## Exercises
 
-- To be written.
+By hand.
+
+1. Prove directly that if $m$ and $n$ are even, then $m + n$ is even.
+2. Prove by contrapositive that if $n^2$ is odd, then $n$ is odd.
+3. Prove by contradiction that there is no smallest positive rational number.
+4. Prove by cases that $n^2 - n$ is even for every integer $n$.
+
+On the running bookkeeping example.
+
+5. State and prove directly that reversing an entry, which swaps its total debit and total credit, keeps it in balance.
+6. Write the contrapositive of "if every entry in the journal balances, then the total debit equals the total credit", and explain how a bookkeeper uses it to find an error.
 
 ## Formalization
 
-- The Lean file for this chapter will be added under `lean/BokiAlgebra/`.
+A **proof assistant** checks a proof written in a formal language. In Lean we state a `theorem` and build its proof from **tactics**, small commands that transform the goal; Lean accepts the theorem only when the tactics reduce the goal to something already settled. The file `lean/BokiAlgebra/Proofs.lean` formalizes the proofs above.
+
+```lean
+{{< include /lean/BokiAlgebra/Proofs.lean >}}
+```
+
+The definition `Balances` says that an entry's two totals balance when they are equal. The theorem `balances_add` is the direct proof that posting two balanced entries leaves the combined record in balance: `unfold Balances at *` replaces `Balances` by its definition in both hypotheses and goal, and `rw [h₁, h₂]` rewrites with the two equalities until the goal reads $c_1 + c_2 = c_1 + c_2$. The theorem `not_balances_of_ne` records that an entry whose totals differ fails to balance, the negation we met in Chapter 1. The theorem `zero_or_pos` is a proof by cases on a natural number: `cases n` splits the proof into $n = 0$ and $n = k + 1$, and we prove the disjunction in each. Lean checks these with `lake build`, and a proof that does not hold does not compile. Part XI teaches Lean from the beginning (@sec-p11-lean-basics); this chapter only previews it.

@@ -2,21 +2,58 @@
 
 Level: ★
 
-::: {.callout-note}
-This chapter is a placeholder. The sections below list what it will cover.
-:::
+Chapter 3 built sets (@sec-p01-sets); this chapter adds the arrows between them. A **map** sends each element of one set to an element of another, and a journal entry is one: it sends each account to the amount posted to it. We define maps, the ways one map can be special (injective, surjective, bijective), and how maps compose.
 
-## Planned sections
+## Maps, domain, codomain, and image
 
-- Maps, domain, codomain, image, preimage
-- Injective, surjective, and bijective maps
-- Composition and inverse maps
-- Bookkeeping example: a journal entry as a map from accounts to amounts
+A **map** (or **function**) $f \colon A \to B$ assigns to each element $a \in A$ exactly one element $f(a) \in B$. The set $A$ is the **domain**, $B$ is the **codomain**, and $f(a)$ is the **value** of $f$ at $a$. The **image** is the set of values that occur,
+$$f(A) = \{\, f(a) \mid a \in A \,\} \subseteq B,$$
+written with the set-builder notation of Chapter 3. Two maps with the same domain and codomain are **equal** when they agree at every point: $f = g$ when $f(a) = g(a)$ for all $a \in A$.
+
+A journal entry is a map. Fix the chart of accounts $A$ from Chapter 3. One entry sends each account to the amount posted to it, with debits counted positive and credits negative, so it is a map
+$$e \colon A \to \mathbb{Z}, \qquad e(a) = (\text{debit to } a) - (\text{credit to } a),$$
+equal to zero at every account the transaction leaves untouched. In this signed form the balance rule of Chapter 1 (@sec-p01-propositions) reads
+$$\sum_{a \in A} e(a) = 0,$$
+since the debits and the credits each sum to the same total. Ellerman calls such a signed, zero-summing record a zero-row [@ellerman2014]. The image $e(A)$ is the set of amounts the entry uses.
+
+## Injective, surjective, and bijective
+
+Three properties describe how a map pairs its domain with its codomain.
+
+- **Injective** (one-to-one): different inputs give different outputs. Equivalently, $f(a) = f(a')$ forces $a = a'$.
+- **Surjective** (onto): every element of the codomain is a value, so $f(A) = B$.
+- **Bijective**: both injective and surjective. A bijection matches the elements of $A$ and $B$ one for one.
+
+The map that sends each account to its name is injective, because distinct accounts carry distinct names. Bijections matter later: Ellerman's debit map, which sends a T-account $[d \mathbin{/\mkern-3mu/} c]$ to the signed number $d - c$, is a bijection between T-accounts and the integers, and Part IV builds on it (@sec-p04-pacioli-group).
+
+## Composition, identity, and inverse
+
+Maps chain together. Given $f \colon A \to B$ and $g \colon B \to C$, their **composition** $g \circ f \colon A \to C$ is
+$$(g \circ f)(a) = g(f(a)).$$
+Composition is associative. The **identity map** $\mathrm{id}_A \colon A \to A$ sends every element to itself, $\mathrm{id}_A(a) = a$, and leaves other maps unchanged under composition. A map $f \colon A \to B$ is bijective exactly when it has an **inverse** $g \colon B \to A$ with $g \circ f = \mathrm{id}_A$ and $f \circ g = \mathrm{id}_B$. Composition preserves these properties: the composition of two injective maps is injective, and likewise for surjective and bijective maps.
+
+Reversing a journal entry negates its signed map, sending $e$ to $-e$. Reversing twice returns the original entry, so reversal is its own inverse. This is the entry-level shadow of the inverse in Part IV, where the T-account $[d \mathbin{/\mkern-3mu/} c]$ has inverse $[c \mathbin{/\mkern-3mu/} d]$ (@sec-p04-pacioli-group).
 
 ## Exercises
 
-- To be written.
+By hand.
+
+1. For $f \colon \mathbb{Z} \to \mathbb{Z}$ with $f(n) = 2n$, decide whether $f$ is injective and whether it is surjective.
+2. Give a map $\mathbb{N} \to \mathbb{N}$ that is surjective but not injective, and one that is injective but not surjective.
+3. Prove that if $g \circ f$ is injective, then $f$ is injective.
+4. An entry map $e \colon A \to \mathbb{Z}$ posts the same nonzero amount to two different accounts. Is $e$ injective? Explain.
+
+On the running bookkeeping example.
+
+5. On the chart $U = \{\text{Cash}, \text{Inventory}, \text{Loan}, \text{Equity}, \text{Sales}\}$, a $1{,}000$ cash sale debits Cash and credits Sales. Write the signed entry map $e \colon U \to \mathbb{Z}$ by giving $e(a)$ for each account, and check that $\sum_{a \in U} e(a) = 0$.
+6. Show that reversing an entry twice returns the original map $e$.
 
 ## Formalization
 
-- The Lean file for this chapter will be added under `lean/BokiAlgebra/`.
+The file `lean/BokiAlgebra/Maps.lean` formalizes the map properties of this chapter and the signed entry map.
+
+```lean
+{{< include /lean/BokiAlgebra/Maps.lean >}}
+```
+
+The line `open Function` brings Lean's own `Injective` and `Surjective` into scope; they match the definitions above. `Bijective` is defined here as their conjunction. The theorems `injective_id` and `bijective_id` are about the identity map, and `injective_comp` is the composition law, which reuses Lean's `Injective.comp`. The definition `signed` is the signed entry map $e(a) = \text{debit}(a) - \text{credit}(a)$, and `signed_reverse` proves that reversing an entry, which swaps its debit and credit sides, negates that map. Part XI teaches Lean from the beginning (@sec-p11-lean-basics); this chapter only previews it.
