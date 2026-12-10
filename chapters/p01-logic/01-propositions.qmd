@@ -2,21 +2,118 @@
 
 Level: ★
 
-::: {.callout-note}
-This chapter is a placeholder. The sections below list what it will cover.
-:::
+Mathematics makes its claims precise, then proves them. This chapter fixes the language we need for both: propositions, the connectives that join them, and the quantifiers that let a claim range over a whole set. The running example is the central rule of double-entry bookkeeping, that the debits of an entry equal its credits. Here we write that rule as a precise proposition; later parts turn it into a theorem about a group (@sec-p04-pacioli-group).
 
-## Planned sections
+## Propositions and truth values
 
-- Propositions and truth values
-- Connectives: and, or, not, implies; truth tables
-- Quantifiers: for all, there exists; negating quantified statements
-- Bookkeeping example: stating the balance rule as a quantified proposition
+A **proposition** is a declarative sentence that is either true or false, and not both. Its **truth value** is one of $\mathrm{T}$ (true) and $\mathrm{F}$ (false).
+
+These are propositions.
+
+- $7$ is a prime number. (true)
+- Every integer is even. (false)
+- In an entry that records a $1{,}000$ cash sale, the debit to Cash equals the credit to Sales. (true or false of a given entry)
+
+These are not propositions.
+
+- What is the balance of the Cash account? (a question)
+- Post the entry to the ledger. (a command)
+- $x$ is prime. (its truth value depends on $x$)
+
+The last line is a **predicate**: a statement with a variable that becomes a proposition once we fix the variable to a value, or once a quantifier binds it. Quantifiers are the subject of a later section.
+
+A sentence can be a proposition even when we do not know its truth value. "There are infinitely many prime pairs" is a proposition, because it is true or false, even though no one yet knows which.
+
+## Connectives and truth tables
+
+From propositions $P$ and $Q$ we build compound propositions with five **logical connectives**.
+
+| Symbol | Name | Read as |
+| --- | --- | --- |
+| $\lnot P$ | negation | not $P$ |
+| $P \land Q$ | conjunction | $P$ and $Q$ |
+| $P \lor Q$ | disjunction | $P$ or $Q$ |
+| $P \to Q$ | implication | if $P$ then $Q$ |
+| $P \leftrightarrow Q$ | biconditional | $P$ if and only if $Q$ |
+
+A **truth table** lists the truth value of a compound proposition for every combination of truth values of its parts. The five connectives are defined by these tables.
+
+| $P$ | $Q$ | $\lnot P$ | $P \land Q$ | $P \lor Q$ | $P \to Q$ | $P \leftrightarrow Q$ |
+| --- | --- | --- | --- | --- | --- | --- |
+| T | T | F | T | T | T | T |
+| T | F | F | F | T | F | F |
+| F | T | T | F | T | T | F |
+| F | F | T | F | F | T | T |
+
+Disjunction is inclusive: $P \lor Q$ is true when $P$, or $Q$, or both are true. Implication is false in one case only, when $P$ is true and $Q$ is false; whenever $P$ is false the implication is true, a case we call **vacuously true**. In bookkeeping terms, "if an entry is posted, then its debits equal its credits" holds for any entry that was never posted, because the hypothesis fails.
+
+Two propositions are **logically equivalent**, written $\equiv$, when they have the same truth value in every row of the truth table. We prove an equivalence by filling in the table and checking that the two columns agree. These equivalences recur throughout the book.
+
+- Double negation: $\lnot\lnot P \equiv P$.
+- De Morgan's laws: $\lnot(P \land Q) \equiv \lnot P \lor \lnot Q$ and $\lnot(P \lor Q) \equiv \lnot P \land \lnot Q$.
+
+Here is the truth table that proves the second De Morgan law.
+
+| $P$ | $Q$ | $P \lor Q$ | $\lnot(P \lor Q)$ | $\lnot P$ | $\lnot Q$ | $\lnot P \land \lnot Q$ |
+| --- | --- | --- | --- | --- | --- | --- |
+| T | T | T | F | F | F | F |
+| T | F | T | F | F | T | F |
+| F | T | T | F | T | F | F |
+| F | F | F | T | T | T | T |
+
+The column for $\lnot(P \lor Q)$ and the column for $\lnot P \land \lnot Q$ are identical, so the two propositions are equivalent.
+
+## Quantifiers
+
+A predicate $P(x)$ draws its variable $x$ from a set $D$, the **domain**. Two **quantifiers** turn a predicate into a proposition.
+
+- The universal quantifier: $\forall x \in D,\ P(x)$ reads "for every $x$ in $D$, $P(x)$". It is true when $P(x)$ holds for every member of $D$.
+- The existential quantifier: $\exists x \in D,\ P(x)$ reads "there exists an $x$ in $D$ such that $P(x)$". It is true when $P(x)$ holds for at least one member of $D$.
+
+In $\forall x \in D,\ P(x)$ the variable $x$ is **bound**: it is a placeholder for the members of $D$, and the proposition means the same thing if we rename it $y$. A variable that is not bound is **free**, and a statement with a free variable is a predicate, not yet a proposition.
+
+To negate a quantified statement, swap the quantifier and push the negation inward.
+
+$$\lnot(\forall x \in D,\ P(x)) \equiv \exists x \in D,\ \lnot P(x),$$
+$$\lnot(\exists x \in D,\ P(x)) \equiv \forall x \in D,\ \lnot P(x).$$
+
+"Not every account balances" means "some account fails to balance"; "no account balances" means "every account fails to balance". These two laws are the quantifier form of De Morgan's laws, and we use them whenever we describe what it means for a rule to fail.
+
+## The balance rule as a proposition
+
+We can now state the rule that the rest of the book builds on. Part II defines these bookkeeping terms in full (@sec-p02-what-is-bookkeeping); here we need only enough to write the rule down.
+
+Fix a finite set $A$ of **accounts**. A **journal entry** $e$ records one transaction by assigning to each account $a \in A$ a **debit** amount $d_e(a) \ge 0$ and a **credit** amount $c_e(a) \ge 0$, both zero for the accounts the transaction does not touch. The **balance rule** for a single entry says that its total debit equals its total credit:
+$$\sum_{a \in A} d_e(a) = \sum_{a \in A} c_e(a).$$
+
+A **journal** is a finite list of entries $e_1, \dots, e_n$. The balance rule for the whole journal is a universally quantified proposition:
+$$\forall i \in \{1, \dots, n\},\ \sum_{a \in A} d_{e_i}(a) = \sum_{a \in A} c_{e_i}(a).$$
+
+Its negation describes the error a bookkeeper hunts for, an entry whose two sides disagree:
+$$\exists i \in \{1, \dots, n\},\ \sum_{a \in A} d_{e_i}(a) \ne \sum_{a \in A} c_{e_i}(a).$$
+
+The balance rule is the double-entry principle. Ellerman phrases it as the requirement that "each transaction must be recorded with equal debits and credits" [@ellerman2014], and encodes each entry so that its two sides cancel to a single zero element. Part IV turns that encoding into an equation in a group (@sec-p04-pacioli-group), and the same rule reappears as the accounting equation $\text{Assets} = \text{Liabilities} + \text{Equity}$ (@sec-p02-accounting-equation). For now it is a proposition in the language of this chapter.
 
 ## Exercises
 
-- To be written.
+By hand.
+
+1. Write the truth table for $(P \to Q) \leftrightarrow (\lnot P \lor Q)$ and conclude that $P \to Q$ and $\lnot P \lor Q$ are logically equivalent.
+2. Prove the first De Morgan law, $\lnot(P \land Q) \equiv \lnot P \lor \lnot Q$, by truth table.
+3. Negate the statement "every account with a nonzero balance appears in the trial balance", and read your negation aloud as a plain English sentence.
+4. Let $D = \{1, 2\}$ and let $P(x, y)$ be "$x = y$". Write out $\forall x \in D,\ \exists y \in D,\ P(x,y)$ and $\exists y \in D,\ \forall x \in D,\ P(x,y)$ in full, and decide the truth value of each. Do the two statements mean the same thing?
+
+On the running bookkeeping example.
+
+5. Write the balance rule for a single entry $e$ as a proposition using the $\sum$ notation above, then write its negation.
+6. State "$\text{Assets} = \text{Liabilities} + \text{Equity}$" as a proposition about three amounts. Give its truth value for the amounts $(15{,}000,\ 10{,}000,\ 5{,}000)$ and for $(15{,}000,\ 10{,}000,\ 4{,}000)$.
 
 ## Formalization
 
-- The Lean file for this chapter will be added under `lean/BokiAlgebra/`.
+In Lean we can write these propositions and have the machine check their proofs. The file `lean/BokiAlgebra/Logic.lean` formalizes the connective and quantifier laws of this chapter together with the balance rule.
+
+```lean
+{{< include /lean/BokiAlgebra/Logic.lean >}}
+```
+
+The file opens with the `module` keyword and a namespace, which Part XI explains (@sec-p11-lean-basics). The theorem `and_comm_imp` is a connective law; `not_or_iff` is the second De Morgan law; and `not_exists_iff` is one of the quantifier negations. The definition `Balanced` states the balance rule as a universal proposition, and `balanced_entry` applies it to a single entry. Finally `AccountingEquation` writes the accounting equation as a proposition about three integers, and `beginning_balance_sheet` has Lean check that $15{,}000 = 10{,}000 + 5{,}000$. Part XI teaches Lean itself from the beginning (@sec-p11-lean-basics); this chapter only previews it.
