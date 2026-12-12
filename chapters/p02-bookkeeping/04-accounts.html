@@ -50,9 +50,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-296f9b44d8dfa82ffe3138890fe84893.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-8272876439dfde0458172eac7bf5fac9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-296f9b44d8dfa82ffe3138890fe84893.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-12f9fc15b66e98522a920a5d7818cbb5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-313d6e17af1b185dbd10f40941ebdc91.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-12f9fc15b66e98522a920a5d7818cbb5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -81,6 +81,35 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -1154,8 +1183,11 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#planned-sections" id="toc-planned-sections" class="nav-link active" data-scroll-target="#planned-sections"><span class="header-section-number">22.1</span> Planned sections</a></li>
-  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">22.2</span> Exercises</a></li>
+  <li><a href="#accounts-and-the-chart-of-accounts" id="toc-accounts-and-the-chart-of-accounts" class="nav-link active" data-scroll-target="#accounts-and-the-chart-of-accounts"><span class="header-section-number">22.1</span> Accounts and the chart of accounts</a></li>
+  <li><a href="#the-t-account" id="toc-the-t-account" class="nav-link" data-scroll-target="#the-t-account"><span class="header-section-number">22.2</span> The T-account</a></li>
+  <li><a href="#the-ledger-and-posting" id="toc-the-ledger-and-posting" class="nav-link" data-scroll-target="#the-ledger-and-posting"><span class="header-section-number">22.3</span> The ledger and posting</a></li>
+  <li><a href="#the-balance-of-an-account" id="toc-the-balance-of-an-account" class="nav-link" data-scroll-target="#the-balance-of-an-account"><span class="header-section-number">22.4</span> The balance of an account</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">22.5</span> Exercises</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/kiwamizamurai/boki-algebra-book/edit/main/chapters/p02-bookkeeping/04-accounts.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/kiwamizamurai/boki-algebra-book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/kiwamizamurai/boki-algebra-book/blob/main/chapters/p02-bookkeeping/04-accounts.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
     </div>
@@ -1183,32 +1215,60 @@ ul.task-list li input[type="checkbox"] {
 
 
 <p>Level: ★</p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Note
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>This chapter is a placeholder. The sections below list what it will cover.</p>
-</div>
-</div>
-<section id="planned-sections" class="level2" data-number="22.1">
-<h2 data-number="22.1" class="anchored" data-anchor-id="planned-sections"><span class="header-section-number">22.1</span> Planned sections</h2>
-<ul>
-<li>T-accounts</li>
-<li>The general ledger</li>
-<li>Posting from the journal to the ledger</li>
-</ul>
+<p><a href="03-journal-entries.html" class="quarto-xref"><span>Chapter 21</span></a> recorded each transaction once, in the journal, in date order. To see what a single item such as cash has done over a whole period, its entries have to be gathered in one place. That place is the account, and the full set of accounts is the ledger.</p>
+<section id="accounts-and-the-chart-of-accounts" class="level2" data-number="22.1">
+<h2 data-number="22.1" class="anchored" data-anchor-id="accounts-and-the-chart-of-accounts"><span class="header-section-number">22.1</span> Accounts and the chart of accounts</h2>
+<p>An <strong>account</strong> is the record of every increase and decrease in one item: Cash, Inventory, Loan Payable, Sales, Rent Expense. Like each record in double entry, it has a debit (left) side and a credit (right) side. The <strong>chart of accounts</strong> is the list of every account a business keeps. Its accounts carry identifying numbers, and by common practice the balance-sheet accounts (assets, liabilities, equity) are numbered before the income-statement accounts (income, expenses).</p>
 </section>
-<section id="exercises" class="level2" data-number="22.2">
-<h2 data-number="22.2" class="anchored" data-anchor-id="exercises"><span class="header-section-number">22.2</span> Exercises</h2>
-<ul>
-<li>To be written.</li>
-</ul>
+<section id="the-t-account" class="level2" data-number="22.2">
+<h2 data-number="22.2" class="anchored" data-anchor-id="the-t-account"><span class="header-section-number">22.2</span> The T-account</h2>
+<p>A single account is often drawn as a <strong>T-account</strong>: the account name on top, debits down the left, credits down the right. The name comes from the shape of the two lines. Gathering the four entries of <a href="03-journal-entries.html" class="quarto-xref"><span>Chapter 21</span></a> that move Cash gives this account.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;">Cash (Dr)</th>
+<th style="text-align: right;">Cash (Cr)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">2,000</td>
+<td style="text-align: right;">1,000</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3,000</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">1,000</td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table>
+<p>The debit side totals <span class="math inline">\(6{,}000\)</span> and the credit side <span class="math inline">\(1{,}000\)</span>.</p>
+</section>
+<section id="the-ledger-and-posting" class="level2" data-number="22.3">
+<h2 data-number="22.3" class="anchored" data-anchor-id="the-ledger-and-posting"><span class="header-section-number">22.3</span> The ledger and posting</h2>
+<p>The <strong>general ledger</strong> is the complete set of a business’s accounts, the master record its financial statements are built from. The journal is the book of original entry, where a transaction is first written; the ledger is the book of final entry, where it settles into the accounts. <strong>Posting</strong> carries each line of a journal entry into its account, a debit line onto that account’s debit side and a credit line onto its credit side, with a reference back to the entry it came from. Because every journal entry has equal debits and credits (<a href="03-journal-entries.html" class="quarto-xref"><span>Chapter 21</span></a>), posting leaves the ledger’s total debits equal to its total credits, the equality that <a href="05-trial-balance.html" class="quarto-xref"><span>Chapter 23</span></a> checks.</p>
+</section>
+<section id="the-balance-of-an-account" class="level2" data-number="22.4">
+<h2 data-number="22.4" class="anchored" data-anchor-id="the-balance-of-an-account"><span class="header-section-number">22.4</span> The balance of an account</h2>
+<p>An account’s <strong>balance</strong> is the difference between its total debits and its total credits, written on the side with the larger total. The Cash account above has debits of <span class="math inline">\(6{,}000\)</span> and credits of <span class="math inline">\(1{,}000\)</span>, so its balance is <span class="math inline">\(5{,}000\)</span> on the debit side. An asset or expense account, which debits increase, usually carries a debit balance; a liability, equity, or income account usually carries a credit balance.</p>
+<p>Write the debit total as <span class="math inline">\(d\)</span> and the credit total as <span class="math inline">\(c\)</span>. The account then reduces to one signed number, <span class="math inline">\(d - c\)</span>, its balance measured as a debit. This is the number <a href="../p01-logic/08-numbers.html" class="quarto-xref"><span>Chapter 18</span></a> builds from the pair <span class="math inline">\([\,d \mathbin{/\mkern-3mu/} c\,]\)</span>, and the element Part IV treats as a member of the Pacioli group (<a href="../p04-pacioli/01-t-accounts.html" class="quarto-xref"><span>Chapter 35</span></a>, <a href="../p04-pacioli/02-pacioli-group.html" class="quarto-xref"><span>Chapter 36</span></a>). The ledger, which sends each account to its pair of totals, is a map of the kind studied in <a href="../p01-logic/04-maps.html" class="quarto-xref"><span>Chapter 14</span></a>.</p>
+</section>
+<section id="exercises" class="level2" data-number="22.5">
+<h2 data-number="22.5" class="anchored" data-anchor-id="exercises"><span class="header-section-number">22.5</span> Exercises</h2>
+<ol type="1">
+<li>Build the Loan Payable T-account from the entries of <a href="03-journal-entries.html" class="quarto-xref"><span>Chapter 21</span></a>, and give its balance and the side it rests on.</li>
+<li>Give the side, debit or credit, that normally carries the balance of each account: Inventory, Loan Payable, Sales, Rent Expense, Owner’s Capital.</li>
+<li>An account has total debits of <span class="math inline">\(8{,}000\)</span> and total credits of <span class="math inline">\(3{,}500\)</span>. What is its balance, and on which side?</li>
+<li>Using <a href="03-journal-entries.html" class="quarto-xref"><span>Chapter 21</span></a>, explain why posting keeps the ledger’s total debits equal to its total credits.</li>
+<li>In your own words, give the difference between the journal and the ledger.</li>
+</ol>
+<p>On the running bookkeeping example.</p>
+<ol start="6" type="1">
+<li>Post the four entries of <a href="03-journal-entries.html" class="quarto-xref"><span>Chapter 21</span></a> to their accounts. Which accounts end with a debit balance, and which with a credit balance? Add up the debit balances and the credit balances, and check that the two sums agree.</li>
+</ol>
 
 
 </section>

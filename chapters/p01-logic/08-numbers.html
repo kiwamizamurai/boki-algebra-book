@@ -27,7 +27,61 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -50,9 +104,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-296f9b44d8dfa82ffe3138890fe84893.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-8272876439dfde0458172eac7bf5fac9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-296f9b44d8dfa82ffe3138890fe84893.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-12f9fc15b66e98522a920a5d7818cbb5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-313d6e17af1b185dbd10f40941ebdc91.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-12f9fc15b66e98522a920a5d7818cbb5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -81,6 +135,35 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -1154,9 +1237,11 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#planned-sections" id="toc-planned-sections" class="nav-link active" data-scroll-target="#planned-sections"><span class="header-section-number">18.1</span> Planned sections</a></li>
-  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">18.2</span> Exercises</a></li>
-  <li><a href="#formalization" id="toc-formalization" class="nav-link" data-scroll-target="#formalization"><span class="header-section-number">18.3</span> Formalization</a></li>
+  <li><a href="#from-whole-numbers-to-integers" id="toc-from-whole-numbers-to-integers" class="nav-link active" data-scroll-target="#from-whole-numbers-to-integers"><span class="header-section-number">18.1</span> From whole numbers to integers</a></li>
+  <li><a href="#building-the-rest" id="toc-building-the-rest" class="nav-link" data-scroll-target="#building-the-rest"><span class="header-section-number">18.2</span> Building the rest</a></li>
+  <li><a href="#the-t-account-as-a-number" id="toc-the-t-account-as-a-number" class="nav-link" data-scroll-target="#the-t-account-as-a-number"><span class="header-section-number">18.3</span> The T-account as a number</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">18.4</span> Exercises</a></li>
+  <li><a href="#formalization" id="toc-formalization" class="nav-link" data-scroll-target="#formalization"><span class="header-section-number">18.5</span> Formalization</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/kiwamizamurai/boki-algebra-book/edit/main/chapters/p01-logic/08-numbers.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/kiwamizamurai/boki-algebra-book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/kiwamizamurai/boki-algebra-book/blob/main/chapters/p01-logic/08-numbers.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
     </div>
@@ -1184,40 +1269,83 @@ ul.task-list li input[type="checkbox"] {
 
 
 <p>Level: ★★</p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Note
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>This chapter is a placeholder. The sections below list what it will cover.</p>
-</div>
-</div>
-<section id="planned-sections" class="level2" data-number="18.1">
-<h2 data-number="18.1" class="anchored" data-anchor-id="planned-sections"><span class="header-section-number">18.1</span> Planned sections</h2>
+<p>We have used <span class="math inline">\(\mathbb{N}\)</span>, <span class="math inline">\(\mathbb{Z}\)</span>, and <span class="math inline">\(\mathbb{Q}\)</span> freely. This chapter shows how each is built from the one before, by adding the operation the previous system lacked. The construction of the integers is the one that matters most here, because it is the T-account: an integer is a pair of whole numbers, a debit total and a credit total, read up to its balance.</p>
+<section id="from-whole-numbers-to-integers" class="level2" data-number="18.1">
+<h2 data-number="18.1" class="anchored" data-anchor-id="from-whole-numbers-to-integers"><span class="header-section-number">18.1</span> From whole numbers to integers</h2>
+<p>The whole numbers <span class="math inline">\(\mathbb{N}\)</span> have no subtraction that stays inside them, since <span class="math inline">\(3 - 5\)</span> names nothing in <span class="math inline">\(\mathbb{N}\)</span>. To add subtraction, represent an integer by a pair <span class="math inline">\((a, b)\)</span> of whole numbers, standing for the difference <span class="math inline">\(a - b\)</span>, and identify two pairs with the same difference using the equivalence relation of <a href="05-relations.html" class="quarto-xref"><span>Chapter 15</span></a>: <span class="math display">\[(a, b) \sim (c, d) \quad\text{means}\quad a + d = b + c.\]</span> The integers are the quotient <span class="math inline">\(\mathbb{Z} = (\mathbb{N} \times \mathbb{N}) / {\sim}\)</span>, one integer for each class. The operations are defined on pairs and then checked to respect <span class="math inline">\(\sim\)</span>, so they pass to the classes.</p>
 <ul>
-<li>Natural numbers, integers, rationals, and reals: an outline of their construction</li>
-<li>Integers built from pairs of natural numbers</li>
-<li>Bookkeeping example: the T-account as a pair of unsigned amounts</li>
+<li><strong>Addition</strong>: <span class="math inline">\((a, b) + (c, d) = (a + c, b + d)\)</span>. This respects <span class="math inline">\(\sim\)</span>, so it defines addition on classes; the Lean theorem <code>addPair_congr</code> is that check.</li>
+<li><strong>Negation</strong>: <span class="math inline">\(-(a, b) = (b, a)\)</span>, obtained by swapping debit and credit, and <span class="math inline">\((a, b) + (b, a) \sim (0, 0)\)</span>.</li>
+<li><strong>Value</strong>: the integer is the balance <span class="math inline">\(a - b\)</span>, and two pairs are equivalent exactly when they have the same balance.</li>
 </ul>
+<p>This is the <strong>group of differences</strong>, or <strong>Grothendieck construction</strong>, of <span class="math inline">\(\mathbb{N}\)</span>, and the pair <span class="math inline">\((a, b)\)</span> is the T-account <span class="math inline">\([a \mathbin{/\mkern-3mu/} b]\)</span> of <a href="../p04-pacioli/01-t-accounts.html" class="quarto-xref"><span>Chapter 35</span></a>. Its quotient is the Pacioli group <span class="math inline">\(\mathrm{P}(\mathbb{N})\)</span>, which Ellerman identifies with <span class="math inline">\(\mathbb{Z}\)</span> <span class="citation" data-cites="ellerman2014">(<a href="../../appendix/f-references.html#ref-ellerman2014" role="doc-biblioref">Ellerman 2014</a>)</span>; Part IV builds it as a group (<a href="../p04-pacioli/02-pacioli-group.html" class="quarto-xref"><span>Chapter 36</span></a>, <a href="../p04-pacioli/05-grothendieck.html" class="quarto-xref"><span>Chapter 39</span></a>).</p>
 </section>
-<section id="exercises" class="level2" data-number="18.2">
-<h2 data-number="18.2" class="anchored" data-anchor-id="exercises"><span class="header-section-number">18.2</span> Exercises</h2>
-<ul>
-<li>To be written.</li>
-</ul>
+<section id="building-the-rest" class="level2" data-number="18.2">
+<h2 data-number="18.2" class="anchored" data-anchor-id="building-the-rest"><span class="header-section-number">18.2</span> Building the rest</h2>
+<p>The same moves build the whole tower. The whole numbers themselves come from <span class="math inline">\(0\)</span> and a successor operation, with induction as their defining principle (<a href="07-induction.html" class="quarto-xref"><span>Chapter 17</span></a>). The rationals <span class="math inline">\(\mathbb{Q}\)</span> come from pairs of integers <span class="math inline">\((a, b)\)</span> with <span class="math inline">\(b \ne 0\)</span>, standing for the fraction <span class="math inline">\(a / b\)</span> and identified by <span class="math inline">\(a d = b c\)</span>, the cross-multiplication that is the multiplicative twin of the additive rule above. The reals <span class="math inline">\(\mathbb{R}\)</span> come from <span class="math inline">\(\mathbb{Q}\)</span> by filling its gaps, through Cauchy sequences or Dedekind cuts. Each step adds one missing operation: subtraction gives <span class="math inline">\(\mathbb{Z}\)</span>, division gives <span class="math inline">\(\mathbb{Q}\)</span>, and limits give <span class="math inline">\(\mathbb{R}\)</span>.</p>
 </section>
-<section id="formalization" class="level2" data-number="18.3">
-<h2 data-number="18.3" class="anchored" data-anchor-id="formalization"><span class="header-section-number">18.3</span> Formalization</h2>
-<ul>
-<li>The Lean file for this chapter will be added under <code>lean/BokiAlgebra/</code>.</li>
-</ul>
+<section id="the-t-account-as-a-number" class="level2" data-number="18.3">
+<h2 data-number="18.3" class="anchored" data-anchor-id="the-t-account-as-a-number"><span class="header-section-number">18.3</span> The T-account as a number</h2>
+<p>The integers’ construction is bookkeeping’s own. A T-account <span class="math inline">\([a \mathbin{/\mkern-3mu/} b]\)</span> with debit total <span class="math inline">\(a\)</span> and credit total <span class="math inline">\(b\)</span> is a pair; its balance <span class="math inline">\(a - b\)</span> is the integer it represents; and two T-accounts with the same balance are the same integer. A debit-balance account is a positive integer and a credit-balance account is a negative one, so the signed numbers are the balances double-entry already records. Part IV turns the pairs and their addition into the Pacioli group (<a href="../p04-pacioli/02-pacioli-group.html" class="quarto-xref"><span>Chapter 36</span></a>).</p>
+</section>
+<section id="exercises" class="level2" data-number="18.4">
+<h2 data-number="18.4" class="anchored" data-anchor-id="exercises"><span class="header-section-number">18.4</span> Exercises</h2>
+<p>By hand.</p>
+<ol type="1">
+<li>Show that <span class="math inline">\((3, 5)\)</span>, <span class="math inline">\((0, 2)\)</span>, and <span class="math inline">\((4, 6)\)</span> are equivalent, and name the integer they represent. Then compute <span class="math inline">\((3, 5) + (1, 4)\)</span> and give its balance.</li>
+<li>Prove that <span class="math inline">\((a, b) + (b, a) \sim (0, 0)\)</span>, so that <span class="math inline">\((b, a)\)</span> is the negation of <span class="math inline">\((a, b)\)</span>.</li>
+<li>Using <span class="math inline">\(a d = b c\)</span> for fractions, show that <span class="math inline">\((1, 2)\)</span> and <span class="math inline">\((2, 4)\)</span> are equivalent, and name the rational they represent.</li>
+<li>Explain why subtraction cannot stay inside <span class="math inline">\(\mathbb{N}\)</span>, with an example.</li>
+</ol>
+<p>On the running bookkeeping example.</p>
+<ol start="5" type="1">
+<li>For the T-account <span class="math inline">\([12 \mathbin{/\mkern-3mu/} 5]\)</span>, give its balance and the equivalent T-account with a zero entry.</li>
+<li>Add <span class="math inline">\([8 \mathbin{/\mkern-3mu/} 3]\)</span> and <span class="math inline">\([2 \mathbin{/\mkern-3mu/} 6]\)</span> by the pair rule, and give the balance of the result.</li>
+</ol>
+</section>
+<section id="formalization" class="level2" data-number="18.5">
+<h2 data-number="18.5" class="anchored" data-anchor-id="formalization"><span class="header-section-number">18.5</span> Formalization</h2>
+<p>The file <code>lean/BokiAlgebra/Numbers.lean</code> builds the integer operations on pairs and connects them to the balance, reusing the same-balance relation of <a href="05-relations.html" class="quarto-xref"><span>Chapter 15</span></a>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode lean code-with-copy"><code class="sourceCode lean4"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">module</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="kw">import</span> all BokiAlgebra.Relations</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="kw">namespace</span> BokiAlgebra.Numbers</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="kw">open</span> BokiAlgebra.Relations</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> addPair (p q : Nat × Nat) : Nat × Nat := (p.<span class="dv">1</span> + q.<span class="dv">1</span>, p.<span class="dv">2</span> + q.<span class="dv">2</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> negPair (p : Nat × Nat) : Nat × Nat := (p.<span class="dv">2</span>, p.<span class="dv">1</span>)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> balance (p : Nat × Nat) : Int := (p.<span class="dv">1</span> : Int) - (p.<span class="dv">2</span> : Int)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="kw">theorem</span> addPair_congr {p p' q q' : Nat × Nat}</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    (hp : SameBalance p p') (hq : SameBalance q q') :</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    SameBalance (addPair p q) (addPair p' q') := <span class="kw">by</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>  simp only [SameBalance, addPair] at *; omega</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="kw">theorem</span> addPair_negPair (p : Nat × Nat) :</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    SameBalance (addPair p (negPair p)) (<span class="dv">0</span>, <span class="dv">0</span>) := <span class="kw">by</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>  simp only [SameBalance, addPair, negPair]; omega</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="kw">theorem</span> balance_addPair (p q : Nat × Nat) :</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>    balance (addPair p q) = balance p + balance q := <span class="kw">by</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>  simp only [balance, addPair]; omega</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="kw">theorem</span> sameBalance_iff_balance (p q : Nat × Nat) :</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>    SameBalance p q ↔ balance p = balance q := <span class="kw">by</span></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>  simp only [SameBalance, balance]; omega</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span> BokiAlgebra.Numbers</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The definitions <code>addPair</code>, <code>negPair</code>, and <code>balance</code> are addition, negation, and the balance <span class="math inline">\(a - b\)</span> on pairs. The theorem <code>addPair_congr</code> shows that addition respects <span class="math inline">\(\sim\)</span>, which is what lets it pass to the quotient; <code>addPair_negPair</code> shows that a pair plus its negation lands in the zero class. The theorem <code>balance_addPair</code> shows that the balance is additive, a homomorphism onto <span class="math inline">\(\mathbb{Z}\)</span>, and <code>sameBalance_iff_balance</code> shows that two pairs are equivalent exactly when their balances agree, which is the one-to-one match between the quotient and the integers. Part XI teaches Lean from the beginning (<a href="../p11-lean/01-lean-basics.html" class="quarto-xref"><span>Chapter 83</span></a>); this chapter only previews it.</p>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-ellerman2014" class="csl-entry" role="listitem">
+Ellerman, David. 2014. <span>“On Double-Entry Bookkeeping: The Mathematical Treatment.”</span> <em>Accounting Education</em> 23 (5): 483–501. <a href="https://doi.org/10.1080/09639284.2014.949803">https://doi.org/10.1080/09639284.2014.949803</a>.
+</div>
+</div>
 </section>
 
 </main> <!-- /main -->

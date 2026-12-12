@@ -50,9 +50,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-296f9b44d8dfa82ffe3138890fe84893.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-8272876439dfde0458172eac7bf5fac9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-296f9b44d8dfa82ffe3138890fe84893.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-12f9fc15b66e98522a920a5d7818cbb5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-313d6e17af1b185dbd10f40941ebdc91.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-12f9fc15b66e98522a920a5d7818cbb5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -81,6 +81,35 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -1154,8 +1183,10 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#planned-sections" id="toc-planned-sections" class="nav-link active" data-scroll-target="#planned-sections"><span class="header-section-number">20.1</span> Planned sections</a></li>
-  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">20.2</span> Exercises</a></li>
+  <li><a href="#the-three-terms" id="toc-the-three-terms" class="nav-link active" data-scroll-target="#the-three-terms"><span class="header-section-number">20.1</span> The three terms</a></li>
+  <li><a href="#the-equation" id="toc-the-equation" class="nav-link" data-scroll-target="#the-equation"><span class="header-section-number">20.2</span> The equation</a></li>
+  <li><a href="#every-transaction-keeps-the-balance" id="toc-every-transaction-keeps-the-balance" class="nav-link" data-scroll-target="#every-transaction-keeps-the-balance"><span class="header-section-number">20.3</span> Every transaction keeps the balance</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">20.4</span> Exercises</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/kiwamizamurai/boki-algebra-book/edit/main/chapters/p02-bookkeeping/02-accounting-equation.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/kiwamizamurai/boki-algebra-book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/kiwamizamurai/boki-algebra-book/blob/main/chapters/p02-bookkeeping/02-accounting-equation.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
     </div>
@@ -1183,31 +1214,38 @@ ul.task-list li input[type="checkbox"] {
 
 
 <p>Level: ★</p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Note
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>This chapter is a placeholder. The sections below list what it will cover.</p>
-</div>
-</div>
-<section id="planned-sections" class="level2" data-number="20.1">
-<h2 data-number="20.1" class="anchored" data-anchor-id="planned-sections"><span class="header-section-number">20.1</span> Planned sections</h2>
+<p>Every balance sheet rests on one identity: Assets equal Liabilities plus Equity. This chapter states it, explains the three terms, and shows that every transaction keeps it in balance. That last fact is the double-entry principle in its plainest form.</p>
+<section id="the-three-terms" class="level2" data-number="20.1">
+<h2 data-number="20.1" class="anchored" data-anchor-id="the-three-terms"><span class="header-section-number">20.1</span> The three terms</h2>
 <ul>
-<li>Assets, liabilities, and equity</li>
-<li>Revenue, expenses, and changes in equity</li>
+<li><strong>Assets</strong>: what the business owns or controls and expects to benefit from, such as cash, inventory, equipment, and money owed to it.</li>
+<li><strong>Liabilities</strong>: what the business owes to others, such as loans, unpaid bills, and wages due.</li>
+<li><strong>Equity</strong>: the owners’ claim on what remains once the liabilities are met. By definition, equity is the residual, <span class="math inline">\(\text{Equity} = \text{Assets} - \text{Liabilities}\)</span>.</li>
 </ul>
 </section>
-<section id="exercises" class="level2" data-number="20.2">
-<h2 data-number="20.2" class="anchored" data-anchor-id="exercises"><span class="header-section-number">20.2</span> Exercises</h2>
+<section id="the-equation" class="level2" data-number="20.2">
+<h2 data-number="20.2" class="anchored" data-anchor-id="the-equation"><span class="header-section-number">20.2</span> The equation</h2>
+<p>Moving liabilities to the other side of that definition gives the <strong>accounting equation</strong>: <span class="math display">\[\text{Assets} = \text{Liabilities} + \text{Equity}.\]</span> It holds at every moment, because equity is defined as whatever residual makes it hold. The left side lists what the business has; the right side lists who has a claim on it, creditors first and owners last.</p>
+<p>A <strong>balance sheet</strong> is this equation written with real figures. Take a simple opening position: <span class="math display">\[\underbrace{15{,}000}_{\text{Assets}} = \underbrace{10{,}000}_{\text{Liabilities}} + \underbrace{5{,}000}_{\text{Equity}}.\]</span> The owners’ stake is <span class="math inline">\(5{,}000\)</span>, the residual left after the <span class="math inline">\(10{,}000\)</span> owed.</p>
+</section>
+<section id="every-transaction-keeps-the-balance" class="level2" data-number="20.3">
+<h2 data-number="20.3" class="anchored" data-anchor-id="every-transaction-keeps-the-balance"><span class="header-section-number">20.3</span> Every transaction keeps the balance</h2>
+<p>A transaction changes the figures, always so that the equation still holds. It has to touch at least two of the amounts, since moving only one would break the equality. Here are three transactions from the opening position above.</p>
 <ul>
-<li>To be written.</li>
+<li><strong>Buy inventory for <span class="math inline">\(1{,}000\)</span> cash.</strong> Cash falls by <span class="math inline">\(1{,}000\)</span> and inventory rises by <span class="math inline">\(1{,}000\)</span>, and both are assets, so assets stay at <span class="math inline">\(15{,}000\)</span>. The equation still reads <span class="math inline">\(15{,}000 = 10{,}000 + 5{,}000\)</span>.</li>
+<li><strong>Borrow <span class="math inline">\(2{,}000\)</span> in cash.</strong> Cash rises by <span class="math inline">\(2{,}000\)</span>, an asset, and the loan rises by <span class="math inline">\(2{,}000\)</span>, a liability. Now <span class="math inline">\(17{,}000 = 12{,}000 + 5{,}000\)</span>.</li>
+<li><strong>The owner puts in <span class="math inline">\(3{,}000\)</span> cash.</strong> Cash rises by <span class="math inline">\(3{,}000\)</span>, an asset, and equity rises by <span class="math inline">\(3{,}000\)</span>. Now <span class="math inline">\(18{,}000 = 10{,}000 + 8{,}000\)</span>.</li>
 </ul>
+<p>That two or more amounts must move together is the double-entry principle: each transaction is recorded with equal debits and credits (<a href="../p01-logic/01-propositions.html" class="quarto-xref"><span>Chapter 11</span></a>), which is the same as keeping assets equal to liabilities plus equity. <a href="03-journal-entries.html" class="quarto-xref"><span>Chapter 21</span></a> writes transactions down as journal entries, and Part IV reads the equation as an equation in a group (<a href="../p04-pacioli/04-accounting-equation.html" class="quarto-xref"><span>Chapter 38</span></a>).</p>
+</section>
+<section id="exercises" class="level2" data-number="20.4">
+<h2 data-number="20.4" class="anchored" data-anchor-id="exercises"><span class="header-section-number">20.4</span> Exercises</h2>
+<ol type="1">
+<li>State the accounting equation, then rearrange it to give equity in terms of assets and liabilities.</li>
+<li>A business has assets of <span class="math inline">\(40{,}000\)</span> and liabilities of <span class="math inline">\(24{,}000\)</span>. What is its equity?</li>
+<li>Starting from <span class="math inline">\(15{,}000 = 10{,}000 + 5{,}000\)</span>, name the two amounts that change and check the equation stays balanced: (a) pay off <span class="math inline">\(1{,}000\)</span> of the loan with cash; (b) buy equipment for <span class="math inline">\(2{,}000\)</span> on credit, to be paid later.</li>
+<li>Explain why a transaction can never change exactly one of the three totals.</li>
+</ol>
 
 
 </section>

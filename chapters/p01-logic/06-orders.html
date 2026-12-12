@@ -27,6 +27,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -50,9 +85,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-296f9b44d8dfa82ffe3138890fe84893.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-8272876439dfde0458172eac7bf5fac9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-296f9b44d8dfa82ffe3138890fe84893.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-12f9fc15b66e98522a920a5d7818cbb5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-313d6e17af1b185dbd10f40941ebdc91.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-12f9fc15b66e98522a920a5d7818cbb5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -81,6 +116,35 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -1154,9 +1218,13 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#planned-sections" id="toc-planned-sections" class="nav-link active" data-scroll-target="#planned-sections"><span class="header-section-number">16.1</span> Planned sections</a></li>
-  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">16.2</span> Exercises</a></li>
-  <li><a href="#formalization" id="toc-formalization" class="nav-link" data-scroll-target="#formalization"><span class="header-section-number">16.3</span> Formalization</a></li>
+  <li><a href="#partial-orders" id="toc-partial-orders" class="nav-link active" data-scroll-target="#partial-orders"><span class="header-section-number">16.1</span> Partial orders</a></li>
+  <li><a href="#the-chart-of-accounts-as-an-order" id="toc-the-chart-of-accounts-as-an-order" class="nav-link" data-scroll-target="#the-chart-of-accounts-as-an-order"><span class="header-section-number">16.2</span> The chart of accounts as an order</a></li>
+  <li><a href="#total-orders" id="toc-total-orders" class="nav-link" data-scroll-target="#total-orders"><span class="header-section-number">16.3</span> Total orders</a></li>
+  <li><a href="#bounds-suprema-and-infima" id="toc-bounds-suprema-and-infima" class="nav-link" data-scroll-target="#bounds-suprema-and-infima"><span class="header-section-number">16.4</span> Bounds, suprema, and infima</a></li>
+  <li><a href="#lattices" id="toc-lattices" class="nav-link" data-scroll-target="#lattices"><span class="header-section-number">16.5</span> Lattices</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">16.6</span> Exercises</a></li>
+  <li><a href="#formalization" id="toc-formalization" class="nav-link" data-scroll-target="#formalization"><span class="header-section-number">16.7</span> Formalization</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/kiwamizamurai/boki-algebra-book/edit/main/chapters/p01-logic/06-orders.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/kiwamizamurai/boki-algebra-book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/kiwamizamurai/boki-algebra-book/blob/main/chapters/p01-logic/06-orders.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
     </div>
@@ -1184,38 +1252,84 @@ ul.task-list li input[type="checkbox"] {
 
 
 <p>Level: ★★</p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Note
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>This chapter is a placeholder. The sections below list what it will cover.</p>
-</div>
-</div>
-<section id="planned-sections" class="level2" data-number="16.1">
-<h2 data-number="16.1" class="anchored" data-anchor-id="planned-sections"><span class="header-section-number">16.1</span> Planned sections</h2>
+<p><a href="05-relations.html" class="quarto-xref"><span>Chapter 15</span></a> built equivalence relations, which capture sameness. Orders are the other main refinement of a relation: instead of “alike”, they record “is below” or “comes before”. Two orders run through this chapter. The chart of accounts is a hierarchy, a partial order in which some pairs are incomparable. The amounts are totally ordered, so any two compare.</p>
+<section id="partial-orders" class="level2" data-number="16.1">
+<h2 data-number="16.1" class="anchored" data-anchor-id="partial-orders"><span class="header-section-number">16.1</span> Partial orders</h2>
+<p>A <strong>partial order</strong> is a relation <span class="math inline">\(\le\)</span> that is <strong>reflexive</strong> (<span class="math inline">\(a \le a\)</span>), <strong>antisymmetric</strong> (<span class="math inline">\(a \le b\)</span> and <span class="math inline">\(b \le a\)</span> imply <span class="math inline">\(a = b\)</span>), and <strong>transitive</strong> (<span class="math inline">\(a \le b\)</span> and <span class="math inline">\(b \le c\)</span> imply <span class="math inline">\(a \le c\)</span>). Antisymmetry is the new axiom beyond the equivalence laws of <a href="05-relations.html" class="quarto-xref"><span>Chapter 15</span></a>: it replaces symmetry and gives <span class="math inline">\(\le\)</span> a direction. A set with a partial order is a <strong>partially ordered set</strong>, or <strong>poset</strong>.</p>
+<p>Three examples carry the chapter.</p>
 <ul>
-<li>Partial orders and total orders</li>
-<li>Upper and lower bounds, suprema and infima</li>
-<li>Bookkeeping example: the hierarchy of a chart of accounts</li>
+<li>The integers <span class="math inline">\(\mathbb{Z}\)</span> with the usual <span class="math inline">\(\le\)</span>.</li>
+<li>The subsets <span class="math inline">\(\mathcal{P}(A)\)</span> with <span class="math inline">\(\subseteq\)</span> (<a href="03-sets.html" class="quarto-xref"><span>Chapter 13</span></a>), where <span class="math inline">\(A \subseteq B\)</span> and <span class="math inline">\(B \subseteq A\)</span> force <span class="math inline">\(A = B\)</span>.</li>
+<li>The whole numbers <span class="math inline">\(\mathbb{N}\)</span> with divisibility, <span class="math inline">\(a \mid b\)</span>.</li>
 </ul>
+<p>Not every pair need compare. Under divisibility, neither <span class="math inline">\(2 \mid 3\)</span> nor <span class="math inline">\(3 \mid 2\)</span> holds, so <span class="math inline">\(2\)</span> and <span class="math inline">\(3\)</span> are <strong>incomparable</strong>. That gap is what the word “partial” marks.</p>
 </section>
-<section id="exercises" class="level2" data-number="16.2">
-<h2 data-number="16.2" class="anchored" data-anchor-id="exercises"><span class="header-section-number">16.2</span> Exercises</h2>
-<ul>
-<li>To be written.</li>
-</ul>
+<section id="the-chart-of-accounts-as-an-order" class="level2" data-number="16.2">
+<h2 data-number="16.2" class="anchored" data-anchor-id="the-chart-of-accounts-as-an-order"><span class="header-section-number">16.2</span> The chart of accounts as an order</h2>
+<p>A chart of accounts is a hierarchy. Accounts gather under categories and sub-accounts under accounts: <code>Assets:Bank:Checking</code> sits under <code>Assets:Bank</code>, which sits under <code>Assets</code>. Write <span class="math inline">\(a \le b\)</span> for “<span class="math inline">\(a\)</span> rolls up into <span class="math inline">\(b\)</span>”, meaning <span class="math inline">\(a\)</span> is a sub-account of <span class="math inline">\(b\)</span> or equals it. This is a partial order on accounts, and <a href="../p10-computation/04-plain-text.html" class="quarto-xref"><span>Chapter 80</span></a> builds on the same colon-separated naming. It is reflexive, antisymmetric, and transitive, but not total: <code>Assets:Bank</code> and <code>Liabilities:Loan</code> are incomparable, since neither rolls up into the other, just as <span class="math inline">\(2\)</span> and <span class="math inline">\(3\)</span> are under divisibility. The top categories, Assets, Liabilities, Equity, and the rest, sit at the maximal positions, and a trial balance sums the leaf accounts up through this order.</p>
 </section>
-<section id="formalization" class="level2" data-number="16.3">
-<h2 data-number="16.3" class="anchored" data-anchor-id="formalization"><span class="header-section-number">16.3</span> Formalization</h2>
+<section id="total-orders" class="level2" data-number="16.3">
+<h2 data-number="16.3" class="anchored" data-anchor-id="total-orders"><span class="header-section-number">16.3</span> Total orders</h2>
+<p>A partial order is a <strong>total order</strong>, or linear order, when any two elements compare: <span class="math inline">\(a \le b\)</span> or <span class="math inline">\(b \le a\)</span> for all <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span>. The integers are totally ordered; divisibility and the account hierarchy are not. Amounts are totally ordered, which is why we can always call one balance larger than another, sort a column of figures, or take a running maximum down a ledger.</p>
+</section>
+<section id="bounds-suprema-and-infima" class="level2" data-number="16.4">
+<h2 data-number="16.4" class="anchored" data-anchor-id="bounds-suprema-and-infima"><span class="header-section-number">16.4</span> Bounds, suprema, and infima</h2>
+<p>Fix a poset and a subset <span class="math inline">\(S\)</span>.</p>
 <ul>
-<li>The Lean file for this chapter will be added under <code>lean/BokiAlgebra/</code>.</li>
+<li>An <strong>upper bound</strong> of <span class="math inline">\(S\)</span> is an element <span class="math inline">\(u\)</span> with <span class="math inline">\(s \le u\)</span> for every <span class="math inline">\(s \in S\)</span>. A <strong>lower bound</strong> sits below every element of <span class="math inline">\(S\)</span>.</li>
+<li>The <strong>least upper bound</strong>, or <strong>supremum</strong>, is the smallest upper bound when one exists. For two elements it is the <strong>join</strong> <span class="math inline">\(a \vee b\)</span>. The <strong>greatest lower bound</strong>, or <strong>infimum</strong>, is the largest lower bound, written as the <strong>meet</strong> <span class="math inline">\(a \wedge b\)</span> for two elements.</li>
+<li>A <strong>maximum</strong> of <span class="math inline">\(S\)</span> belongs to <span class="math inline">\(S\)</span> and lies above all of it. A <strong>maximal</strong> element has nothing strictly above it, a weaker condition once some pairs are incomparable.</li>
 </ul>
+<p>In the account hierarchy, a parent category is an upper bound of its sub-accounts, and the lowest shared ancestor of two accounts is their meet.</p>
+</section>
+<section id="lattices" class="level2" data-number="16.5">
+<h2 data-number="16.5" class="anchored" data-anchor-id="lattices"><span class="header-section-number">16.5</span> Lattices</h2>
+<p>A poset in which every pair has both a join and a meet is a <strong>lattice</strong>. The subsets <span class="math inline">\(\mathcal{P}(A)\)</span> form one, with join <span class="math inline">\(\cup\)</span> and meet <span class="math inline">\(\cap\)</span> (<a href="03-sets.html" class="quarto-xref"><span>Chapter 13</span></a>). The integers form another, with join <span class="math inline">\(\max\)</span> and meet <span class="math inline">\(\min\)</span>. Lattices return in Part VI (<a href="../p06-rings-order/05-lattices.html" class="quarto-xref"><span>Chapter 57</span></a>), and the order on amounts grows into the ordered group of Part VI (<a href="../p06-rings-order/04-ordered-groups.html" class="quarto-xref"><span>Chapter 56</span></a>), the structure behind a debit balance and a credit balance.</p>
+</section>
+<section id="exercises" class="level2" data-number="16.6">
+<h2 data-number="16.6" class="anchored" data-anchor-id="exercises"><span class="header-section-number">16.6</span> Exercises</h2>
+<p>By hand.</p>
+<ol type="1">
+<li>Show that <span class="math inline">\(\subseteq\)</span> on <span class="math inline">\(\mathcal{P}(\{1, 2\})\)</span> is a partial order and draw its Hasse diagram. Is it total?</li>
+<li>Order <span class="math inline">\(\{1, 2, 3, 4, 6, 12\}\)</span> by divisibility. Find the join and the meet of <span class="math inline">\(4\)</span> and <span class="math inline">\(6\)</span>, and say which familiar operations they are.</li>
+<li>Prove that a total order has at most one maximal element, and that this element is a maximum.</li>
+<li>Give a poset with a maximal element that is not a maximum.</li>
+</ol>
+<p>On the running bookkeeping example.</p>
+<ol start="5" type="1">
+<li>Take the accounts <code>Assets</code>, <code>Assets:Bank</code>, <code>Assets:Bank:Checking</code>, <code>Assets:Cash</code>, and <code>Liabilities</code>. List every comparable pair under “rolls up into”, and every incomparable pair.</li>
+<li>Explain why the chart of accounts is a partial but not a total order, and contrast it with the order on amounts.</li>
+</ol>
+</section>
+<section id="formalization" class="level2" data-number="16.7">
+<h2 data-number="16.7" class="anchored" data-anchor-id="formalization"><span class="header-section-number">16.7</span> Formalization</h2>
+<p>The file <code>lean/BokiAlgebra/Orders.lean</code> states the order axioms and checks them for amounts and for divisibility.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode lean code-with-copy"><code class="sourceCode lean4"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">module</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="kw">namespace</span> BokiAlgebra.Orders</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> IsPartialOrder {α : <span class="dt">Type</span>} (le : α → α → <span class="dt">Prop</span>) : <span class="dt">Prop</span> :=</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  (∀ a, le a a) ∧</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  (∀ a b, le a b → le b a → a = b) ∧</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  (∀ a b c, le a b → le b c → le a c)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> IsTotalOrder {α : <span class="dt">Type</span>} (le : α → α → <span class="dt">Prop</span>) : <span class="dt">Prop</span> :=</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  IsPartialOrder le ∧ ∀ a b, le a b ∨ le b a</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="kw">theorem</span> int_le_partialOrder : IsPartialOrder (<span class="kw">fun</span> a b : Int =&gt; a ≤ b) :=</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>  ⟨Int.le_refl, <span class="kw">fun</span> _ _ =&gt; Int.le_antisymm, <span class="kw">fun</span> _ _ _ =&gt; Int.le_trans⟩</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="kw">theorem</span> int_le_totalOrder : IsTotalOrder (<span class="kw">fun</span> a b : Int =&gt; a ≤ b) :=</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>  ⟨int_le_partialOrder, Int.le_total⟩</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="kw">theorem</span> dvd_partialOrder : IsPartialOrder (<span class="kw">fun</span> a b : Nat =&gt; a ∣ b) :=</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>  ⟨Nat.dvd_refl, <span class="kw">fun</span> _ _ =&gt; Nat.dvd_antisymm, <span class="kw">fun</span> _ _ _ =&gt; Nat.dvd_trans⟩</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="kw">theorem</span> dvd_not_total : ¬ (<span class="dv">2</span> ∣ <span class="dv">3</span>) ∧ ¬ (<span class="dv">3</span> ∣ <span class="dv">2</span>) := <span class="kw">by</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>  decide</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span> BokiAlgebra.Orders</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The definition <code>IsPartialOrder</code> bundles the three axioms of a partial order, and <code>IsTotalOrder</code> adds comparability. The theorem <code>int_le_totalOrder</code> checks that the amounts, modelled as <span class="math inline">\(\mathbb{Z}\)</span> with <span class="math inline">\(\le\)</span>, form a total order, using the core lemmas <code>Int.le_refl</code>, <code>Int.le_antisymm</code>, <code>Int.le_trans</code>, and <code>Int.le_total</code>. The theorem <code>dvd_partialOrder</code> checks that divisibility on <span class="math inline">\(\mathbb{N}\)</span> is a partial order, and <code>dvd_not_total</code> has Lean decide that <span class="math inline">\(2\)</span> and <span class="math inline">\(3\)</span> are incomparable, the same partiality the chart of accounts has. Part XI teaches Lean from the beginning (<a href="../p11-lean/01-lean-basics.html" class="quarto-xref"><span>Chapter 83</span></a>); this chapter only previews it.</p>
 
 
 </section>

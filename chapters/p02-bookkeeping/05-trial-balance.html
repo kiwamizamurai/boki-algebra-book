@@ -50,9 +50,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-296f9b44d8dfa82ffe3138890fe84893.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-8272876439dfde0458172eac7bf5fac9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-296f9b44d8dfa82ffe3138890fe84893.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-12f9fc15b66e98522a920a5d7818cbb5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-313d6e17af1b185dbd10f40941ebdc91.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-12f9fc15b66e98522a920a5d7818cbb5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -81,6 +81,35 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -1154,8 +1183,10 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#planned-sections" id="toc-planned-sections" class="nav-link active" data-scroll-target="#planned-sections"><span class="header-section-number">23.1</span> Planned sections</a></li>
-  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">23.2</span> Exercises</a></li>
+  <li><a href="#totals-and-balances" id="toc-totals-and-balances" class="nav-link active" data-scroll-target="#totals-and-balances"><span class="header-section-number">23.1</span> Totals and balances</a></li>
+  <li><a href="#why-the-two-columns-agree" id="toc-why-the-two-columns-agree" class="nav-link" data-scroll-target="#why-the-two-columns-agree"><span class="header-section-number">23.2</span> Why the two columns agree</a></li>
+  <li><a href="#what-a-balanced-trial-balance-does-not-prove" id="toc-what-a-balanced-trial-balance-does-not-prove" class="nav-link" data-scroll-target="#what-a-balanced-trial-balance-does-not-prove"><span class="header-section-number">23.3</span> What a balanced trial balance does not prove</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">23.4</span> Exercises</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/kiwamizamurai/boki-algebra-book/edit/main/chapters/p02-bookkeeping/05-trial-balance.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/kiwamizamurai/boki-algebra-book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/kiwamizamurai/boki-algebra-book/blob/main/chapters/p02-bookkeeping/05-trial-balance.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
     </div>
@@ -1183,31 +1214,78 @@ ul.task-list li input[type="checkbox"] {
 
 
 <p>Level: ★</p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Note
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>This chapter is a placeholder. The sections below list what it will cover.</p>
-</div>
-</div>
-<section id="planned-sections" class="level2" data-number="23.1">
-<h2 data-number="23.1" class="anchored" data-anchor-id="planned-sections"><span class="header-section-number">23.1</span> Planned sections</h2>
-<ul>
-<li>Totals and balances</li>
-<li>Errors a trial balance detects and errors it cannot detect</li>
-</ul>
+<p><a href="04-accounts.html" class="quarto-xref"><span>Chapter 22</span></a> left every account with a balance on its debit or its credit side. At the end of a period the bookkeeper lists those balances in one report and checks that the debits and the credits still agree. That report is the trial balance.</p>
+<section id="totals-and-balances" class="level2" data-number="23.1">
+<h2 data-number="23.1" class="anchored" data-anchor-id="totals-and-balances"><span class="header-section-number">23.1</span> Totals and balances</h2>
+<p>A <strong>trial balance</strong> lists the ending balance of every account, each one in a debit column or a credit column, and totals the two columns. It is an internal check, run before the financial statements are drawn up, and it shows only the final balance of each account, not the entries behind it that the ledger keeps.</p>
+<p>The five accounts posted in <a href="04-accounts.html" class="quarto-xref"><span>Chapter 22</span></a> give this trial balance.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Account</th>
+<th style="text-align: right;">Debit</th>
+<th style="text-align: right;">Credit</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Cash</td>
+<td style="text-align: right;">5,000</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td>Inventory</td>
+<td style="text-align: right;">1,000</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="odd">
+<td>Loan Payable</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">2,000</td>
+</tr>
+<tr class="even">
+<td>Owner’s Capital</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">3,000</td>
+</tr>
+<tr class="odd">
+<td>Sales</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">1,000</td>
+</tr>
+<tr class="even">
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>6,000</strong></td>
+<td style="text-align: right;"><strong>6,000</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The two columns agree at <span class="math inline">\(6{,}000\)</span>.</p>
 </section>
-<section id="exercises" class="level2" data-number="23.2">
-<h2 data-number="23.2" class="anchored" data-anchor-id="exercises"><span class="header-section-number">23.2</span> Exercises</h2>
+<section id="why-the-two-columns-agree" class="level2" data-number="23.2">
+<h2 data-number="23.2" class="anchored" data-anchor-id="why-the-two-columns-agree"><span class="header-section-number">23.2</span> Why the two columns agree</h2>
+<p>The columns agree for a reason that runs back to the entries. Every journal entry was recorded with equal debits and credits (<a href="03-journal-entries.html" class="quarto-xref"><span>Chapter 21</span></a>). Each account’s balance is built from those entries, and the two column totals add up all the debits and all the credits in the ledger. Adding a balanced entry to a balanced ledger leaves it balanced, so a ledger built only from balanced entries has equal debit and credit totals.</p>
+<p>This is an argument by induction on the list of entries, and <a href="../p01-logic/07-induction.html" class="quarto-xref"><span>Chapter 17</span></a> carries it out and checks it in Lean: when every entry is balanced, the total debit equals the total credit. The trial balance is that invariant, read off the finished ledger.</p>
+</section>
+<section id="what-a-balanced-trial-balance-does-not-prove" class="level2" data-number="23.3">
+<h2 data-number="23.3" class="anchored" data-anchor-id="what-a-balanced-trial-balance-does-not-prove"><span class="header-section-number">23.3</span> What a balanced trial balance does not prove</h2>
+<p>A trial balance that agrees shows only that debits equal credits. It does not show that the entries were right. The induction assumes that each entry is balanced, which is weaker than assuming that each entry is correct, so an error that leaves an entry balanced passes the check unseen. Four such errors:</p>
 <ul>
-<li>To be written.</li>
+<li>A debit or a credit posted to the wrong account. The totals still agree while two balances are wrong.</li>
+<li>The same wrong amount entered on both sides, say <span class="math inline">\(1{,}000\)</span> where <span class="math inline">\(100\)</span> was meant.</li>
+<li>A reversed entry, with the debit and the credit swapped.</li>
+<li>An entry left out altogether.</li>
 </ul>
+<p>Each one keeps total debits equal to total credits, so the trial balance cannot catch it. It does catch a one-sided slip: a debit with no matching credit, a wrong figure on one side, or a mistake in adding up. For those the columns stop agreeing, and the bookkeeper knows to look.</p>
+</section>
+<section id="exercises" class="level2" data-number="23.4">
+<h2 data-number="23.4" class="anchored" data-anchor-id="exercises"><span class="header-section-number">23.4</span> Exercises</h2>
+<ol type="1">
+<li>Build the trial balance from the accounts you posted in <a href="04-accounts.html" class="quarto-xref"><span>Chapter 22</span></a>, and check that the two column totals agree.</li>
+<li>A trial balance shows debit balances of Cash <span class="math inline">\(4{,}000\)</span> and Inventory <span class="math inline">\(2{,}500\)</span>, and credit balances of Loan Payable <span class="math inline">\(3{,}000\)</span> and Sales <span class="math inline">\(1{,}200\)</span>. One account, Owner’s Capital, is missing. What balance must it have, debit or credit, for the trial balance to agree?</li>
+<li>For each error, say whether a trial balance would reveal it: (a) a <span class="math inline">\(500\)</span> debit to Rent Expense posted instead to Utilities Expense; (b) a sale recorded as a <span class="math inline">\(900\)</span> debit to Cash and a <span class="math inline">\(90\)</span> credit to Sales; (c) a cash payment left unrecorded; (d) a <span class="math inline">\(700\)</span> debit posted with no credit.</li>
+<li>Using <a href="../p01-logic/07-induction.html" class="quarto-xref"><span>Chapter 17</span></a>, explain why the debit and credit totals of a trial balance must agree whenever every entry is balanced.</li>
+</ol>
 
 
 </section>

@@ -890,18 +890,62 @@
     "href": "chapters/p01-logic/06-orders.html",
     "title": "16  Orders",
     "section": "",
-    "text": "16.1 Planned sections\nLevel: ★★",
+    "text": "16.1 Partial orders\nLevel: ★★\nChapter 15 built equivalence relations, which capture sameness. Orders are the other main refinement of a relation: instead of “alike”, they record “is below” or “comes before”. Two orders run through this chapter. The chart of accounts is a hierarchy, a partial order in which some pairs are incomparable. The amounts are totally ordered, so any two compare.\nA partial order is a relation \\(\\le\\) that is reflexive (\\(a \\le a\\)), antisymmetric (\\(a \\le b\\) and \\(b \\le a\\) imply \\(a = b\\)), and transitive (\\(a \\le b\\) and \\(b \\le c\\) imply \\(a \\le c\\)). Antisymmetry is the new axiom beyond the equivalence laws of Chapter 15: it replaces symmetry and gives \\(\\le\\) a direction. A set with a partial order is a partially ordered set, or poset.\nThree examples carry the chapter.\nNot every pair need compare. Under divisibility, neither \\(2 \\mid 3\\) nor \\(3 \\mid 2\\) holds, so \\(2\\) and \\(3\\) are incomparable. That gap is what the word “partial” marks.",
     "crumbs": [
       "Part I: The Language of Mathematics and Proof",
       "<span class='chapter-number'>16</span>  <span class='chapter-title'>Orders</span>"
     ]
   },
   {
-    "objectID": "chapters/p01-logic/06-orders.html#planned-sections",
-    "href": "chapters/p01-logic/06-orders.html#planned-sections",
+    "objectID": "chapters/p01-logic/06-orders.html#partial-orders",
+    "href": "chapters/p01-logic/06-orders.html#partial-orders",
     "title": "16  Orders",
     "section": "",
-    "text": "Partial orders and total orders\nUpper and lower bounds, suprema and infima\nBookkeeping example: the hierarchy of a chart of accounts",
+    "text": "The integers \\(\\mathbb{Z}\\) with the usual \\(\\le\\).\nThe subsets \\(\\mathcal{P}(A)\\) with \\(\\subseteq\\) (Chapter 13), where \\(A \\subseteq B\\) and \\(B \\subseteq A\\) force \\(A = B\\).\nThe whole numbers \\(\\mathbb{N}\\) with divisibility, \\(a \\mid b\\).",
+    "crumbs": [
+      "Part I: The Language of Mathematics and Proof",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Orders</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/p01-logic/06-orders.html#the-chart-of-accounts-as-an-order",
+    "href": "chapters/p01-logic/06-orders.html#the-chart-of-accounts-as-an-order",
+    "title": "16  Orders",
+    "section": "16.2 The chart of accounts as an order",
+    "text": "16.2 The chart of accounts as an order\nA chart of accounts is a hierarchy. Accounts gather under categories and sub-accounts under accounts: Assets:Bank:Checking sits under Assets:Bank, which sits under Assets. Write \\(a \\le b\\) for “\\(a\\) rolls up into \\(b\\)”, meaning \\(a\\) is a sub-account of \\(b\\) or equals it. This is a partial order on accounts, and Chapter 80 builds on the same colon-separated naming. It is reflexive, antisymmetric, and transitive, but not total: Assets:Bank and Liabilities:Loan are incomparable, since neither rolls up into the other, just as \\(2\\) and \\(3\\) are under divisibility. The top categories, Assets, Liabilities, Equity, and the rest, sit at the maximal positions, and a trial balance sums the leaf accounts up through this order.",
+    "crumbs": [
+      "Part I: The Language of Mathematics and Proof",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Orders</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/p01-logic/06-orders.html#total-orders",
+    "href": "chapters/p01-logic/06-orders.html#total-orders",
+    "title": "16  Orders",
+    "section": "16.3 Total orders",
+    "text": "16.3 Total orders\nA partial order is a total order, or linear order, when any two elements compare: \\(a \\le b\\) or \\(b \\le a\\) for all \\(a\\) and \\(b\\). The integers are totally ordered; divisibility and the account hierarchy are not. Amounts are totally ordered, which is why we can always call one balance larger than another, sort a column of figures, or take a running maximum down a ledger.",
+    "crumbs": [
+      "Part I: The Language of Mathematics and Proof",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Orders</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/p01-logic/06-orders.html#bounds-suprema-and-infima",
+    "href": "chapters/p01-logic/06-orders.html#bounds-suprema-and-infima",
+    "title": "16  Orders",
+    "section": "16.4 Bounds, suprema, and infima",
+    "text": "16.4 Bounds, suprema, and infima\nFix a poset and a subset \\(S\\).\n\nAn upper bound of \\(S\\) is an element \\(u\\) with \\(s \\le u\\) for every \\(s \\in S\\). A lower bound sits below every element of \\(S\\).\nThe least upper bound, or supremum, is the smallest upper bound when one exists. For two elements it is the join \\(a \\vee b\\). The greatest lower bound, or infimum, is the largest lower bound, written as the meet \\(a \\wedge b\\) for two elements.\nA maximum of \\(S\\) belongs to \\(S\\) and lies above all of it. A maximal element has nothing strictly above it, a weaker condition once some pairs are incomparable.\n\nIn the account hierarchy, a parent category is an upper bound of its sub-accounts, and the lowest shared ancestor of two accounts is their meet.",
+    "crumbs": [
+      "Part I: The Language of Mathematics and Proof",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Orders</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/p01-logic/06-orders.html#lattices",
+    "href": "chapters/p01-logic/06-orders.html#lattices",
+    "title": "16  Orders",
+    "section": "16.5 Lattices",
+    "text": "16.5 Lattices\nA poset in which every pair has both a join and a meet is a lattice. The subsets \\(\\mathcal{P}(A)\\) form one, with join \\(\\cup\\) and meet \\(\\cap\\) (Chapter 13). The integers form another, with join \\(\\max\\) and meet \\(\\min\\). Lattices return in Part VI (Chapter 57), and the order on amounts grows into the ordered group of Part VI (Chapter 56), the structure behind a debit balance and a credit balance.",
     "crumbs": [
       "Part I: The Language of Mathematics and Proof",
       "<span class='chapter-number'>16</span>  <span class='chapter-title'>Orders</span>"
@@ -911,8 +955,8 @@
     "objectID": "chapters/p01-logic/06-orders.html#exercises",
     "href": "chapters/p01-logic/06-orders.html#exercises",
     "title": "16  Orders",
-    "section": "16.2 Exercises",
-    "text": "16.2 Exercises\n\nTo be written.",
+    "section": "16.6 Exercises",
+    "text": "16.6 Exercises\nBy hand.\n\nShow that \\(\\subseteq\\) on \\(\\mathcal{P}(\\{1, 2\\})\\) is a partial order and draw its Hasse diagram. Is it total?\nOrder \\(\\{1, 2, 3, 4, 6, 12\\}\\) by divisibility. Find the join and the meet of \\(4\\) and \\(6\\), and say which familiar operations they are.\nProve that a total order has at most one maximal element, and that this element is a maximum.\nGive a poset with a maximal element that is not a maximum.\n\nOn the running bookkeeping example.\n\nTake the accounts Assets, Assets:Bank, Assets:Bank:Checking, Assets:Cash, and Liabilities. List every comparable pair under “rolls up into”, and every incomparable pair.\nExplain why the chart of accounts is a partial but not a total order, and contrast it with the order on amounts.",
     "crumbs": [
       "Part I: The Language of Mathematics and Proof",
       "<span class='chapter-number'>16</span>  <span class='chapter-title'>Orders</span>"
@@ -922,8 +966,8 @@
     "objectID": "chapters/p01-logic/06-orders.html#formalization",
     "href": "chapters/p01-logic/06-orders.html#formalization",
     "title": "16  Orders",
-    "section": "16.3 Formalization",
-    "text": "16.3 Formalization\n\nThe Lean file for this chapter will be added under lean/BokiAlgebra/.",
+    "section": "16.7 Formalization",
+    "text": "16.7 Formalization\nThe file lean/BokiAlgebra/Orders.lean states the order axioms and checks them for amounts and for divisibility.\nmodule\n\nnamespace BokiAlgebra.Orders\n\ndef IsPartialOrder {α : Type} (le : α → α → Prop) : Prop :=\n  (∀ a, le a a) ∧\n  (∀ a b, le a b → le b a → a = b) ∧\n  (∀ a b c, le a b → le b c → le a c)\n\ndef IsTotalOrder {α : Type} (le : α → α → Prop) : Prop :=\n  IsPartialOrder le ∧ ∀ a b, le a b ∨ le b a\n\ntheorem int_le_partialOrder : IsPartialOrder (fun a b : Int =&gt; a ≤ b) :=\n  ⟨Int.le_refl, fun _ _ =&gt; Int.le_antisymm, fun _ _ _ =&gt; Int.le_trans⟩\n\ntheorem int_le_totalOrder : IsTotalOrder (fun a b : Int =&gt; a ≤ b) :=\n  ⟨int_le_partialOrder, Int.le_total⟩\n\ntheorem dvd_partialOrder : IsPartialOrder (fun a b : Nat =&gt; a ∣ b) :=\n  ⟨Nat.dvd_refl, fun _ _ =&gt; Nat.dvd_antisymm, fun _ _ _ =&gt; Nat.dvd_trans⟩\n\ntheorem dvd_not_total : ¬ (2 ∣ 3) ∧ ¬ (3 ∣ 2) := by\n  decide\n\nend BokiAlgebra.Orders\nThe definition IsPartialOrder bundles the three axioms of a partial order, and IsTotalOrder adds comparability. The theorem int_le_totalOrder checks that the amounts, modelled as \\(\\mathbb{Z}\\) with \\(\\le\\), form a total order, using the core lemmas Int.le_refl, Int.le_antisymm, Int.le_trans, and Int.le_total. The theorem dvd_partialOrder checks that divisibility on \\(\\mathbb{N}\\) is a partial order, and dvd_not_total has Lean decide that \\(2\\) and \\(3\\) are incomparable, the same partiality the chart of accounts has. Part XI teaches Lean from the beginning (Chapter 83); this chapter only previews it.",
     "crumbs": [
       "Part I: The Language of Mathematics and Proof",
       "<span class='chapter-number'>16</span>  <span class='chapter-title'>Orders</span>"
@@ -934,18 +978,40 @@
     "href": "chapters/p01-logic/07-induction.html",
     "title": "17  Induction and Recursion",
     "section": "",
-    "text": "17.1 Planned sections\nLevel: ★",
+    "text": "17.1 Mathematical induction\nLevel: ★\nMany claims range over all the whole numbers at once, or over a journal of any length. Induction proves such a claim, and recursion defines functions along the same shape. The running example is the invariant a bookkeeper checks every day: post any number of balanced entries, and the trial balance still balances.\nTo prove that \\(P(n)\\) holds for every \\(n \\in \\mathbb{N}\\), prove two things.\nFrom these, \\(P(n)\\) follows for all \\(n\\): the base case starts it, and the step carries it from each number to the next, reaching every one. The assumption \\(P(k)\\) inside the step is the inductive hypothesis.\nAs an example, the sum of the first \\(n\\) whole numbers is \\[0 + 1 + \\cdots + n = \\frac{n(n+1)}{2}.\\] The base case \\(n = 0\\) reads \\(0 = 0\\). For the step, assume the formula for \\(k\\). Then \\[0 + \\cdots + k + (k+1) = \\frac{k(k+1)}{2} + (k+1) = \\frac{(k+1)(k+2)}{2},\\] which is the formula for \\(k+1\\), so it holds for all \\(n\\).\nStrong induction is a variant: to prove \\(P(n)\\), assume \\(P(m)\\) for every \\(m &lt; n\\). It proves the same conclusion and helps when the step needs more than the single previous case, as when factoring a number into primes.",
     "crumbs": [
       "Part I: The Language of Mathematics and Proof",
       "<span class='chapter-number'>17</span>  <span class='chapter-title'>Induction and Recursion</span>"
     ]
   },
   {
-    "objectID": "chapters/p01-logic/07-induction.html#planned-sections",
-    "href": "chapters/p01-logic/07-induction.html#planned-sections",
+    "objectID": "chapters/p01-logic/07-induction.html#mathematical-induction",
+    "href": "chapters/p01-logic/07-induction.html#mathematical-induction",
     "title": "17  Induction and Recursion",
     "section": "",
-    "text": "Mathematical induction and strong induction\nRecursive definitions\nBookkeeping example: the trial balance stays balanced after any number of balanced entries",
+    "text": "Base case: \\(P(0)\\).\nInductive step: for every \\(k\\), if \\(P(k)\\) then \\(P(k+1)\\).",
+    "crumbs": [
+      "Part I: The Language of Mathematics and Proof",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Induction and Recursion</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/p01-logic/07-induction.html#recursion",
+    "href": "chapters/p01-logic/07-induction.html#recursion",
+    "title": "17  Induction and Recursion",
+    "section": "17.2 Recursion",
+    "text": "17.2 Recursion\nRecursion is the matching way to define. A function on \\(\\mathbb{N}\\) is fixed by its value at \\(0\\) and a rule giving its value at \\(k+1\\) from its value at \\(k\\): the factorial is \\(0! = 1\\) and \\((k+1)! = (k+1) \\cdot k!\\). A function on lists is fixed the same way, by its value on the empty list and a rule giving its value on \\(e :: es\\) from its value on \\(es\\). The running totals of a journal are defined like this, adding one entry’s figure to the total of the rest.",
+    "crumbs": [
+      "Part I: The Language of Mathematics and Proof",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Induction and Recursion</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/p01-logic/07-induction.html#the-trial-balance-stays-balanced",
+    "href": "chapters/p01-logic/07-induction.html#the-trial-balance-stays-balanced",
+    "title": "17  Induction and Recursion",
+    "section": "17.3 The trial balance stays balanced",
+    "text": "17.3 The trial balance stays balanced\nA journal is a list of entries, and each entry carries a debit total and a credit total. The trial balance adds all the debit totals and all the credit totals and checks that the two agree. Suppose every entry balances, its debit total equal to its credit total. Then the trial balance holds after any number of entries, which we prove by induction on the journal.\nThe base case is the empty journal: both totals are \\(0\\), so they agree. For the step, assume the two totals agree over the first part of the journal, and add one more entry whose own debit and credit are equal. Each running total grows by that entry’s figure, the two figures are equal, and equal added to equal stays equal, so the totals still agree. The claim holds for a journal of any length. This is the double-entry principle of Chapter 11 carried from one entry to a whole book.",
     "crumbs": [
       "Part I: The Language of Mathematics and Proof",
       "<span class='chapter-number'>17</span>  <span class='chapter-title'>Induction and Recursion</span>"
@@ -955,8 +1021,8 @@
     "objectID": "chapters/p01-logic/07-induction.html#exercises",
     "href": "chapters/p01-logic/07-induction.html#exercises",
     "title": "17  Induction and Recursion",
-    "section": "17.2 Exercises",
-    "text": "17.2 Exercises\n\nTo be written.",
+    "section": "17.4 Exercises",
+    "text": "17.4 Exercises\nBy hand.\n\nProve by induction that \\(1 + 3 + 5 + \\cdots + (2n - 1) = n^2\\).\nProve by induction that \\(2^n &gt; n\\) for every \\(n \\in \\mathbb{N}\\).\nDefine the factorial by recursion, then compute \\(4!\\) step by step.\nBy strong induction, prove that every whole number \\(n \\ge 2\\) is a product of primes.\n\nOn the running bookkeeping example.\n\nWrite the total debit of a journal as a recursive definition, then evaluate it on the journal \\([(100, 100), (40, 40)]\\).\nState the inductive step of “the trial balance stays balanced” in your own words: what does it assume, and what does it show?",
     "crumbs": [
       "Part I: The Language of Mathematics and Proof",
       "<span class='chapter-number'>17</span>  <span class='chapter-title'>Induction and Recursion</span>"
@@ -966,8 +1032,8 @@
     "objectID": "chapters/p01-logic/07-induction.html#formalization",
     "href": "chapters/p01-logic/07-induction.html#formalization",
     "title": "17  Induction and Recursion",
-    "section": "17.3 Formalization",
-    "text": "17.3 Formalization\n\nThe Lean file for this chapter will be added under lean/BokiAlgebra/.",
+    "section": "17.5 Formalization",
+    "text": "17.5 Formalization\nThe file lean/BokiAlgebra/Induction.lean defines the running totals by recursion and proves the trial-balance invariant by induction.\nmodule\n\nnamespace BokiAlgebra.Induction\n\ndef totalDebit : List (Nat × Nat) → Nat\n  | [] =&gt; 0\n  | e :: es =&gt; e.1 + totalDebit es\n\ndef totalCredit : List (Nat × Nat) → Nat\n  | [] =&gt; 0\n  | e :: es =&gt; e.2 + totalCredit es\n\ndef AllBalanced : List (Nat × Nat) → Prop\n  | [] =&gt; True\n  | e :: es =&gt; e.1 = e.2 ∧ AllBalanced es\n\ntheorem trialBalance_balanced (es : List (Nat × Nat)) (h : AllBalanced es) :\n    totalDebit es = totalCredit es := by\n  induction es with\n  | nil =&gt; rfl\n  | cons e es ih =&gt;\n    simp only [AllBalanced] at h\n    simp only [totalDebit, totalCredit, h.1, ih h.2]\n\nend BokiAlgebra.Induction\nA journal is a List (Nat × Nat), one pair of debit and credit totals per entry. The functions totalDebit and totalCredit are the recursive sums, each adding the first entry’s figure to the total of the rest, and AllBalanced is the recursive condition that every entry’s two figures are equal. The theorem trialBalance_balanced is the induction: the nil case is the empty journal, and the cons case uses the inductive hypothesis ih on the shorter journal together with the current entry’s balance. Part XI teaches Lean from the beginning (Chapter 83); this chapter only previews it.",
     "crumbs": [
       "Part I: The Language of Mathematics and Proof",
       "<span class='chapter-number'>17</span>  <span class='chapter-title'>Induction and Recursion</span>"
@@ -978,18 +1044,40 @@
     "href": "chapters/p01-logic/08-numbers.html",
     "title": "18  Number Systems",
     "section": "",
-    "text": "18.1 Planned sections\nLevel: ★★",
+    "text": "18.1 From whole numbers to integers\nLevel: ★★\nWe have used \\(\\mathbb{N}\\), \\(\\mathbb{Z}\\), and \\(\\mathbb{Q}\\) freely. This chapter shows how each is built from the one before, by adding the operation the previous system lacked. The construction of the integers is the one that matters most here, because it is the T-account: an integer is a pair of whole numbers, a debit total and a credit total, read up to its balance.\nThe whole numbers \\(\\mathbb{N}\\) have no subtraction that stays inside them, since \\(3 - 5\\) names nothing in \\(\\mathbb{N}\\). To add subtraction, represent an integer by a pair \\((a, b)\\) of whole numbers, standing for the difference \\(a - b\\), and identify two pairs with the same difference using the equivalence relation of Chapter 15: \\[(a, b) \\sim (c, d) \\quad\\text{means}\\quad a + d = b + c.\\] The integers are the quotient \\(\\mathbb{Z} = (\\mathbb{N} \\times \\mathbb{N}) / {\\sim}\\), one integer for each class. The operations are defined on pairs and then checked to respect \\(\\sim\\), so they pass to the classes.\nThis is the group of differences, or Grothendieck construction, of \\(\\mathbb{N}\\), and the pair \\((a, b)\\) is the T-account \\([a \\mathbin{/\\mkern-3mu/} b]\\) of Chapter 35. Its quotient is the Pacioli group \\(\\mathrm{P}(\\mathbb{N})\\), which Ellerman identifies with \\(\\mathbb{Z}\\) (Ellerman 2014); Part IV builds it as a group (Chapter 36, Chapter 39).",
     "crumbs": [
       "Part I: The Language of Mathematics and Proof",
       "<span class='chapter-number'>18</span>  <span class='chapter-title'>Number Systems</span>"
     ]
   },
   {
-    "objectID": "chapters/p01-logic/08-numbers.html#planned-sections",
-    "href": "chapters/p01-logic/08-numbers.html#planned-sections",
+    "objectID": "chapters/p01-logic/08-numbers.html#from-whole-numbers-to-integers",
+    "href": "chapters/p01-logic/08-numbers.html#from-whole-numbers-to-integers",
     "title": "18  Number Systems",
     "section": "",
-    "text": "Natural numbers, integers, rationals, and reals: an outline of their construction\nIntegers built from pairs of natural numbers\nBookkeeping example: the T-account as a pair of unsigned amounts",
+    "text": "Addition: \\((a, b) + (c, d) = (a + c, b + d)\\). This respects \\(\\sim\\), so it defines addition on classes; the Lean theorem addPair_congr is that check.\nNegation: \\(-(a, b) = (b, a)\\), obtained by swapping debit and credit, and \\((a, b) + (b, a) \\sim (0, 0)\\).\nValue: the integer is the balance \\(a - b\\), and two pairs are equivalent exactly when they have the same balance.",
+    "crumbs": [
+      "Part I: The Language of Mathematics and Proof",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Number Systems</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/p01-logic/08-numbers.html#building-the-rest",
+    "href": "chapters/p01-logic/08-numbers.html#building-the-rest",
+    "title": "18  Number Systems",
+    "section": "18.2 Building the rest",
+    "text": "18.2 Building the rest\nThe same moves build the whole tower. The whole numbers themselves come from \\(0\\) and a successor operation, with induction as their defining principle (Chapter 17). The rationals \\(\\mathbb{Q}\\) come from pairs of integers \\((a, b)\\) with \\(b \\ne 0\\), standing for the fraction \\(a / b\\) and identified by \\(a d = b c\\), the cross-multiplication that is the multiplicative twin of the additive rule above. The reals \\(\\mathbb{R}\\) come from \\(\\mathbb{Q}\\) by filling its gaps, through Cauchy sequences or Dedekind cuts. Each step adds one missing operation: subtraction gives \\(\\mathbb{Z}\\), division gives \\(\\mathbb{Q}\\), and limits give \\(\\mathbb{R}\\).",
+    "crumbs": [
+      "Part I: The Language of Mathematics and Proof",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Number Systems</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/p01-logic/08-numbers.html#the-t-account-as-a-number",
+    "href": "chapters/p01-logic/08-numbers.html#the-t-account-as-a-number",
+    "title": "18  Number Systems",
+    "section": "18.3 The T-account as a number",
+    "text": "18.3 The T-account as a number\nThe integers’ construction is bookkeeping’s own. A T-account \\([a \\mathbin{/\\mkern-3mu/} b]\\) with debit total \\(a\\) and credit total \\(b\\) is a pair; its balance \\(a - b\\) is the integer it represents; and two T-accounts with the same balance are the same integer. A debit-balance account is a positive integer and a credit-balance account is a negative one, so the signed numbers are the balances double-entry already records. Part IV turns the pairs and their addition into the Pacioli group (Chapter 36).",
     "crumbs": [
       "Part I: The Language of Mathematics and Proof",
       "<span class='chapter-number'>18</span>  <span class='chapter-title'>Number Systems</span>"
@@ -999,8 +1087,8 @@
     "objectID": "chapters/p01-logic/08-numbers.html#exercises",
     "href": "chapters/p01-logic/08-numbers.html#exercises",
     "title": "18  Number Systems",
-    "section": "18.2 Exercises",
-    "text": "18.2 Exercises\n\nTo be written.",
+    "section": "18.4 Exercises",
+    "text": "18.4 Exercises\nBy hand.\n\nShow that \\((3, 5)\\), \\((0, 2)\\), and \\((4, 6)\\) are equivalent, and name the integer they represent. Then compute \\((3, 5) + (1, 4)\\) and give its balance.\nProve that \\((a, b) + (b, a) \\sim (0, 0)\\), so that \\((b, a)\\) is the negation of \\((a, b)\\).\nUsing \\(a d = b c\\) for fractions, show that \\((1, 2)\\) and \\((2, 4)\\) are equivalent, and name the rational they represent.\nExplain why subtraction cannot stay inside \\(\\mathbb{N}\\), with an example.\n\nOn the running bookkeeping example.\n\nFor the T-account \\([12 \\mathbin{/\\mkern-3mu/} 5]\\), give its balance and the equivalent T-account with a zero entry.\nAdd \\([8 \\mathbin{/\\mkern-3mu/} 3]\\) and \\([2 \\mathbin{/\\mkern-3mu/} 6]\\) by the pair rule, and give the balance of the result.",
     "crumbs": [
       "Part I: The Language of Mathematics and Proof",
       "<span class='chapter-number'>18</span>  <span class='chapter-title'>Number Systems</span>"
@@ -1010,8 +1098,8 @@
     "objectID": "chapters/p01-logic/08-numbers.html#formalization",
     "href": "chapters/p01-logic/08-numbers.html#formalization",
     "title": "18  Number Systems",
-    "section": "18.3 Formalization",
-    "text": "18.3 Formalization\n\nThe Lean file for this chapter will be added under lean/BokiAlgebra/.",
+    "section": "18.5 Formalization",
+    "text": "18.5 Formalization\nThe file lean/BokiAlgebra/Numbers.lean builds the integer operations on pairs and connects them to the balance, reusing the same-balance relation of Chapter 15.\nmodule\n\nimport all BokiAlgebra.Relations\n\nnamespace BokiAlgebra.Numbers\n\nopen BokiAlgebra.Relations\n\ndef addPair (p q : Nat × Nat) : Nat × Nat := (p.1 + q.1, p.2 + q.2)\n\ndef negPair (p : Nat × Nat) : Nat × Nat := (p.2, p.1)\n\ndef balance (p : Nat × Nat) : Int := (p.1 : Int) - (p.2 : Int)\n\ntheorem addPair_congr {p p' q q' : Nat × Nat}\n    (hp : SameBalance p p') (hq : SameBalance q q') :\n    SameBalance (addPair p q) (addPair p' q') := by\n  simp only [SameBalance, addPair] at *; omega\n\ntheorem addPair_negPair (p : Nat × Nat) :\n    SameBalance (addPair p (negPair p)) (0, 0) := by\n  simp only [SameBalance, addPair, negPair]; omega\n\ntheorem balance_addPair (p q : Nat × Nat) :\n    balance (addPair p q) = balance p + balance q := by\n  simp only [balance, addPair]; omega\n\ntheorem sameBalance_iff_balance (p q : Nat × Nat) :\n    SameBalance p q ↔ balance p = balance q := by\n  simp only [SameBalance, balance]; omega\n\nend BokiAlgebra.Numbers\nThe definitions addPair, negPair, and balance are addition, negation, and the balance \\(a - b\\) on pairs. The theorem addPair_congr shows that addition respects \\(\\sim\\), which is what lets it pass to the quotient; addPair_negPair shows that a pair plus its negation lands in the zero class. The theorem balance_addPair shows that the balance is additive, a homomorphism onto \\(\\mathbb{Z}\\), and sameBalance_iff_balance shows that two pairs are equivalent exactly when their balances agree, which is the one-to-one match between the quotient and the integers. Part XI teaches Lean from the beginning (Chapter 83); this chapter only previews it.\n\n\n\n\nEllerman, David. 2014. “On Double-Entry Bookkeeping: The Mathematical Treatment.” Accounting Education 23 (5): 483–501. https://doi.org/10.1080/09639284.2014.949803.",
     "crumbs": [
       "Part I: The Language of Mathematics and Proof",
       "<span class='chapter-number'>18</span>  <span class='chapter-title'>Number Systems</span>"
@@ -1032,18 +1120,29 @@
     "href": "chapters/p02-bookkeeping/01-what-is-bookkeeping.html",
     "title": "19  What Bookkeeping Is",
     "section": "",
-    "text": "19.1 Planned sections\nLevel: ★",
+    "text": "19.1 Recording, calculating, and reporting\nLevel: ★\nPart I built the mathematical language. This part sets it aside and describes bookkeeping in its own terms, the practice the rest of the book turns into algebra. Bookkeeping is the orderly recording of a business’s financial transactions, kept so that its position and its results can be read off at any time. No mathematics is needed to follow this part; later parts return to show where the structure comes from.\nBookkeeping does three jobs, in order.\nThe recording and calculating are bookkeeping proper; the wider work of interpreting and reporting is accounting. This book follows the recording method closely, because that is where the algebra lives.",
     "crumbs": [
       "Part II: Bookkeeping Basics",
       "<span class='chapter-number'>19</span>  <span class='chapter-title'>What Bookkeeping Is</span>"
     ]
   },
   {
-    "objectID": "chapters/p02-bookkeeping/01-what-is-bookkeeping.html#planned-sections",
-    "href": "chapters/p02-bookkeeping/01-what-is-bookkeeping.html#planned-sections",
+    "objectID": "chapters/p02-bookkeeping/01-what-is-bookkeeping.html#recording-calculating-and-reporting",
+    "href": "chapters/p02-bookkeeping/01-what-is-bookkeeping.html#recording-calculating-and-reporting",
     "title": "19  What Bookkeeping Is",
     "section": "",
-    "text": "Recording, calculating, and reporting\nSingle entry and double entry",
+    "text": "Recording: each transaction, a sale, a payment, a loan taken out, is written down as it happens, in a fixed format, so that nothing is lost and anyone can check it later.\nCalculating: from those records, the balance of each account and the totals across accounts are worked out.\nReporting: the balances are gathered into statements, one showing the position of the business, what it owns and owes, and one showing its results, what it earned and spent.",
+    "crumbs": [
+      "Part II: Bookkeeping Basics",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>What Bookkeeping Is</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/p02-bookkeeping/01-what-is-bookkeeping.html#single-entry-and-double-entry",
+    "href": "chapters/p02-bookkeeping/01-what-is-bookkeeping.html#single-entry-and-double-entry",
+    "title": "19  What Bookkeeping Is",
+    "section": "19.2 Single entry and double entry",
+    "text": "19.2 Single entry and double entry\nThere are two ways to keep the records.\nSingle entry writes down one side of each transaction, the way a cash log or a checkbook does: money in, money out, a running balance. It is easy to keep, but nothing checks it. If a figure is entered wrong or an entry is missed, the book gives no sign.\nDouble entry writes every transaction twice, as a debit to one account and an equal credit to another. The two sides of each entry are equal by rule, so the whole set of books carries its own check: at any moment the sum of all debits equals the sum of all credits. This is the balance rule stated in Chapter 11, and the trial balance of Chapter 23 is how a bookkeeper uses it.\nDouble entry has been used in business for over five centuries (Ellerman 2014). Its self-checking has a precise source: every entry cancels to a single zero, and the balances it produces form a group. Part IV names that structure the Pacioli group and makes the claim precise (Chapter 36). This part first shows how the method works on its own.",
     "crumbs": [
       "Part II: Bookkeeping Basics",
       "<span class='chapter-number'>19</span>  <span class='chapter-title'>What Bookkeeping Is</span>"
@@ -1053,8 +1152,8 @@
     "objectID": "chapters/p02-bookkeeping/01-what-is-bookkeeping.html#exercises",
     "href": "chapters/p02-bookkeeping/01-what-is-bookkeeping.html#exercises",
     "title": "19  What Bookkeeping Is",
-    "section": "19.2 Exercises",
-    "text": "19.2 Exercises\n\nTo be written.",
+    "section": "19.3 Exercises",
+    "text": "19.3 Exercises\n\nLabel each as recording, calculating, or reporting: (a) writing a sale in the journal, (b) totaling the cash account, (c) preparing the year-end balance sheet.\nA shopkeeper keeps only a cash log with columns for date, money in, money out, and balance. Give one kind of mistake this single-entry record cannot catch, and say why double entry would catch it.\nName the two sides of a double entry, and state the rule relating their amounts within one transaction.\nIn one sentence each, say what the position and the results of a business are.\n\n\n\n\n\nEllerman, David. 2014. “On Double-Entry Bookkeeping: The Mathematical Treatment.” Accounting Education 23 (5): 483–501. https://doi.org/10.1080/09639284.2014.949803.",
     "crumbs": [
       "Part II: Bookkeeping Basics",
       "<span class='chapter-number'>19</span>  <span class='chapter-title'>What Bookkeeping Is</span>"
@@ -1065,18 +1164,40 @@
     "href": "chapters/p02-bookkeeping/02-accounting-equation.html",
     "title": "20  The Accounting Equation",
     "section": "",
-    "text": "20.1 Planned sections\nLevel: ★",
+    "text": "20.1 The three terms\nLevel: ★\nEvery balance sheet rests on one identity: Assets equal Liabilities plus Equity. This chapter states it, explains the three terms, and shows that every transaction keeps it in balance. That last fact is the double-entry principle in its plainest form.",
     "crumbs": [
       "Part II: Bookkeeping Basics",
       "<span class='chapter-number'>20</span>  <span class='chapter-title'>The Accounting Equation</span>"
     ]
   },
   {
-    "objectID": "chapters/p02-bookkeeping/02-accounting-equation.html#planned-sections",
-    "href": "chapters/p02-bookkeeping/02-accounting-equation.html#planned-sections",
+    "objectID": "chapters/p02-bookkeeping/02-accounting-equation.html#the-three-terms",
+    "href": "chapters/p02-bookkeeping/02-accounting-equation.html#the-three-terms",
     "title": "20  The Accounting Equation",
     "section": "",
-    "text": "Assets, liabilities, and equity\nRevenue, expenses, and changes in equity",
+    "text": "Assets: what the business owns or controls and expects to benefit from, such as cash, inventory, equipment, and money owed to it.\nLiabilities: what the business owes to others, such as loans, unpaid bills, and wages due.\nEquity: the owners’ claim on what remains once the liabilities are met. By definition, equity is the residual, \\(\\text{Equity} = \\text{Assets} - \\text{Liabilities}\\).",
+    "crumbs": [
+      "Part II: Bookkeeping Basics",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>The Accounting Equation</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/p02-bookkeeping/02-accounting-equation.html#the-equation",
+    "href": "chapters/p02-bookkeeping/02-accounting-equation.html#the-equation",
+    "title": "20  The Accounting Equation",
+    "section": "20.2 The equation",
+    "text": "20.2 The equation\nMoving liabilities to the other side of that definition gives the accounting equation: \\[\\text{Assets} = \\text{Liabilities} + \\text{Equity}.\\] It holds at every moment, because equity is defined as whatever residual makes it hold. The left side lists what the business has; the right side lists who has a claim on it, creditors first and owners last.\nA balance sheet is this equation written with real figures. Take a simple opening position: \\[\\underbrace{15{,}000}_{\\text{Assets}} = \\underbrace{10{,}000}_{\\text{Liabilities}} + \\underbrace{5{,}000}_{\\text{Equity}}.\\] The owners’ stake is \\(5{,}000\\), the residual left after the \\(10{,}000\\) owed.",
+    "crumbs": [
+      "Part II: Bookkeeping Basics",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>The Accounting Equation</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/p02-bookkeeping/02-accounting-equation.html#every-transaction-keeps-the-balance",
+    "href": "chapters/p02-bookkeeping/02-accounting-equation.html#every-transaction-keeps-the-balance",
+    "title": "20  The Accounting Equation",
+    "section": "20.3 Every transaction keeps the balance",
+    "text": "20.3 Every transaction keeps the balance\nA transaction changes the figures, always so that the equation still holds. It has to touch at least two of the amounts, since moving only one would break the equality. Here are three transactions from the opening position above.\n\nBuy inventory for \\(1{,}000\\) cash. Cash falls by \\(1{,}000\\) and inventory rises by \\(1{,}000\\), and both are assets, so assets stay at \\(15{,}000\\). The equation still reads \\(15{,}000 = 10{,}000 + 5{,}000\\).\nBorrow \\(2{,}000\\) in cash. Cash rises by \\(2{,}000\\), an asset, and the loan rises by \\(2{,}000\\), a liability. Now \\(17{,}000 = 12{,}000 + 5{,}000\\).\nThe owner puts in \\(3{,}000\\) cash. Cash rises by \\(3{,}000\\), an asset, and equity rises by \\(3{,}000\\). Now \\(18{,}000 = 10{,}000 + 8{,}000\\).\n\nThat two or more amounts must move together is the double-entry principle: each transaction is recorded with equal debits and credits (Chapter 11), which is the same as keeping assets equal to liabilities plus equity. Chapter 21 writes transactions down as journal entries, and Part IV reads the equation as an equation in a group (Chapter 38).",
     "crumbs": [
       "Part II: Bookkeeping Basics",
       "<span class='chapter-number'>20</span>  <span class='chapter-title'>The Accounting Equation</span>"
@@ -1086,8 +1207,8 @@
     "objectID": "chapters/p02-bookkeeping/02-accounting-equation.html#exercises",
     "href": "chapters/p02-bookkeeping/02-accounting-equation.html#exercises",
     "title": "20  The Accounting Equation",
-    "section": "20.2 Exercises",
-    "text": "20.2 Exercises\n\nTo be written.",
+    "section": "20.4 Exercises",
+    "text": "20.4 Exercises\n\nState the accounting equation, then rearrange it to give equity in terms of assets and liabilities.\nA business has assets of \\(40{,}000\\) and liabilities of \\(24{,}000\\). What is its equity?\nStarting from \\(15{,}000 = 10{,}000 + 5{,}000\\), name the two amounts that change and check the equation stays balanced: (a) pay off \\(1{,}000\\) of the loan with cash; (b) buy equipment for \\(2{,}000\\) on credit, to be paid later.\nExplain why a transaction can never change exactly one of the three totals.",
     "crumbs": [
       "Part II: Bookkeeping Basics",
       "<span class='chapter-number'>20</span>  <span class='chapter-title'>The Accounting Equation</span>"
@@ -1098,18 +1219,40 @@
     "href": "chapters/p02-bookkeeping/03-journal-entries.html",
     "title": "21  Transactions and Journal Entries",
     "section": "",
-    "text": "21.1 Planned sections\nLevel: ★",
+    "text": "21.1 Transactions and the journal\nLevel: ★\nA business runs on transactions, and Chapter 20 showed that each one keeps assets equal to liabilities plus equity. Bookkeepers write each transaction in a standard form, the journal entry, under debit and credit rules that make every entry balance.\nA transaction is an economic event the business records: a sale, a purchase, a loan taken or repaid, a payment made. Each is written as a journal entry that gives the date, the accounts affected, and the amount charged to each. The journal is the dated, running list of these entries, the book in which every transaction is first recorded. A short note, the narration, usually says what the entry was for.",
     "crumbs": [
       "Part II: Bookkeeping Basics",
       "<span class='chapter-number'>21</span>  <span class='chapter-title'>Transactions and Journal Entries</span>"
     ]
   },
   {
-    "objectID": "chapters/p02-bookkeeping/03-journal-entries.html#planned-sections",
-    "href": "chapters/p02-bookkeeping/03-journal-entries.html#planned-sections",
+    "objectID": "chapters/p02-bookkeeping/03-journal-entries.html#debit-and-credit",
+    "href": "chapters/p02-bookkeeping/03-journal-entries.html#debit-and-credit",
     "title": "21  Transactions and Journal Entries",
-    "section": "",
-    "text": "What counts as a transaction\nDebits and credits\nThe journal",
+    "section": "21.2 Debit and credit",
+    "text": "21.2 Debit and credit\nEvery account has two sides. By long convention the left side is the debit side, abbreviated Dr, and the right side is the credit side, Cr. To record a transaction is to write amounts on the debit side of one or more accounts and an equal total on the credit side of others. Every entry obeys one rule, \\[\\text{total debits} = \\text{total credits},\\] which is the balance rule of Chapter 11. The simplest entry has two lines, one debit and one equal credit; a larger transaction may split across more accounts, as long as the two totals stay equal.",
+    "crumbs": [
+      "Part II: Bookkeeping Basics",
+      "<span class='chapter-number'>21</span>  <span class='chapter-title'>Transactions and Journal Entries</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/p02-bookkeeping/03-journal-entries.html#which-side-increases-which-account",
+    "href": "chapters/p02-bookkeeping/03-journal-entries.html#which-side-increases-which-account",
+    "title": "21  Transactions and Journal Entries",
+    "section": "21.3 Which side increases which account",
+    "text": "21.3 Which side increases which account\nA debit can raise or lower an account depending on its type, and the pattern comes straight from the accounting equation (Chapter 20). Assets sit on the left of \\(\\text{Assets} = \\text{Liabilities} + \\text{Equity}\\), so they grow on the left, the debit side. Liabilities and equity sit on the right, so they grow on the right, the credit side. Income raises equity, so income grows with a credit; expenses lower equity, so they grow with a debit.\n\n\n\nAccount type\nIncreased by\nDecreased by\nNormal balance\n\n\n\n\nAsset\ndebit\ncredit\ndebit\n\n\nExpense\ndebit\ncredit\ndebit\n\n\nLiability\ncredit\ndebit\ncredit\n\n\nEquity\ncredit\ndebit\ncredit\n\n\nIncome\ncredit\ndebit\ncredit\n\n\n\nThe normal balance of an account is the side that increases it, the side its balance usually rests on.",
+    "crumbs": [
+      "Part II: Bookkeeping Basics",
+      "<span class='chapter-number'>21</span>  <span class='chapter-title'>Transactions and Journal Entries</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/p02-bookkeeping/03-journal-entries.html#examples",
+    "href": "chapters/p02-bookkeeping/03-journal-entries.html#examples",
+    "title": "21  Transactions and Journal Entries",
+    "section": "21.4 Examples",
+    "text": "21.4 Examples\nStarting from the opening position of Chapter 20, here are four transactions written as journal entries. Each has equal debits and credits.\n\nBorrow \\(2{,}000\\) in cash. Cash (an asset) and the loan (a liability) both rise: Dr Cash \\(2{,}000\\), Cr Loan Payable \\(2{,}000\\).\nBuy inventory for \\(1{,}000\\) cash. Inventory and cash, both assets, trade places: Dr Inventory \\(1{,}000\\), Cr Cash \\(1{,}000\\).\nThe owner invests \\(3{,}000\\) cash. Cash and equity both rise: Dr Cash \\(3{,}000\\), Cr Owner’s Capital \\(3{,}000\\).\nMake a \\(1{,}000\\) cash sale. Cash and sales revenue both rise: Dr Cash \\(1{,}000\\), Cr Sales \\(1{,}000\\).\n\nEach line of an entry is a pair, an account together with an amount, the pair from Chapter 13 and the map from accounts to amounts of Chapter 14. The debit and credit totals of an account form the T-account \\([\\,\\text{debit} \\mathbin{/\\mkern-3mu/} \\text{credit}\\,]\\) that becomes an integer in Chapter 18 and a group element in Chapter 35.",
     "crumbs": [
       "Part II: Bookkeeping Basics",
       "<span class='chapter-number'>21</span>  <span class='chapter-title'>Transactions and Journal Entries</span>"
@@ -1119,8 +1262,8 @@
     "objectID": "chapters/p02-bookkeeping/03-journal-entries.html#exercises",
     "href": "chapters/p02-bookkeeping/03-journal-entries.html#exercises",
     "title": "21  Transactions and Journal Entries",
-    "section": "21.2 Exercises",
-    "text": "21.2 Exercises\n\nTo be written.",
+    "section": "21.5 Exercises",
+    "text": "21.5 Exercises\n\nRecord as a journal entry: the business pays \\(1{,}000\\) in cash to settle part of a loan. Which account is debited, and which credited?\nGive the normal balance, debit or credit, of each: Cash, Loan Payable, Owner’s Capital, Sales, Rent Expense.\nA journal entry debits Cash \\(500\\) and credits Sales \\(500\\). State the transaction in words, and check that the entry balances.\nUsing \\(\\text{Assets} = \\text{Liabilities} + \\text{Equity}\\), explain why an expense is recorded with a debit.\n\nOn the running bookkeeping example.\n\nWrite journal entries for: (a) buying equipment for \\(2{,}000\\) on credit; (b) receiving \\(800\\) in cash from a customer who already owed it.\nWhy must the two totals of every journal entry be equal? Tie your answer to the accounting equation.",
     "crumbs": [
       "Part II: Bookkeeping Basics",
       "<span class='chapter-number'>21</span>  <span class='chapter-title'>Transactions and Journal Entries</span>"
@@ -1131,18 +1274,40 @@
     "href": "chapters/p02-bookkeeping/04-accounts.html",
     "title": "22  Accounts and Posting",
     "section": "",
-    "text": "22.1 Planned sections\nLevel: ★",
+    "text": "22.1 Accounts and the chart of accounts\nLevel: ★\nChapter 21 recorded each transaction once, in the journal, in date order. To see what a single item such as cash has done over a whole period, its entries have to be gathered in one place. That place is the account, and the full set of accounts is the ledger.\nAn account is the record of every increase and decrease in one item: Cash, Inventory, Loan Payable, Sales, Rent Expense. Like each record in double entry, it has a debit (left) side and a credit (right) side. The chart of accounts is the list of every account a business keeps. Its accounts carry identifying numbers, and by common practice the balance-sheet accounts (assets, liabilities, equity) are numbered before the income-statement accounts (income, expenses).",
     "crumbs": [
       "Part II: Bookkeeping Basics",
       "<span class='chapter-number'>22</span>  <span class='chapter-title'>Accounts and Posting</span>"
     ]
   },
   {
-    "objectID": "chapters/p02-bookkeeping/04-accounts.html#planned-sections",
-    "href": "chapters/p02-bookkeeping/04-accounts.html#planned-sections",
+    "objectID": "chapters/p02-bookkeeping/04-accounts.html#the-t-account",
+    "href": "chapters/p02-bookkeeping/04-accounts.html#the-t-account",
     "title": "22  Accounts and Posting",
-    "section": "",
-    "text": "T-accounts\nThe general ledger\nPosting from the journal to the ledger",
+    "section": "22.2 The T-account",
+    "text": "22.2 The T-account\nA single account is often drawn as a T-account: the account name on top, debits down the left, credits down the right. The name comes from the shape of the two lines. Gathering the four entries of Chapter 21 that move Cash gives this account.\n\n\n\nCash (Dr)\nCash (Cr)\n\n\n\n\n2,000\n1,000\n\n\n3,000\n\n\n\n1,000\n\n\n\n\nThe debit side totals \\(6{,}000\\) and the credit side \\(1{,}000\\).",
+    "crumbs": [
+      "Part II: Bookkeeping Basics",
+      "<span class='chapter-number'>22</span>  <span class='chapter-title'>Accounts and Posting</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/p02-bookkeeping/04-accounts.html#the-ledger-and-posting",
+    "href": "chapters/p02-bookkeeping/04-accounts.html#the-ledger-and-posting",
+    "title": "22  Accounts and Posting",
+    "section": "22.3 The ledger and posting",
+    "text": "22.3 The ledger and posting\nThe general ledger is the complete set of a business’s accounts, the master record its financial statements are built from. The journal is the book of original entry, where a transaction is first written; the ledger is the book of final entry, where it settles into the accounts. Posting carries each line of a journal entry into its account, a debit line onto that account’s debit side and a credit line onto its credit side, with a reference back to the entry it came from. Because every journal entry has equal debits and credits (Chapter 21), posting leaves the ledger’s total debits equal to its total credits, the equality that Chapter 23 checks.",
+    "crumbs": [
+      "Part II: Bookkeeping Basics",
+      "<span class='chapter-number'>22</span>  <span class='chapter-title'>Accounts and Posting</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/p02-bookkeeping/04-accounts.html#the-balance-of-an-account",
+    "href": "chapters/p02-bookkeeping/04-accounts.html#the-balance-of-an-account",
+    "title": "22  Accounts and Posting",
+    "section": "22.4 The balance of an account",
+    "text": "22.4 The balance of an account\nAn account’s balance is the difference between its total debits and its total credits, written on the side with the larger total. The Cash account above has debits of \\(6{,}000\\) and credits of \\(1{,}000\\), so its balance is \\(5{,}000\\) on the debit side. An asset or expense account, which debits increase, usually carries a debit balance; a liability, equity, or income account usually carries a credit balance.\nWrite the debit total as \\(d\\) and the credit total as \\(c\\). The account then reduces to one signed number, \\(d - c\\), its balance measured as a debit. This is the number Chapter 18 builds from the pair \\([\\,d \\mathbin{/\\mkern-3mu/} c\\,]\\), and the element Part IV treats as a member of the Pacioli group (Chapter 35, Chapter 36). The ledger, which sends each account to its pair of totals, is a map of the kind studied in Chapter 14.",
     "crumbs": [
       "Part II: Bookkeeping Basics",
       "<span class='chapter-number'>22</span>  <span class='chapter-title'>Accounts and Posting</span>"
@@ -1152,8 +1317,8 @@
     "objectID": "chapters/p02-bookkeeping/04-accounts.html#exercises",
     "href": "chapters/p02-bookkeeping/04-accounts.html#exercises",
     "title": "22  Accounts and Posting",
-    "section": "22.2 Exercises",
-    "text": "22.2 Exercises\n\nTo be written.",
+    "section": "22.5 Exercises",
+    "text": "22.5 Exercises\n\nBuild the Loan Payable T-account from the entries of Chapter 21, and give its balance and the side it rests on.\nGive the side, debit or credit, that normally carries the balance of each account: Inventory, Loan Payable, Sales, Rent Expense, Owner’s Capital.\nAn account has total debits of \\(8{,}000\\) and total credits of \\(3{,}500\\). What is its balance, and on which side?\nUsing Chapter 21, explain why posting keeps the ledger’s total debits equal to its total credits.\nIn your own words, give the difference between the journal and the ledger.\n\nOn the running bookkeeping example.\n\nPost the four entries of Chapter 21 to their accounts. Which accounts end with a debit balance, and which with a credit balance? Add up the debit balances and the credit balances, and check that the two sums agree.",
     "crumbs": [
       "Part II: Bookkeeping Basics",
       "<span class='chapter-number'>22</span>  <span class='chapter-title'>Accounts and Posting</span>"
@@ -1164,18 +1329,40 @@
     "href": "chapters/p02-bookkeeping/05-trial-balance.html",
     "title": "23  The Trial Balance",
     "section": "",
-    "text": "23.1 Planned sections\nLevel: ★",
+    "text": "23.1 Totals and balances\nLevel: ★\nChapter 22 left every account with a balance on its debit or its credit side. At the end of a period the bookkeeper lists those balances in one report and checks that the debits and the credits still agree. That report is the trial balance.\nA trial balance lists the ending balance of every account, each one in a debit column or a credit column, and totals the two columns. It is an internal check, run before the financial statements are drawn up, and it shows only the final balance of each account, not the entries behind it that the ledger keeps.\nThe five accounts posted in Chapter 22 give this trial balance.\nThe two columns agree at \\(6{,}000\\).",
     "crumbs": [
       "Part II: Bookkeeping Basics",
       "<span class='chapter-number'>23</span>  <span class='chapter-title'>The Trial Balance</span>"
     ]
   },
   {
-    "objectID": "chapters/p02-bookkeeping/05-trial-balance.html#planned-sections",
-    "href": "chapters/p02-bookkeeping/05-trial-balance.html#planned-sections",
+    "objectID": "chapters/p02-bookkeeping/05-trial-balance.html#totals-and-balances",
+    "href": "chapters/p02-bookkeeping/05-trial-balance.html#totals-and-balances",
     "title": "23  The Trial Balance",
     "section": "",
-    "text": "Totals and balances\nErrors a trial balance detects and errors it cannot detect",
+    "text": "Account\nDebit\nCredit\n\n\n\n\nCash\n5,000\n\n\n\nInventory\n1,000\n\n\n\nLoan Payable\n\n2,000\n\n\nOwner’s Capital\n\n3,000\n\n\nSales\n\n1,000\n\n\nTotal\n6,000\n6,000",
+    "crumbs": [
+      "Part II: Bookkeeping Basics",
+      "<span class='chapter-number'>23</span>  <span class='chapter-title'>The Trial Balance</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/p02-bookkeeping/05-trial-balance.html#why-the-two-columns-agree",
+    "href": "chapters/p02-bookkeeping/05-trial-balance.html#why-the-two-columns-agree",
+    "title": "23  The Trial Balance",
+    "section": "23.2 Why the two columns agree",
+    "text": "23.2 Why the two columns agree\nThe columns agree for a reason that runs back to the entries. Every journal entry was recorded with equal debits and credits (Chapter 21). Each account’s balance is built from those entries, and the two column totals add up all the debits and all the credits in the ledger. Adding a balanced entry to a balanced ledger leaves it balanced, so a ledger built only from balanced entries has equal debit and credit totals.\nThis is an argument by induction on the list of entries, and Chapter 17 carries it out and checks it in Lean: when every entry is balanced, the total debit equals the total credit. The trial balance is that invariant, read off the finished ledger.",
+    "crumbs": [
+      "Part II: Bookkeeping Basics",
+      "<span class='chapter-number'>23</span>  <span class='chapter-title'>The Trial Balance</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/p02-bookkeeping/05-trial-balance.html#what-a-balanced-trial-balance-does-not-prove",
+    "href": "chapters/p02-bookkeeping/05-trial-balance.html#what-a-balanced-trial-balance-does-not-prove",
+    "title": "23  The Trial Balance",
+    "section": "23.3 What a balanced trial balance does not prove",
+    "text": "23.3 What a balanced trial balance does not prove\nA trial balance that agrees shows only that debits equal credits. It does not show that the entries were right. The induction assumes that each entry is balanced, which is weaker than assuming that each entry is correct, so an error that leaves an entry balanced passes the check unseen. Four such errors:\n\nA debit or a credit posted to the wrong account. The totals still agree while two balances are wrong.\nThe same wrong amount entered on both sides, say \\(1{,}000\\) where \\(100\\) was meant.\nA reversed entry, with the debit and the credit swapped.\nAn entry left out altogether.\n\nEach one keeps total debits equal to total credits, so the trial balance cannot catch it. It does catch a one-sided slip: a debit with no matching credit, a wrong figure on one side, or a mistake in adding up. For those the columns stop agreeing, and the bookkeeper knows to look.",
     "crumbs": [
       "Part II: Bookkeeping Basics",
       "<span class='chapter-number'>23</span>  <span class='chapter-title'>The Trial Balance</span>"
@@ -1185,8 +1372,8 @@
     "objectID": "chapters/p02-bookkeeping/05-trial-balance.html#exercises",
     "href": "chapters/p02-bookkeeping/05-trial-balance.html#exercises",
     "title": "23  The Trial Balance",
-    "section": "23.2 Exercises",
-    "text": "23.2 Exercises\n\nTo be written.",
+    "section": "23.4 Exercises",
+    "text": "23.4 Exercises\n\nBuild the trial balance from the accounts you posted in Chapter 22, and check that the two column totals agree.\nA trial balance shows debit balances of Cash \\(4{,}000\\) and Inventory \\(2{,}500\\), and credit balances of Loan Payable \\(3{,}000\\) and Sales \\(1{,}200\\). One account, Owner’s Capital, is missing. What balance must it have, debit or credit, for the trial balance to agree?\nFor each error, say whether a trial balance would reveal it: (a) a \\(500\\) debit to Rent Expense posted instead to Utilities Expense; (b) a sale recorded as a \\(900\\) debit to Cash and a \\(90\\) credit to Sales; (c) a cash payment left unrecorded; (d) a \\(700\\) debit posted with no credit.\nUsing Chapter 17, explain why the debit and credit totals of a trial balance must agree whenever every entry is balanced.",
     "crumbs": [
       "Part II: Bookkeeping Basics",
       "<span class='chapter-number'>23</span>  <span class='chapter-title'>The Trial Balance</span>"

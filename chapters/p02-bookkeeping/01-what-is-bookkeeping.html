@@ -27,7 +27,26 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -50,9 +69,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-296f9b44d8dfa82ffe3138890fe84893.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-8272876439dfde0458172eac7bf5fac9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-296f9b44d8dfa82ffe3138890fe84893.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-12f9fc15b66e98522a920a5d7818cbb5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-313d6e17af1b185dbd10f40941ebdc91.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-12f9fc15b66e98522a920a5d7818cbb5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -1154,8 +1173,9 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#planned-sections" id="toc-planned-sections" class="nav-link active" data-scroll-target="#planned-sections"><span class="header-section-number">19.1</span> Planned sections</a></li>
-  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">19.2</span> Exercises</a></li>
+  <li><a href="#recording-calculating-and-reporting" id="toc-recording-calculating-and-reporting" class="nav-link active" data-scroll-target="#recording-calculating-and-reporting"><span class="header-section-number">19.1</span> Recording, calculating, and reporting</a></li>
+  <li><a href="#single-entry-and-double-entry" id="toc-single-entry-and-double-entry" class="nav-link" data-scroll-target="#single-entry-and-double-entry"><span class="header-section-number">19.2</span> Single entry and double entry</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">19.3</span> Exercises</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/kiwamizamurai/boki-algebra-book/edit/main/chapters/p02-bookkeeping/01-what-is-bookkeeping.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/kiwamizamurai/boki-algebra-book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/kiwamizamurai/boki-algebra-book/blob/main/chapters/p02-bookkeeping/01-what-is-bookkeeping.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
     </div>
@@ -1183,33 +1203,39 @@ ul.task-list li input[type="checkbox"] {
 
 
 <p>Level: ★</p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Note
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>This chapter is a placeholder. The sections below list what it will cover.</p>
-</div>
-</div>
-<section id="planned-sections" class="level2" data-number="19.1">
-<h2 data-number="19.1" class="anchored" data-anchor-id="planned-sections"><span class="header-section-number">19.1</span> Planned sections</h2>
+<p>Part I built the mathematical language. This part sets it aside and describes bookkeeping in its own terms, the practice the rest of the book turns into algebra. Bookkeeping is the orderly recording of a business’s financial transactions, kept so that its position and its results can be read off at any time. No mathematics is needed to follow this part; later parts return to show where the structure comes from.</p>
+<section id="recording-calculating-and-reporting" class="level2" data-number="19.1">
+<h2 data-number="19.1" class="anchored" data-anchor-id="recording-calculating-and-reporting"><span class="header-section-number">19.1</span> Recording, calculating, and reporting</h2>
+<p>Bookkeeping does three jobs, in order.</p>
 <ul>
-<li>Recording, calculating, and reporting</li>
-<li>Single entry and double entry</li>
+<li><strong>Recording</strong>: each transaction, a sale, a payment, a loan taken out, is written down as it happens, in a fixed format, so that nothing is lost and anyone can check it later.</li>
+<li><strong>Calculating</strong>: from those records, the balance of each account and the totals across accounts are worked out.</li>
+<li><strong>Reporting</strong>: the balances are gathered into statements, one showing the position of the business, what it owns and owes, and one showing its results, what it earned and spent.</li>
 </ul>
+<p>The recording and calculating are bookkeeping proper; the wider work of interpreting and reporting is accounting. This book follows the recording method closely, because that is where the algebra lives.</p>
 </section>
-<section id="exercises" class="level2" data-number="19.2">
-<h2 data-number="19.2" class="anchored" data-anchor-id="exercises"><span class="header-section-number">19.2</span> Exercises</h2>
-<ul>
-<li>To be written.</li>
-</ul>
+<section id="single-entry-and-double-entry" class="level2" data-number="19.2">
+<h2 data-number="19.2" class="anchored" data-anchor-id="single-entry-and-double-entry"><span class="header-section-number">19.2</span> Single entry and double entry</h2>
+<p>There are two ways to keep the records.</p>
+<p><strong>Single entry</strong> writes down one side of each transaction, the way a cash log or a checkbook does: money in, money out, a running balance. It is easy to keep, but nothing checks it. If a figure is entered wrong or an entry is missed, the book gives no sign.</p>
+<p><strong>Double entry</strong> writes every transaction twice, as a <strong>debit</strong> to one account and an equal <strong>credit</strong> to another. The two sides of each entry are equal by rule, so the whole set of books carries its own check: at any moment the sum of all debits equals the sum of all credits. This is the balance rule stated in <a href="../p01-logic/01-propositions.html" class="quarto-xref"><span>Chapter 11</span></a>, and the trial balance of <a href="05-trial-balance.html" class="quarto-xref"><span>Chapter 23</span></a> is how a bookkeeper uses it.</p>
+<p>Double entry has been used in business for over five centuries <span class="citation" data-cites="ellerman2014">(<a href="../../appendix/f-references.html#ref-ellerman2014" role="doc-biblioref">Ellerman 2014</a>)</span>. Its self-checking has a precise source: every entry cancels to a single zero, and the balances it produces form a group. Part IV names that structure the Pacioli group and makes the claim precise (<a href="../p04-pacioli/02-pacioli-group.html" class="quarto-xref"><span>Chapter 36</span></a>). This part first shows how the method works on its own.</p>
+</section>
+<section id="exercises" class="level2" data-number="19.3">
+<h2 data-number="19.3" class="anchored" data-anchor-id="exercises"><span class="header-section-number">19.3</span> Exercises</h2>
+<ol type="1">
+<li>Label each as recording, calculating, or reporting: (a) writing a sale in the journal, (b) totaling the cash account, (c) preparing the year-end balance sheet.</li>
+<li>A shopkeeper keeps only a cash log with columns for date, money in, money out, and balance. Give one kind of mistake this single-entry record cannot catch, and say why double entry would catch it.</li>
+<li>Name the two sides of a double entry, and state the rule relating their amounts within one transaction.</li>
+<li>In one sentence each, say what the position and the results of a business are.</li>
+</ol>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-ellerman2014" class="csl-entry" role="listitem">
+Ellerman, David. 2014. <span>“On Double-Entry Bookkeeping: The Mathematical Treatment.”</span> <em>Accounting Education</em> 23 (5): 483–501. <a href="https://doi.org/10.1080/09639284.2014.949803">https://doi.org/10.1080/09639284.2014.949803</a>.
+</div>
+</div>
 </section>
 
 </main> <!-- /main -->
