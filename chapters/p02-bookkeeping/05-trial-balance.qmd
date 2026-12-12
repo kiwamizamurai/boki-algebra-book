@@ -2,15 +2,45 @@
 
 Level: ★
 
-::: {.callout-note}
-This chapter is a placeholder. The sections below list what it will cover.
-:::
+@sec-p02-accounts left every account with a balance on its debit or its credit side. At the end of a period the bookkeeper lists those balances in one report and checks that the debits and the credits still agree. That report is the trial balance.
 
-## Planned sections
+## Totals and balances
 
-- Totals and balances
-- Errors a trial balance detects and errors it cannot detect
+A **trial balance** lists the ending balance of every account, each one in a debit column or a credit column, and totals the two columns. It is an internal check, run before the financial statements are drawn up, and it shows only the final balance of each account, not the entries behind it that the ledger keeps.
+
+The five accounts posted in @sec-p02-accounts give this trial balance.
+
+| Account | Debit | Credit |
+|---------|------:|-------:|
+| Cash | 5,000 | |
+| Inventory | 1,000 | |
+| Loan Payable | | 2,000 |
+| Owner's Capital | | 3,000 |
+| Sales | | 1,000 |
+| **Total** | **6,000** | **6,000** |
+
+The two columns agree at $6{,}000$.
+
+## Why the two columns agree
+
+The columns agree for a reason that runs back to the entries. Every journal entry was recorded with equal debits and credits (@sec-p02-journal-entries). Each account's balance is built from those entries, and the two column totals add up all the debits and all the credits in the ledger. Adding a balanced entry to a balanced ledger leaves it balanced, so a ledger built only from balanced entries has equal debit and credit totals.
+
+This is an argument by induction on the list of entries, and @sec-p01-induction carries it out and checks it in Lean: when every entry is balanced, the total debit equals the total credit. The trial balance is that invariant, read off the finished ledger.
+
+## What a balanced trial balance does not prove
+
+A trial balance that agrees shows only that debits equal credits. It does not show that the entries were right. The induction assumes that each entry is balanced, which is weaker than assuming that each entry is correct, so an error that leaves an entry balanced passes the check unseen. Four such errors:
+
+- A debit or a credit posted to the wrong account. The totals still agree while two balances are wrong.
+- The same wrong amount entered on both sides, say $1{,}000$ where $100$ was meant.
+- A reversed entry, with the debit and the credit swapped.
+- An entry left out altogether.
+
+Each one keeps total debits equal to total credits, so the trial balance cannot catch it. It does catch a one-sided slip: a debit with no matching credit, a wrong figure on one side, or a mistake in adding up. For those the columns stop agreeing, and the bookkeeper knows to look.
 
 ## Exercises
 
-- To be written.
+1. Build the trial balance from the accounts you posted in @sec-p02-accounts, and check that the two column totals agree.
+2. A trial balance shows debit balances of Cash $4{,}000$ and Inventory $2{,}500$, and credit balances of Loan Payable $3{,}000$ and Sales $1{,}200$. One account, Owner's Capital, is missing. What balance must it have, debit or credit, for the trial balance to agree?
+3. For each error, say whether a trial balance would reveal it: (a) a $500$ debit to Rent Expense posted instead to Utilities Expense; (b) a sale recorded as a $900$ debit to Cash and a $90$ credit to Sales; (c) a cash payment left unrecorded; (d) a $700$ debit posted with no credit.
+4. Using @sec-p01-induction, explain why the debit and credit totals of a trial balance must agree whenever every entry is balanced.

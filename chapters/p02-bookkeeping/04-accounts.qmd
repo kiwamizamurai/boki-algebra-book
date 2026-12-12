@@ -2,16 +2,42 @@
 
 Level: ★
 
-::: {.callout-note}
-This chapter is a placeholder. The sections below list what it will cover.
-:::
+@sec-p02-journal-entries recorded each transaction once, in the journal, in date order. To see what a single item such as cash has done over a whole period, its entries have to be gathered in one place. That place is the account, and the full set of accounts is the ledger.
 
-## Planned sections
+## Accounts and the chart of accounts
 
-- T-accounts
-- The general ledger
-- Posting from the journal to the ledger
+An **account** is the record of every increase and decrease in one item: Cash, Inventory, Loan Payable, Sales, Rent Expense. Like each record in double entry, it has a debit (left) side and a credit (right) side. The **chart of accounts** is the list of every account a business keeps. Its accounts carry identifying numbers, and by common practice the balance-sheet accounts (assets, liabilities, equity) are numbered before the income-statement accounts (income, expenses).
+
+## The T-account
+
+A single account is often drawn as a **T-account**: the account name on top, debits down the left, credits down the right. The name comes from the shape of the two lines. Gathering the four entries of @sec-p02-journal-entries that move Cash gives this account.
+
+| Cash (Dr) | Cash (Cr) |
+|----------:|----------:|
+|     2,000 |     1,000 |
+|     3,000 |           |
+|     1,000 |           |
+
+The debit side totals $6{,}000$ and the credit side $1{,}000$.
+
+## The ledger and posting
+
+The **general ledger** is the complete set of a business's accounts, the master record its financial statements are built from. The journal is the book of original entry, where a transaction is first written; the ledger is the book of final entry, where it settles into the accounts. **Posting** carries each line of a journal entry into its account, a debit line onto that account's debit side and a credit line onto its credit side, with a reference back to the entry it came from. Because every journal entry has equal debits and credits (@sec-p02-journal-entries), posting leaves the ledger's total debits equal to its total credits, the equality that @sec-p02-trial-balance checks.
+
+## The balance of an account
+
+An account's **balance** is the difference between its total debits and its total credits, written on the side with the larger total. The Cash account above has debits of $6{,}000$ and credits of $1{,}000$, so its balance is $5{,}000$ on the debit side. An asset or expense account, which debits increase, usually carries a debit balance; a liability, equity, or income account usually carries a credit balance.
+
+Write the debit total as $d$ and the credit total as $c$. The account then reduces to one signed number, $d - c$, its balance measured as a debit. This is the number @sec-p01-numbers builds from the pair $[\,d \mathbin{/\mkern-3mu/} c\,]$, and the element Part IV treats as a member of the Pacioli group (@sec-p04-t-accounts, @sec-p04-pacioli-group). The ledger, which sends each account to its pair of totals, is a map of the kind studied in @sec-p01-maps.
 
 ## Exercises
 
-- To be written.
+1. Build the Loan Payable T-account from the entries of @sec-p02-journal-entries, and give its balance and the side it rests on.
+2. Give the side, debit or credit, that normally carries the balance of each account: Inventory, Loan Payable, Sales, Rent Expense, Owner's Capital.
+3. An account has total debits of $8{,}000$ and total credits of $3{,}500$. What is its balance, and on which side?
+4. Using @sec-p02-journal-entries, explain why posting keeps the ledger's total debits equal to its total credits.
+5. In your own words, give the difference between the journal and the ledger.
+
+On the running bookkeeping example.
+
+6. Post the four entries of @sec-p02-journal-entries to their accounts. Which accounts end with a debit balance, and which with a credit balance? Add up the debit balances and the credit balances, and check that the two sums agree.
