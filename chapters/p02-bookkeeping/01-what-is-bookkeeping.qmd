@@ -2,15 +2,31 @@
 
 Level: ★
 
-::: {.callout-note}
-This chapter is a placeholder. The sections below list what it will cover.
-:::
+Part I built the mathematical language. This part sets it aside and describes bookkeeping in its own terms, the practice the rest of the book turns into algebra. Bookkeeping is the orderly recording of a business's financial transactions, kept so that its position and its results can be read off at any time. No mathematics is needed to follow this part; later parts return to show where the structure comes from.
 
-## Planned sections
+## Recording, calculating, and reporting
 
-- Recording, calculating, and reporting
-- Single entry and double entry
+Bookkeeping does three jobs, in order.
+
+- **Recording**: each transaction, a sale, a payment, a loan taken out, is written down as it happens, in a fixed format, so that nothing is lost and anyone can check it later.
+- **Calculating**: from those records, the balance of each account and the totals across accounts are worked out.
+- **Reporting**: the balances are gathered into statements, one showing the position of the business, what it owns and owes, and one showing its results, what it earned and spent.
+
+The recording and calculating are bookkeeping proper; the wider work of interpreting and reporting is accounting. This book follows the recording method closely, because that is where the algebra lives.
+
+## Single entry and double entry
+
+There are two ways to keep the records.
+
+**Single entry** writes down one side of each transaction, the way a cash log or a checkbook does: money in, money out, a running balance. It is easy to keep, but nothing checks it. If a figure is entered wrong or an entry is missed, the book gives no sign.
+
+**Double entry** writes every transaction twice, as a **debit** to one account and an equal **credit** to another. The two sides of each entry are equal by rule, so the whole set of books carries its own check: at any moment the sum of all debits equals the sum of all credits. This is the balance rule stated in @sec-p01-propositions, and the trial balance of @sec-p02-trial-balance is how a bookkeeper uses it.
+
+Double entry has been used in business for over five centuries [@ellerman2014]. Its self-checking has a precise source: every entry cancels to a single zero, and the balances it produces form a group. Part IV names that structure the Pacioli group and makes the claim precise (@sec-p04-pacioli-group). This part first shows how the method works on its own.
 
 ## Exercises
 
-- To be written.
+1. Label each as recording, calculating, or reporting: (a) writing a sale in the journal, (b) totaling the cash account, (c) preparing the year-end balance sheet.
+2. A shopkeeper keeps only a cash log with columns for date, money in, money out, and balance. Give one kind of mistake this single-entry record cannot catch, and say why double entry would catch it.
+3. Name the two sides of a double entry, and state the rule relating their amounts within one transaction.
+4. In one sentence each, say what the position and the results of a business are.

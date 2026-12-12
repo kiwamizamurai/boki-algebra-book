@@ -2,20 +2,48 @@
 
 Level: ★★
 
-::: {.callout-note}
-This chapter is a placeholder. The sections below list what it will cover.
-:::
+We have used $\mathbb{N}$, $\mathbb{Z}$, and $\mathbb{Q}$ freely. This chapter shows how each is built from the one before, by adding the operation the previous system lacked. The construction of the integers is the one that matters most here, because it is the T-account: an integer is a pair of whole numbers, a debit total and a credit total, read up to its balance.
 
-## Planned sections
+## From whole numbers to integers
 
-- Natural numbers, integers, rationals, and reals: an outline of their construction
-- Integers built from pairs of natural numbers
-- Bookkeeping example: the T-account as a pair of unsigned amounts
+The whole numbers $\mathbb{N}$ have no subtraction that stays inside them, since $3 - 5$ names nothing in $\mathbb{N}$. To add subtraction, represent an integer by a pair $(a, b)$ of whole numbers, standing for the difference $a - b$, and identify two pairs with the same difference using the equivalence relation of @sec-p01-relations:
+$$(a, b) \sim (c, d) \quad\text{means}\quad a + d = b + c.$$
+The integers are the quotient $\mathbb{Z} = (\mathbb{N} \times \mathbb{N}) / {\sim}$, one integer for each class. The operations are defined on pairs and then checked to respect $\sim$, so they pass to the classes.
+
+- **Addition**: $(a, b) + (c, d) = (a + c, b + d)$. This respects $\sim$, so it defines addition on classes; the Lean theorem `addPair_congr` is that check.
+- **Negation**: $-(a, b) = (b, a)$, obtained by swapping debit and credit, and $(a, b) + (b, a) \sim (0, 0)$.
+- **Value**: the integer is the balance $a - b$, and two pairs are equivalent exactly when they have the same balance.
+
+This is the **group of differences**, or **Grothendieck construction**, of $\mathbb{N}$, and the pair $(a, b)$ is the T-account $[a \mathbin{/\mkern-3mu/} b]$ of @sec-p04-t-accounts. Its quotient is the Pacioli group $\mathrm{P}(\mathbb{N})$, which Ellerman identifies with $\mathbb{Z}$ [@ellerman2014]; Part IV builds it as a group (@sec-p04-pacioli-group, @sec-p04-grothendieck).
+
+## Building the rest
+
+The same moves build the whole tower. The whole numbers themselves come from $0$ and a successor operation, with induction as their defining principle (@sec-p01-induction). The rationals $\mathbb{Q}$ come from pairs of integers $(a, b)$ with $b \ne 0$, standing for the fraction $a / b$ and identified by $a d = b c$, the cross-multiplication that is the multiplicative twin of the additive rule above. The reals $\mathbb{R}$ come from $\mathbb{Q}$ by filling its gaps, through Cauchy sequences or Dedekind cuts. Each step adds one missing operation: subtraction gives $\mathbb{Z}$, division gives $\mathbb{Q}$, and limits give $\mathbb{R}$.
+
+## The T-account as a number
+
+The integers' construction is bookkeeping's own. A T-account $[a \mathbin{/\mkern-3mu/} b]$ with debit total $a$ and credit total $b$ is a pair; its balance $a - b$ is the integer it represents; and two T-accounts with the same balance are the same integer. A debit-balance account is a positive integer and a credit-balance account is a negative one, so the signed numbers are the balances double-entry already records. Part IV turns the pairs and their addition into the Pacioli group (@sec-p04-pacioli-group).
 
 ## Exercises
 
-- To be written.
+By hand.
+
+1. Show that $(3, 5)$, $(0, 2)$, and $(4, 6)$ are equivalent, and name the integer they represent. Then compute $(3, 5) + (1, 4)$ and give its balance.
+2. Prove that $(a, b) + (b, a) \sim (0, 0)$, so that $(b, a)$ is the negation of $(a, b)$.
+3. Using $a d = b c$ for fractions, show that $(1, 2)$ and $(2, 4)$ are equivalent, and name the rational they represent.
+4. Explain why subtraction cannot stay inside $\mathbb{N}$, with an example.
+
+On the running bookkeeping example.
+
+5. For the T-account $[12 \mathbin{/\mkern-3mu/} 5]$, give its balance and the equivalent T-account with a zero entry.
+6. Add $[8 \mathbin{/\mkern-3mu/} 3]$ and $[2 \mathbin{/\mkern-3mu/} 6]$ by the pair rule, and give the balance of the result.
 
 ## Formalization
 
-- The Lean file for this chapter will be added under `lean/BokiAlgebra/`.
+The file `lean/BokiAlgebra/Numbers.lean` builds the integer operations on pairs and connects them to the balance, reusing the same-balance relation of @sec-p01-relations.
+
+```lean
+{{< include /lean/BokiAlgebra/Numbers.lean >}}
+```
+
+The definitions `addPair`, `negPair`, and `balance` are addition, negation, and the balance $a - b$ on pairs. The theorem `addPair_congr` shows that addition respects $\sim$, which is what lets it pass to the quotient; `addPair_negPair` shows that a pair plus its negation lands in the zero class. The theorem `balance_addPair` shows that the balance is additive, a homomorphism onto $\mathbb{Z}$, and `sameBalance_iff_balance` shows that two pairs are equivalent exactly when their balances agree, which is the one-to-one match between the quotient and the integers. Part XI teaches Lean from the beginning (@sec-p11-lean-basics); this chapter only previews it.

@@ -2,20 +2,55 @@
 
 Level: ★
 
-::: {.callout-note}
-This chapter is a placeholder. The sections below list what it will cover.
-:::
+Many claims range over all the whole numbers at once, or over a journal of any length. Induction proves such a claim, and recursion defines functions along the same shape. The running example is the invariant a bookkeeper checks every day: post any number of balanced entries, and the trial balance still balances.
 
-## Planned sections
+## Mathematical induction
 
-- Mathematical induction and strong induction
-- Recursive definitions
-- Bookkeeping example: the trial balance stays balanced after any number of balanced entries
+To prove that $P(n)$ holds for every $n \in \mathbb{N}$, prove two things.
+
+- **Base case**: $P(0)$.
+- **Inductive step**: for every $k$, if $P(k)$ then $P(k+1)$.
+
+From these, $P(n)$ follows for all $n$: the base case starts it, and the step carries it from each number to the next, reaching every one. The assumption $P(k)$ inside the step is the **inductive hypothesis**.
+
+As an example, the sum of the first $n$ whole numbers is
+$$0 + 1 + \cdots + n = \frac{n(n+1)}{2}.$$
+The base case $n = 0$ reads $0 = 0$. For the step, assume the formula for $k$. Then
+$$0 + \cdots + k + (k+1) = \frac{k(k+1)}{2} + (k+1) = \frac{(k+1)(k+2)}{2},$$
+which is the formula for $k+1$, so it holds for all $n$.
+
+**Strong induction** is a variant: to prove $P(n)$, assume $P(m)$ for every $m < n$. It proves the same conclusion and helps when the step needs more than the single previous case, as when factoring a number into primes.
+
+## Recursion
+
+Recursion is the matching way to define. A function on $\mathbb{N}$ is fixed by its value at $0$ and a rule giving its value at $k+1$ from its value at $k$: the factorial is $0! = 1$ and $(k+1)! = (k+1) \cdot k!$. A function on lists is fixed the same way, by its value on the empty list and a rule giving its value on $e :: es$ from its value on $es$. The running totals of a journal are defined like this, adding one entry's figure to the total of the rest.
+
+## The trial balance stays balanced
+
+A journal is a list of entries, and each entry carries a debit total and a credit total. The **trial balance** adds all the debit totals and all the credit totals and checks that the two agree. Suppose every entry balances, its debit total equal to its credit total. Then the trial balance holds after any number of entries, which we prove by induction on the journal.
+
+The base case is the empty journal: both totals are $0$, so they agree. For the step, assume the two totals agree over the first part of the journal, and add one more entry whose own debit and credit are equal. Each running total grows by that entry's figure, the two figures are equal, and equal added to equal stays equal, so the totals still agree. The claim holds for a journal of any length. This is the double-entry principle of @sec-p01-propositions carried from one entry to a whole book.
 
 ## Exercises
 
-- To be written.
+By hand.
+
+1. Prove by induction that $1 + 3 + 5 + \cdots + (2n - 1) = n^2$.
+2. Prove by induction that $2^n > n$ for every $n \in \mathbb{N}$.
+3. Define the factorial by recursion, then compute $4!$ step by step.
+4. By strong induction, prove that every whole number $n \ge 2$ is a product of primes.
+
+On the running bookkeeping example.
+
+5. Write the total debit of a journal as a recursive definition, then evaluate it on the journal $[(100, 100), (40, 40)]$.
+6. State the inductive step of "the trial balance stays balanced" in your own words: what does it assume, and what does it show?
 
 ## Formalization
 
-- The Lean file for this chapter will be added under `lean/BokiAlgebra/`.
+The file `lean/BokiAlgebra/Induction.lean` defines the running totals by recursion and proves the trial-balance invariant by induction.
+
+```lean
+{{< include /lean/BokiAlgebra/Induction.lean >}}
+```
+
+A journal is a `List (Nat × Nat)`, one pair of debit and credit totals per entry. The functions `totalDebit` and `totalCredit` are the recursive sums, each adding the first entry's figure to the total of the rest, and `AllBalanced` is the recursive condition that every entry's two figures are equal. The theorem `trialBalance_balanced` is the induction: the `nil` case is the empty journal, and the `cons` case uses the inductive hypothesis `ih` on the shorter journal together with the current entry's balance. Part XI teaches Lean from the beginning (@sec-p11-lean-basics); this chapter only previews it.

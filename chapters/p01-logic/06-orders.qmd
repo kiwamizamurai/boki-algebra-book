@@ -2,20 +2,62 @@
 
 Level: ★★
 
-::: {.callout-note}
-This chapter is a placeholder. The sections below list what it will cover.
-:::
+@sec-p01-relations built equivalence relations, which capture sameness. Orders are the other main refinement of a relation: instead of "alike", they record "is below" or "comes before". Two orders run through this chapter. The chart of accounts is a hierarchy, a partial order in which some pairs are incomparable. The amounts are totally ordered, so any two compare.
 
-## Planned sections
+## Partial orders
 
-- Partial orders and total orders
-- Upper and lower bounds, suprema and infima
-- Bookkeeping example: the hierarchy of a chart of accounts
+A **partial order** is a relation $\le$ that is **reflexive** ($a \le a$), **antisymmetric** ($a \le b$ and $b \le a$ imply $a = b$), and **transitive** ($a \le b$ and $b \le c$ imply $a \le c$). Antisymmetry is the new axiom beyond the equivalence laws of @sec-p01-relations: it replaces symmetry and gives $\le$ a direction. A set with a partial order is a **partially ordered set**, or **poset**.
+
+Three examples carry the chapter.
+
+- The integers $\mathbb{Z}$ with the usual $\le$.
+- The subsets $\mathcal{P}(A)$ with $\subseteq$ (@sec-p01-sets), where $A \subseteq B$ and $B \subseteq A$ force $A = B$.
+- The whole numbers $\mathbb{N}$ with divisibility, $a \mid b$.
+
+Not every pair need compare. Under divisibility, neither $2 \mid 3$ nor $3 \mid 2$ holds, so $2$ and $3$ are **incomparable**. That gap is what the word "partial" marks.
+
+## The chart of accounts as an order
+
+A chart of accounts is a hierarchy. Accounts gather under categories and sub-accounts under accounts: `Assets:Bank:Checking` sits under `Assets:Bank`, which sits under `Assets`. Write $a \le b$ for "$a$ rolls up into $b$", meaning $a$ is a sub-account of $b$ or equals it. This is a partial order on accounts, and @sec-p10-plain-text builds on the same colon-separated naming. It is reflexive, antisymmetric, and transitive, but not total: `Assets:Bank` and `Liabilities:Loan` are incomparable, since neither rolls up into the other, just as $2$ and $3$ are under divisibility. The top categories, Assets, Liabilities, Equity, and the rest, sit at the maximal positions, and a trial balance sums the leaf accounts up through this order.
+
+## Total orders
+
+A partial order is a **total order**, or linear order, when any two elements compare: $a \le b$ or $b \le a$ for all $a$ and $b$. The integers are totally ordered; divisibility and the account hierarchy are not. Amounts are totally ordered, which is why we can always call one balance larger than another, sort a column of figures, or take a running maximum down a ledger.
+
+## Bounds, suprema, and infima
+
+Fix a poset and a subset $S$.
+
+- An **upper bound** of $S$ is an element $u$ with $s \le u$ for every $s \in S$. A **lower bound** sits below every element of $S$.
+- The **least upper bound**, or **supremum**, is the smallest upper bound when one exists. For two elements it is the **join** $a \vee b$. The **greatest lower bound**, or **infimum**, is the largest lower bound, written as the **meet** $a \wedge b$ for two elements.
+- A **maximum** of $S$ belongs to $S$ and lies above all of it. A **maximal** element has nothing strictly above it, a weaker condition once some pairs are incomparable.
+
+In the account hierarchy, a parent category is an upper bound of its sub-accounts, and the lowest shared ancestor of two accounts is their meet.
+
+## Lattices
+
+A poset in which every pair has both a join and a meet is a **lattice**. The subsets $\mathcal{P}(A)$ form one, with join $\cup$ and meet $\cap$ (@sec-p01-sets). The integers form another, with join $\max$ and meet $\min$. Lattices return in Part VI (@sec-p06-lattices), and the order on amounts grows into the ordered group of Part VI (@sec-p06-ordered-groups), the structure behind a debit balance and a credit balance.
 
 ## Exercises
 
-- To be written.
+By hand.
+
+1. Show that $\subseteq$ on $\mathcal{P}(\{1, 2\})$ is a partial order and draw its Hasse diagram. Is it total?
+2. Order $\{1, 2, 3, 4, 6, 12\}$ by divisibility. Find the join and the meet of $4$ and $6$, and say which familiar operations they are.
+3. Prove that a total order has at most one maximal element, and that this element is a maximum.
+4. Give a poset with a maximal element that is not a maximum.
+
+On the running bookkeeping example.
+
+5. Take the accounts `Assets`, `Assets:Bank`, `Assets:Bank:Checking`, `Assets:Cash`, and `Liabilities`. List every comparable pair under "rolls up into", and every incomparable pair.
+6. Explain why the chart of accounts is a partial but not a total order, and contrast it with the order on amounts.
 
 ## Formalization
 
-- The Lean file for this chapter will be added under `lean/BokiAlgebra/`.
+The file `lean/BokiAlgebra/Orders.lean` states the order axioms and checks them for amounts and for divisibility.
+
+```lean
+{{< include /lean/BokiAlgebra/Orders.lean >}}
+```
+
+The definition `IsPartialOrder` bundles the three axioms of a partial order, and `IsTotalOrder` adds comparability. The theorem `int_le_totalOrder` checks that the amounts, modelled as $\mathbb{Z}$ with $\le$, form a total order, using the core lemmas `Int.le_refl`, `Int.le_antisymm`, `Int.le_trans`, and `Int.le_total`. The theorem `dvd_partialOrder` checks that divisibility on $\mathbb{N}$ is a partial order, and `dvd_not_total` has Lean decide that $2$ and $3$ are incomparable, the same partiality the chart of accounts has. Part XI teaches Lean from the beginning (@sec-p11-lean-basics); this chapter only previews it.

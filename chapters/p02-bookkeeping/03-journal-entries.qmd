@@ -2,16 +2,51 @@
 
 Level: ★
 
-::: {.callout-note}
-This chapter is a placeholder. The sections below list what it will cover.
-:::
+A business runs on transactions, and @sec-p02-accounting-equation showed that each one keeps assets equal to liabilities plus equity. Bookkeepers write each transaction in a standard form, the journal entry, under debit and credit rules that make every entry balance.
 
-## Planned sections
+## Transactions and the journal
 
-- What counts as a transaction
-- Debits and credits
-- The journal
+A **transaction** is an economic event the business records: a sale, a purchase, a loan taken or repaid, a payment made. Each is written as a **journal entry** that gives the date, the accounts affected, and the amount charged to each. The **journal** is the dated, running list of these entries, the book in which every transaction is first recorded. A short note, the narration, usually says what the entry was for.
+
+## Debit and credit
+
+Every account has two sides. By long convention the left side is the **debit** side, abbreviated Dr, and the right side is the **credit** side, Cr. To record a transaction is to write amounts on the debit side of one or more accounts and an equal total on the credit side of others. Every entry obeys one rule,
+$$\text{total debits} = \text{total credits},$$
+which is the balance rule of @sec-p01-propositions. The simplest entry has two lines, one debit and one equal credit; a larger transaction may split across more accounts, as long as the two totals stay equal.
+
+## Which side increases which account
+
+A debit can raise or lower an account depending on its type, and the pattern comes straight from the accounting equation (@sec-p02-accounting-equation). Assets sit on the left of $\text{Assets} = \text{Liabilities} + \text{Equity}$, so they grow on the left, the debit side. Liabilities and equity sit on the right, so they grow on the right, the credit side. Income raises equity, so income grows with a credit; expenses lower equity, so they grow with a debit.
+
+| Account type | Increased by | Decreased by | Normal balance |
+|---|---|---|---|
+| Asset | debit | credit | debit |
+| Expense | debit | credit | debit |
+| Liability | credit | debit | credit |
+| Equity | credit | debit | credit |
+| Income | credit | debit | credit |
+
+The **normal balance** of an account is the side that increases it, the side its balance usually rests on.
+
+## Examples
+
+Starting from the opening position of @sec-p02-accounting-equation, here are four transactions written as journal entries. Each has equal debits and credits.
+
+- **Borrow $2{,}000$ in cash.** Cash (an asset) and the loan (a liability) both rise: Dr Cash $2{,}000$, Cr Loan Payable $2{,}000$.
+- **Buy inventory for $1{,}000$ cash.** Inventory and cash, both assets, trade places: Dr Inventory $1{,}000$, Cr Cash $1{,}000$.
+- **The owner invests $3{,}000$ cash.** Cash and equity both rise: Dr Cash $3{,}000$, Cr Owner's Capital $3{,}000$.
+- **Make a $1{,}000$ cash sale.** Cash and sales revenue both rise: Dr Cash $1{,}000$, Cr Sales $1{,}000$.
+
+Each line of an entry is a pair, an account together with an amount, the pair from @sec-p01-sets and the map from accounts to amounts of @sec-p01-maps. The debit and credit totals of an account form the T-account $[\,\text{debit} \mathbin{/\mkern-3mu/} \text{credit}\,]$ that becomes an integer in @sec-p01-numbers and a group element in @sec-p04-t-accounts.
 
 ## Exercises
 
-- To be written.
+1. Record as a journal entry: the business pays $1{,}000$ in cash to settle part of a loan. Which account is debited, and which credited?
+2. Give the normal balance, debit or credit, of each: Cash, Loan Payable, Owner's Capital, Sales, Rent Expense.
+3. A journal entry debits Cash $500$ and credits Sales $500$. State the transaction in words, and check that the entry balances.
+4. Using $\text{Assets} = \text{Liabilities} + \text{Equity}$, explain why an expense is recorded with a debit.
+
+On the running bookkeeping example.
+
+5. Write journal entries for: (a) buying equipment for $2{,}000$ on credit; (b) receiving $800$ in cash from a customer who already owed it.
+6. Why must the two totals of every journal entry be equal? Tie your answer to the accounting equation.
